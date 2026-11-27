@@ -1,0 +1,69 @@
+'use client';
+
+import React from 'react';
+import { ProductVariant } from '@/types/product';
+
+interface ColourSwatchesProps {
+  variants: ProductVariant[];
+  selectedColorSlug: string;
+  onSelect: (variant: ProductVariant) => void;
+  size?: 'sm' | 'lg';
+}
+
+export function ColourSwatches({
+  variants,
+  selectedColorSlug,
+  onSelect,
+  size = 'sm',
+}: ColourSwatchesProps) {
+  const dimensions = size === 'lg' ? 'h-8 w-8' : 'h-5 w-5';
+  const ringOffset = size === 'lg' ? 'ring-offset-[3px]' : 'ring-offset-2';
+
+  return (
+    <div className="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Colour variants">
+      {variants.map((variant) => {
+        const isSelected = variant.colorSlug === selectedColorSlug;
+        const isLight =
+          variant.colorHex.toUpperCase() === '#FAFAFA' ||
+          variant.colorHex.toUpperCase() === '#FFFFFF' ||
+          variant.colorHex.toUpperCase() === '#CBD5E1';
+
+        return (
+          <button
+            key={variant.colorSlug}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            aria-label={`${variant.colorName}${variant.available ? '' : ' (Unavailable)'}`}
+            title={variant.available ? variant.colorName : `${variant.colorName} (Unavailable)`}
+            disabled={!variant.available}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (variant.available) onSelect(variant);
+            }}
+            style={{ backgroundColor: variant.colorHex }}
+            className={`relative rounded-full transition-all duration-200 ${dimensions} ${
+              isLight ? 'border border-neutral-300' : 'border border-black/10'
+            } ${
+              !variant.available
+                ? 'cursor-not-allowed opacity-35'
+                : isSelected
+                  ? `ring-2 ring-neutral-950 ${ringOffset} scale-105 cursor-pointer`
+                  : 'cursor-pointer hover:scale-110 hover:ring-1 hover:ring-neutral-400 hover:ring-offset-1'
+            }`}
+          >
+            {!variant.available && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <span className="h-[1.5px] w-[115%] rotate-45 bg-neutral-700" />
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

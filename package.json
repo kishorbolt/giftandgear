@@ -1,0 +1,12 @@
+{
+  "name": "gift-and-gear-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GIFT AND GEAR — Frontend-Only Next.js E-Commerce Website",
+  "scripts": {
+    "sync": "node client/scripts/sync-catalogue.mjs",
+    "dev": "node client/scripts/sync-catalogue.mjs && node client/node_modules/next/dist/bin/next dev client -p 3000",
+    "build": "node client/scripts/sync-catalogue.mjs && node client/node_modules/next/dist/bin/next build client",
+    "lint": "node client/node_modules/next/dist/bin/next lint client"
+  }
+}
