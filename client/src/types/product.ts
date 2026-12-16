@@ -6,6 +6,8 @@ export interface ProductVariant {
   relativePath: string;
   filename: string;
   price: number;
+  width: number;
+  height: number;
   available: boolean;
   stock: number;
 }

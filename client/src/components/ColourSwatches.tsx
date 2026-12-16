@@ -10,6 +10,17 @@ interface ColourSwatchesProps {
   size?: 'sm' | 'lg';
 }
 
+function getSwatchBackground(variant: ProductVariant): string {
+  const lower = variant.colorName.toLowerCase();
+  if (lower === 'black & green') {
+    return 'linear-gradient(135deg, #141414 50%, #16A34A 50%)';
+  }
+  if (lower === 'red & gold') {
+    return 'linear-gradient(135deg, #DC2626 50%, #D97706 50%)';
+  }
+  return variant.colorHex;
+}
+
 export function ColourSwatches({
   variants,
   selectedColorSlug,
@@ -42,7 +53,7 @@ export function ColourSwatches({
               e.stopPropagation();
               if (variant.available) onSelect(variant);
             }}
-            style={{ backgroundColor: variant.colorHex }}
+            style={{ background: getSwatchBackground(variant) }}
             className={`relative rounded-full transition-all duration-200 ${dimensions} ${
               isLight ? 'border border-neutral-300' : 'border border-black/10'
             } ${

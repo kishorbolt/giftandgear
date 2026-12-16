@@ -4,6 +4,7 @@
 import { CategoryCount, Product } from '@/types/product';
 
 export const BRAND_LOGO_PATH = "/GIFT AND GEAR LOGO.jpeg";
+export const DEVELOPER_LOGO_PATH = "/piyrowarelogo.jpeg";
 
 export const PRODUCTS: Product[] = [
   {
@@ -46,6 +47,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW E30 BLACK - 300RS.png",
         "filename": "BMW E30 BLACK - 300RS.png",
         "price": 300,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       },
@@ -57,6 +60,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW E30 RED - 300RS.png",
         "filename": "BMW E30 RED - 300RS.png",
         "price": 300,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       },
@@ -68,6 +73,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW E30 WHITE - 300RS.png",
         "filename": "BMW E30 WHITE - 300RS.png",
         "price": 300,
+        "width": 941,
+        "height": 1672,
         "available": true,
         "stock": 12
       }
@@ -114,6 +121,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "DODGE CHALLENGER BLACK COLOUR - 135ORS.png",
         "filename": "DODGE CHALLENGER BLACK COLOUR - 135ORS.png",
         "price": 1350,
+        "width": 1086,
+        "height": 1448,
         "available": true,
         "stock": 12
       },
@@ -125,6 +134,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "DODGE CHALLENGER GREEN COLOUR - 135ORS.png",
         "filename": "DODGE CHALLENGER GREEN COLOUR - 135ORS.png",
         "price": 1350,
+        "width": 1086,
+        "height": 1448,
         "available": true,
         "stock": 12
       },
@@ -136,6 +147,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "DODGE CHALLENGER ORANGE COLOUR - 135ORS.png",
         "filename": "DODGE CHALLENGER ORANGE COLOUR - 135ORS.png",
         "price": 1350,
+        "width": 1086,
+        "height": 1448,
         "available": true,
         "stock": 12
       },
@@ -147,6 +160,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "DODGE CHALLENGER PURPLE COLOUR - 135ORS.png",
         "filename": "DODGE CHALLENGER PURPLE COLOUR - 135ORS.png",
         "price": 1350,
+        "width": 1086,
+        "height": 1448,
         "available": true,
         "stock": 12
       }
@@ -193,6 +208,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "SKYLINE GTR BLUE - 300RS.png",
         "filename": "SKYLINE GTR BLUE - 300RS.png",
         "price": 300,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       },
@@ -204,6 +221,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "SKYLINE GTR GREEN - 300RS.png",
         "filename": "SKYLINE GTR GREEN - 300RS.png",
         "price": 300,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       },
@@ -215,6 +234,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "SKYLINE GTR ORANGE - 300RS.png",
         "filename": "SKYLINE GTR ORANGE - 300RS.png",
         "price": 300,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       },
@@ -226,6 +247,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "SKYLINE GTR WHITE - 300RS.png",
         "filename": "SKYLINE GTR WHITE - 300RS.png",
         "price": 300,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       }
@@ -272,6 +295,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "ANGLE DOLL SMALL BLUE - 200RS.png",
         "filename": "ANGLE DOLL SMALL BLUE - 200RS.png",
         "price": 200,
+        "width": 1199,
+        "height": 1312,
         "available": true,
         "stock": 12
       },
@@ -283,6 +308,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "ANGLE DOLL SMALL PINK - 200RS.png",
         "filename": "ANGLE DOLL SMALL PINK - 200RS.png",
         "price": 200,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       },
@@ -294,6 +321,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "ANGLE DOLL SMALL VOLIET - 200RS.png",
         "filename": "ANGLE DOLL SMALL VOLIET - 200RS.png",
         "price": 200,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       }
@@ -302,7 +331,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     "slug": "bmw-m4-green",
-    "modelKey": "bmw-m4",
+    "modelKey": "bmw-m4-green",
     "name": "BMW M4 Green",
     "category": "Diecast Cars",
     "basePrice": 1599,
@@ -340,6 +369,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW M4 GREEN - 1599RS.png",
         "filename": "BMW M4 GREEN - 1599RS.png",
         "price": 1599,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       }
@@ -386,6 +417,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "CUTE TEDDY WITH RING - 1350RS.png",
         "filename": "CUTE TEDDY WITH RING - 1350RS.png",
         "price": 1350,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       }
@@ -432,6 +465,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW M4 FRAME - 1300RS.png",
         "filename": "BMW M4 FRAME - 1300RS.png",
         "price": 1300,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       }
@@ -478,30 +513,1729 @@ export const PRODUCTS: Product[] = [
         "relativePath": "BMW M4 FRAME DOOR OPEN - 1300RS.png",
         "filename": "BMW M4 FRAME DOOR OPEN - 1300RS.png",
         "price": 1300,
+        "width": 1088,
+        "height": 1445,
         "available": true,
         "stock": 12
       }
     ],
     "featuredOrder": 8
+  },
+  {
+    "slug": "defender",
+    "modelKey": "defender",
+    "name": "Defender",
+    "category": "Diecast Cars",
+    "basePrice": 999,
+    "minPrice": 999,
+    "maxPrice": 999,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 3 curated variants.",
+    "description": "Defender is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 3 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "3 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/DEFENDER BLACK - 999RS.png",
+        "relativePath": "DEFENDER BLACK - 999RS.png",
+        "filename": "DEFENDER BLACK - 999RS.png",
+        "price": 999,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Black & Green",
+        "colorSlug": "black-green",
+        "colorHex": "#1F2937",
+        "imageUrl": "/products/DEFENDER BOTH BLACK AND GREEN - 999 RS.png",
+        "relativePath": "DEFENDER BOTH BLACK AND GREEN - 999 RS.png",
+        "filename": "DEFENDER BOTH BLACK AND GREEN - 999 RS.png",
+        "price": 999,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Green",
+        "colorSlug": "green",
+        "colorHex": "#16A34A",
+        "imageUrl": "/products/DEFENDER GREEN - 999 RS.png",
+        "relativePath": "DEFENDER GREEN - 999 RS.png",
+        "filename": "DEFENDER GREEN - 999 RS.png",
+        "price": 999,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 9
+  },
+  {
+    "slug": "porsche",
+    "modelKey": "porsche",
+    "name": "Porsche",
+    "category": "Diecast Cars",
+    "basePrice": 300,
+    "minPrice": 300,
+    "maxPrice": 300,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 3 curated variants.",
+    "description": "Porsche is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 3 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "3 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/PORSCHE BLACK - 300RS.png",
+        "relativePath": "PORSCHE BLACK - 300RS.png",
+        "filename": "PORSCHE BLACK - 300RS.png",
+        "price": 300,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Grey",
+        "colorSlug": "grey",
+        "colorHex": "#6B7280",
+        "imageUrl": "/products/PORSCHE GREY - 300RS.png",
+        "relativePath": "PORSCHE GREY - 300RS.png",
+        "filename": "PORSCHE GREY - 300RS.png",
+        "price": 300,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/PORSCHE RED - 300RS.png",
+        "relativePath": "PORSCHE RED - 300RS.png",
+        "filename": "PORSCHE RED - 300RS.png",
+        "price": 300,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 10
+  },
+  {
+    "slug": "bmw-m4",
+    "modelKey": "bmw-m4",
+    "name": "BMW M4",
+    "category": "Diecast Cars",
+    "basePrice": 850,
+    "minPrice": 850,
+    "maxPrice": 850,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 3 curated variants.",
+    "description": "BMW M4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 3 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "3 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/BMW M4 BLACK - 850RS.png",
+        "relativePath": "BMW M4 BLACK - 850RS.png",
+        "filename": "BMW M4 BLACK - 850RS.png",
+        "price": 850,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/BMW M4 BLUE - 850RS.png",
+        "relativePath": "BMW M4 BLUE - 850RS.png",
+        "filename": "BMW M4 BLUE - 850RS.png",
+        "price": 850,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/BMW M4 RED - 850RS.png",
+        "relativePath": "BMW M4 RED - 850RS.png",
+        "filename": "BMW M4 RED - 850RS.png",
+        "price": 850,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 11
+  },
+  {
+    "slug": "lamborghini",
+    "modelKey": "lamborghini",
+    "name": "Lamborghini",
+    "category": "Diecast Cars",
+    "basePrice": 850,
+    "minPrice": 850,
+    "maxPrice": 850,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Lamborghini is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/LAMBORGHINI BLACK - 850RS.png",
+        "relativePath": "LAMBORGHINI BLACK - 850RS.png",
+        "filename": "LAMBORGHINI BLACK - 850RS.png",
+        "price": 850,
+        "width": 1230,
+        "height": 1278,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Grey",
+        "colorSlug": "grey",
+        "colorHex": "#6B7280",
+        "imageUrl": "/products/LAMBORGHINI GREY - 850RS.png",
+        "relativePath": "LAMBORGHINI GREY - 850RS.png",
+        "filename": "LAMBORGHINI GREY - 850RS.png",
+        "price": 850,
+        "width": 1230,
+        "height": 1278,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 12
+  },
+  {
+    "slug": "mustang-drift-rc-car",
+    "modelKey": "mustang-drift-rc-car",
+    "name": "Mustang Drift RC Car",
+    "category": "RC Cars",
+    "basePrice": 1599,
+    "minPrice": 1599,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Mustang Drift RC Car is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/MUSTANG DRIFT RC CAR - 1599RS.png",
+        "relativePath": "MUSTANG DRIFT RC CAR - 1599RS.png",
+        "filename": "MUSTANG DRIFT RC CAR - 1599RS.png",
+        "price": 1599,
+        "width": 941,
+        "height": 1672,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Purple Phantom",
+        "colorSlug": "purple-phantom",
+        "colorHex": "#7E22CE",
+        "imageUrl": "/products/MUSTANG DRIFT RC CAR - 1800RS.png",
+        "relativePath": "MUSTANG DRIFT RC CAR - 1800RS.png",
+        "filename": "MUSTANG DRIFT RC CAR - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 13
+  },
+  {
+    "slug": "buddha",
+    "modelKey": "buddha",
+    "name": "Buddha",
+    "category": "Dolls & Plush",
+    "basePrice": 270,
+    "minPrice": 270,
+    "maxPrice": 270,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated dolls & plush piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Buddha is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Dolls & Plush"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/BUDHA BLUE - 270RS.png",
+        "relativePath": "BUDHA BLUE - 270RS.png",
+        "filename": "BUDHA BLUE - 270RS.png",
+        "price": 270,
+        "width": 1145,
+        "height": 1374,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red & Gold",
+        "colorSlug": "red-gold",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/BUDHA - 270 RS.png",
+        "relativePath": "BUDHA - 270 RS.png",
+        "filename": "BUDHA - 270 RS.png",
+        "price": 270,
+        "width": 1127,
+        "height": 1396,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "budget-metal-cars",
+    "modelKey": "budget-metal-cars",
+    "name": "Budget Metal Cars",
+    "category": "Diecast Cars",
+    "basePrice": 199,
+    "minPrice": 199,
+    "maxPrice": 199,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "green",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 4 curated variants.",
+    "description": "Budget Metal Cars is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 4 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "4 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Green",
+        "colorSlug": "green",
+        "colorHex": "#16A34A",
+        "imageUrl": "/products/BUDGET METAL CARS GREEN  - 199RS.png",
+        "relativePath": "BUDGET METAL CARS GREEN  - 199RS.png",
+        "filename": "BUDGET METAL CARS GREEN  - 199RS.png",
+        "price": 199,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/BUDGET METAL CARS RED - 199RS.png",
+        "relativePath": "BUDGET METAL CARS RED - 199RS.png",
+        "filename": "BUDGET METAL CARS RED - 199RS.png",
+        "price": 199,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "White",
+        "colorSlug": "white",
+        "colorHex": "#FAFAFA",
+        "imageUrl": "/products/BUDGET METAL CARS WHITE - 199RS.png",
+        "relativePath": "BUDGET METAL CARS WHITE - 199RS.png",
+        "filename": "BUDGET METAL CARS WHITE - 199RS.png",
+        "price": 199,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Yellow",
+        "colorSlug": "yellow",
+        "colorHex": "#EAB308",
+        "imageUrl": "/products/BUDGET METAL CARS - 199RS.png",
+        "relativePath": "BUDGET METAL CARS - 199RS.png",
+        "filename": "BUDGET METAL CARS - 199RS.png",
+        "price": 199,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "dodge-challenger-srt",
+    "modelKey": "dodge-challenger-srt",
+    "name": "Dodge Challenger SRT",
+    "category": "Diecast Cars",
+    "basePrice": 850,
+    "minPrice": 850,
+    "maxPrice": 850,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Dodge Challenger SRT is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/DODGE CHALLENGER BLACK - 850RS.png",
+        "relativePath": "DODGE CHALLENGER BLACK - 850RS.png",
+        "filename": "DODGE CHALLENGER BLACK - 850RS.png",
+        "price": 850,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/DODGE CHALLENGER RED - 850RS.png",
+        "relativePath": "DODGE CHALLENGER RED - 850RS.png",
+        "filename": "DODGE CHALLENGER RED - 850RS.png",
+        "price": 850,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "mini-drift-rc-car",
+    "modelKey": "mini-drift-rc-car",
+    "name": "Mini Drift RC Car",
+    "category": "RC Cars",
+    "basePrice": 999,
+    "minPrice": 999,
+    "maxPrice": 999,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Mini Drift RC Car is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/MINI DRIFT RC CAR BLUE - 999 RS.png",
+        "relativePath": "MINI DRIFT RC CAR BLUE - 999 RS.png",
+        "filename": "MINI DRIFT RC CAR BLUE - 999 RS.png",
+        "price": 999,
+        "width": 1087,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Pink",
+        "colorSlug": "pink",
+        "colorHex": "#F472B6",
+        "imageUrl": "/products/MINI DRIFT RC CAR PINK - 999 RS.png",
+        "relativePath": "MINI DRIFT RC CAR PINK - 999 RS.png",
+        "filename": "MINI DRIFT RC CAR PINK - 999 RS.png",
+        "price": 999,
+        "width": 1087,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "mini-floating-gifts",
+    "modelKey": "mini-floating-gifts",
+    "name": "Mini Floating Gifts",
+    "category": "Gifts & Decor",
+    "basePrice": 300,
+    "minPrice": 300,
+    "maxPrice": 300,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated gifts & decor piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 5 curated variants.",
+    "description": "Mini Floating Gifts is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 5 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Gifts & Decor"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "5 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/MINI FLOATING GIFTS BLUE - 300RS.png",
+        "relativePath": "MINI FLOATING GIFTS BLUE - 300RS.png",
+        "filename": "MINI FLOATING GIFTS BLUE - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Green",
+        "colorSlug": "green",
+        "colorHex": "#16A34A",
+        "imageUrl": "/products/MINI FLOATING GIFTS GREEN - 300RS.png",
+        "relativePath": "MINI FLOATING GIFTS GREEN - 300RS.png",
+        "filename": "MINI FLOATING GIFTS GREEN - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Pink",
+        "colorSlug": "pink",
+        "colorHex": "#F472B6",
+        "imageUrl": "/products/MINI FLOATING GIFTS PINK - 300RS.png",
+        "relativePath": "MINI FLOATING GIFTS PINK - 300RS.png",
+        "filename": "MINI FLOATING GIFTS PINK - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Violet",
+        "colorSlug": "violet",
+        "colorHex": "#8B5CF6",
+        "imageUrl": "/products/MINI FLOATING GIFTS VOILET - 300RS.png",
+        "relativePath": "MINI FLOATING GIFTS VOILET - 300RS.png",
+        "filename": "MINI FLOATING GIFTS VOILET - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Yellow",
+        "colorSlug": "yellow",
+        "colorHex": "#EAB308",
+        "imageUrl": "/products/MINI FLOATING GIFTS YELLOW - 300RS.png",
+        "relativePath": "MINI FLOATING GIFTS YELLOW - 300RS.png",
+        "filename": "MINI FLOATING GIFTS YELLOW - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "premium-thar-roxx",
+    "modelKey": "premium-thar-roxx",
+    "name": "Premium Thar Roxx",
+    "category": "Diecast Cars",
+    "basePrice": 1400,
+    "minPrice": 1400,
+    "maxPrice": 1400,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
+    "description": "Premium Thar Roxx is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "2 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/PREMIUM THAR ROXX BLACK - 1400RS.png",
+        "relativePath": "PREMIUM THAR ROXX BLACK - 1400RS.png",
+        "filename": "PREMIUM THAR ROXX BLACK - 1400RS.png",
+        "price": 1400,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/PREMIUM THAR ROXX RED - 1400RS.png",
+        "relativePath": "PREMIUM THAR ROXX RED - 1400RS.png",
+        "filename": "PREMIUM THAR ROXX RED - 1400RS.png",
+        "price": 1400,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "table-lamp",
+    "modelKey": "table-lamp",
+    "name": "Table Lamp",
+    "category": "Gifts & Decor",
+    "basePrice": 400,
+    "minPrice": 400,
+    "maxPrice": 400,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated gifts & decor piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 3 curated variants.",
+    "description": "Table Lamp is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 3 curated variants.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Gifts & Decor"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      },
+      {
+        "label": "Options",
+        "value": "3 Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/TABLE LAMP BLUE  - 400RS.png",
+        "relativePath": "TABLE LAMP BLUE  - 400RS.png",
+        "filename": "TABLE LAMP BLUE  - 400RS.png",
+        "price": 400,
+        "width": 1088,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Green",
+        "colorSlug": "green",
+        "colorHex": "#16A34A",
+        "imageUrl": "/products/TABLE LAMP GREEN - 400RS.png",
+        "relativePath": "TABLE LAMP GREEN - 400RS.png",
+        "filename": "TABLE LAMP GREEN - 400RS.png",
+        "price": 400,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Sandal",
+        "colorSlug": "sandal",
+        "colorHex": "#E6C79C",
+        "imageUrl": "/products/TABLE LAMP SANDAL - 400RS.png",
+        "relativePath": "TABLE LAMP SANDAL - 400RS.png",
+        "filename": "TABLE LAMP SANDAL - 400RS.png",
+        "price": 400,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 15
+  },
+  {
+    "slug": "audi-racing-edition",
+    "modelKey": "audi-racing-edition",
+    "name": "Audi Racing Edition",
+    "category": "Diecast Cars",
+    "basePrice": 1500,
+    "minPrice": 1500,
+    "maxPrice": 1500,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Audi Racing Edition is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/AUDI RACING EDITION - 1500RS.png",
+        "relativePath": "AUDI RACING EDITION - 1500RS.png",
+        "filename": "AUDI RACING EDITION - 1500RS.png",
+        "price": 1500,
+        "width": 1774,
+        "height": 887,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "bmw-e30-cocacola-edition",
+    "modelKey": "bmw-e30-cocacola-edition",
+    "name": "BMW E30 Cocacola Edition",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "BMW E30 Cocacola Edition is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/BMW E30 COCACOLA EDITION - 1800RS.png",
+        "relativePath": "BMW E30 COCACOLA EDITION - 1800RS.png",
+        "filename": "BMW E30 COCACOLA EDITION - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "bmw-e30-collector",
+    "modelKey": "bmw-e30-collector",
+    "name": "BMW E30 Collector",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "BMW E30 Collector is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/BMW E30 BLACK - 1800RS.png",
+        "relativePath": "BMW E30 BLACK - 1800RS.png",
+        "filename": "BMW E30 BLACK - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "bmw-m4-dragon-frame",
+    "modelKey": "bmw-m4-dragon-frame",
+    "name": "BMW M4 Dragon Frame",
+    "category": "Wall Frames",
+    "basePrice": 1300,
+    "minPrice": 1300,
+    "maxPrice": 1300,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "3D shadow-box wall frame uniting a metallic BMW M4 centerpiece with striking dragon artwork.",
+    "description": "A bold collector shadow-box piece pairing precision BMW M4 diecast detailing with dramatic dragon backdrop illustration inside a crisp gallery frame.",
+    "specs": [
+      {
+        "label": "Collection",
+        "value": "Framed Motorsport Art"
+      },
+      {
+        "label": "Frame Finish",
+        "value": "Gallery Shadow Box Frame"
+      },
+      {
+        "label": "Mounting",
+        "value": "Wall Hook & Tabletop Display"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/BMW M4 DRAGON FRAME - 1300 RS.png",
+        "relativePath": "BMW M4 DRAGON FRAME - 1300 RS.png",
+        "filename": "BMW M4 DRAGON FRAME - 1300 RS.png",
+        "price": 1300,
+        "width": 1087,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "bmw-m4-gt-edition",
+    "modelKey": "bmw-m4-gt-edition",
+    "name": "BMW M4 GT Edition",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "BMW M4 GT Edition is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/BMW M4 BLUE - 1800RS.png",
+        "relativePath": "BMW M4 BLUE - 1800RS.png",
+        "filename": "BMW M4 BLUE - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "cca-licensed-supra",
+    "modelKey": "cca-licensed-supra",
+    "name": "CCA Licensed Supra",
+    "category": "Diecast Cars",
+    "basePrice": 499,
+    "minPrice": 499,
+    "maxPrice": 499,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "CCA Licensed Supra is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/CCA LICENSED SUPRA - 499 RS.png",
+        "relativePath": "CCA LICENSED SUPRA - 499 RS.png",
+        "filename": "CCA LICENSED SUPRA - 499 RS.png",
+        "price": 499,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "doge-green",
+    "modelKey": "doge",
+    "name": "Doge Green",
+    "category": "Diecast Cars",
+    "basePrice": 210,
+    "minPrice": 210,
+    "maxPrice": 210,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "green",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Doge Green is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Green",
+        "colorSlug": "green",
+        "colorHex": "#16A34A",
+        "imageUrl": "/products/DOGE GREEN - 210RS.png",
+        "relativePath": "DOGE GREEN - 210RS.png",
+        "filename": "DOGE GREEN - 210RS.png",
+        "price": 210,
+        "width": 941,
+        "height": 1672,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "f1-rc-car-with-smoke",
+    "modelKey": "f1-rc-car-with-smoke",
+    "name": "F1 RC Car With Smoke",
+    "category": "RC Cars",
+    "basePrice": 850,
+    "minPrice": 850,
+    "maxPrice": 850,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "F1 RC Car With Smoke is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/F1 RC CAR WITH SMOKE - 850RS.png",
+        "relativePath": "F1 RC CAR WITH SMOKE - 850RS.png",
+        "filename": "F1 RC CAR WITH SMOKE - 850RS.png",
+        "price": 850,
+        "width": 1241,
+        "height": 1268,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "fish-bottle",
+    "modelKey": "fish-bottle",
+    "name": "Fish Bottle",
+    "category": "Gifts & Decor",
+    "basePrice": 200,
+    "minPrice": 200,
+    "maxPrice": 200,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated gifts & decor piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Fish Bottle is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Gifts & Decor"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/FISH BOTTEL - 200RS.png",
+        "relativePath": "FISH BOTTEL - 200RS.png",
+        "filename": "FISH BOTTEL - 200RS.png",
+        "price": 200,
+        "width": 1087,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "ganapathy",
+    "modelKey": "ganapathy",
+    "name": "Ganapathy",
+    "category": "Dolls & Plush",
+    "basePrice": 270,
+    "minPrice": 270,
+    "maxPrice": 270,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated dolls & plush piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Ganapathy is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Dolls & Plush"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/GANAPATHY - 270RS.png",
+        "relativePath": "GANAPATHY - 270RS.png",
+        "filename": "GANAPATHY - 270RS.png",
+        "price": 270,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "mini-games",
+    "modelKey": "mini-games",
+    "name": "Mini Games",
+    "category": "Gifts & Decor",
+    "basePrice": 230,
+    "minPrice": 230,
+    "maxPrice": 230,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated gifts & decor piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Mini Games is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Gifts & Decor"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/MINI GAMES - 230RS.png",
+        "relativePath": "MINI GAMES - 230RS.png",
+        "filename": "MINI GAMES - 230RS.png",
+        "price": 230,
+        "width": 1774,
+        "height": 887,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "mini-rc-bus-coca-cola-edition",
+    "modelKey": "mini-rc-bus-coca-cola-edition",
+    "name": "Mini RC Bus Coca Cola Edition",
+    "category": "RC Cars",
+    "basePrice": 1200,
+    "minPrice": 1200,
+    "maxPrice": 1200,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Mini RC Bus Coca Cola Edition is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/MINI RC BUS COCA COLA EDITION - 1200RS.png",
+        "relativePath": "MINI RC BUS COCA COLA EDITION - 1200RS.png",
+        "filename": "MINI RC BUS COCA COLA EDITION - 1200RS.png",
+        "price": 1200,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "modified-skyline-r34",
+    "modelKey": "modified-skyline-r34",
+    "name": "Modified Skyline R34",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Modified Skyline R34 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/MODIFIED SKYLINE R34 - 1800RS.png",
+        "relativePath": "MODIFIED SKYLINE R34 - 1800RS.png",
+        "filename": "MODIFIED SKYLINE R34 - 1800RS.png",
+        "price": 1800,
+        "width": 1774,
+        "height": 887,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "porsche-911-gt3-rs",
+    "modelKey": "porsche-911-gt3-rs",
+    "name": "Porsche 911 GT3 RS",
+    "category": "Diecast Cars",
+    "basePrice": 1475,
+    "minPrice": 1475,
+    "maxPrice": 1475,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Porsche 911 GT3 RS is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PORSCHE 911 GT3 RS - 1475 RS.png",
+        "relativePath": "PORSCHE 911 GT3 RS - 1475 RS.png",
+        "filename": "PORSCHE 911 GT3 RS - 1475 RS.png",
+        "price": 1475,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "porsche-frame",
+    "modelKey": "porsche-frame",
+    "name": "Porsche Frame",
+    "category": "Wall Frames",
+    "basePrice": 599,
+    "minPrice": 599,
+    "maxPrice": 599,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Minimalist collector wall frame featuring a sculpted Porsche coupe mounted on a clean studio backdrop.",
+    "description": "Designed for clean study desks and living spaces, the Porsche Frame combines a detailed diecast Porsche centerpiece with a crisp gallery border.",
+    "specs": [
+      {
+        "label": "Collection",
+        "value": "Framed Motorsport Art"
+      },
+      {
+        "label": "Mounting",
+        "value": "Wall & Desk Display"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PORSCHE FRAME - 599RS.png",
+        "relativePath": "PORSCHE FRAME - 599RS.png",
+        "filename": "PORSCHE FRAME - 599RS.png",
+        "price": 599,
+        "width": 1086,
+        "height": 1448,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "premium-e30-drift-rc-car-black",
+    "modelKey": "premium-e30-drift-rc-car",
+    "name": "Premium E30 Drift RC Car Black",
+    "category": "RC Cars",
+    "basePrice": 3599,
+    "minPrice": 3599,
+    "maxPrice": 3599,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Premium E30 Drift RC Car Black is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/PREMIUM E30 DRIFT RC CAR BLACK - 3599 RS.png",
+        "relativePath": "PREMIUM E30 DRIFT RC CAR BLACK - 3599 RS.png",
+        "filename": "PREMIUM E30 DRIFT RC CAR BLACK - 3599 RS.png",
+        "price": 3599,
+        "width": 1216,
+        "height": 1293,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "premium-skyline-paulwalker",
+    "modelKey": "premium-skyline-paulwalker",
+    "name": "Premium Skyline Paulwalker",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Premium Skyline Paulwalker is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUM SKYLINE PAULWALKER - 1800RS.png",
+        "relativePath": "PREMIUM SKYLINE PAULWALKER - 1800RS.png",
+        "filename": "PREMIUM SKYLINE PAULWALKER - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "premium-supra-mk4",
+    "modelKey": "premium-supra-mk4",
+    "name": "Premium Supra MK4",
+    "category": "Diecast Cars",
+    "basePrice": 2300,
+    "minPrice": 2300,
+    "maxPrice": 2300,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Premium Supra MK4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUM SUPRA MK4 - 2300 RS.png",
+        "relativePath": "PREMIUM SUPRA MK4 - 2300 RS.png",
+        "filename": "PREMIUM SUPRA MK4 - 2300 RS.png",
+        "price": 2300,
+        "width": 1774,
+        "height": 887,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "premium-xuv",
+    "modelKey": "premium-xuv",
+    "name": "Premium XUV",
+    "category": "Diecast Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Premium XUV is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUM XUV - 1800RS.png",
+        "relativePath": "PREMIUM XUV - 1800RS.png",
+        "filename": "PREMIUM XUV - 1800RS.png",
+        "price": 1800,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "royal-enfield-bullet-red",
+    "modelKey": "royal-enfield-bullet",
+    "name": "Royal Enfield Bullet Red",
+    "category": "Scale Bikes",
+    "basePrice": 850,
+    "minPrice": 850,
+    "maxPrice": 850,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "red",
+    "shortDescription": "Curated scale bikes piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Royal Enfield Bullet Red is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Scale Bikes"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/ROYAL ENFIELD BULLET RED - 850RS.png",
+        "relativePath": "ROYAL ENFIELD BULLET RED - 850RS.png",
+        "filename": "ROYAL ENFIELD BULLET RED - 850RS.png",
+        "price": 850,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "suzuki-hayabusa-black",
+    "modelKey": "suzuki-hayabusa",
+    "name": "Suzuki Hayabusa Black",
+    "category": "Scale Bikes",
+    "basePrice": 1500,
+    "minPrice": 1500,
+    "maxPrice": 1500,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "black",
+    "shortDescription": "Curated scale bikes piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Suzuki Hayabusa Black is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Scale Bikes"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/SUZUKI HAYABUSA BLACK - 1500RS.png",
+        "relativePath": "SUZUKI HAYABUSA BLACK - 1500RS.png",
+        "filename": "SUZUKI HAYABUSA BLACK - 1500RS.png",
+        "price": 1500,
+        "width": 1201,
+        "height": 1309,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "trending-premium-bmw-m4",
+    "modelKey": "trending-premium-bmw-m4",
+    "name": "Trending Premium BMW M4",
+    "category": "Diecast Cars",
+    "basePrice": 2100,
+    "minPrice": 2100,
+    "maxPrice": 2100,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Trending Premium BMW M4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "relativePath": "TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "filename": "TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "price": 2100,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 8
+    "count": 42
   },
   {
     "name": "Diecast Cars",
-    "count": 4
+    "count": 23
   },
   {
-    "name": "Dolls & Plush",
+    "name": "RC Cars",
+    "count": 5
+  },
+  {
+    "name": "Scale Bikes",
     "count": 2
   },
   {
     "name": "Wall Frames",
-    "count": 2
+    "count": 4
+  },
+  {
+    "name": "Dolls & Plush",
+    "count": 4
+  },
+  {
+    "name": "Gifts & Decor",
+    "count": 4
   }
 ];
 

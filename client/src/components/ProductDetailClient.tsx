@@ -20,6 +20,7 @@ import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
 import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
+import { SmartImage } from './SmartImage';
 import { useStore } from '@/context/StoreContext';
 import { WHATSAPP_DISPLAY_NUMBER } from '@/lib/business';
 import { buildSingleOrderMessage, buildWhatsAppUrl, formatINR } from '@/lib/whatsapp';
@@ -69,6 +70,19 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   const activeVariant: ProductVariant =
     product.variants.find((v) => v.colorSlug === selectedColorSlug) || product.variants[0];
 
+  const handleSelectColor = (colorSlug: string) => {
+    setSelectedColorSlug(colorSlug);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (colorSlug && colorSlug !== 'standard') {
+        url.searchParams.set('color', colorSlug);
+      } else {
+        url.searchParams.delete('color');
+      }
+      window.history.replaceState(null, '', url.pathname + url.search);
+    }
+  };
+
   const wishlisted = isWishlisted(product.slug);
 
   const handleProceedToCheckout = () => {
@@ -80,8 +94,10 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   const handleDirectWhatsApp = () => {
     if (!activeVariant.available) return;
     const message = buildSingleOrderMessage({
+      productSlug: product.slug,
       productName: product.name,
       colorName: activeVariant.colorName,
+      colorSlug: activeVariant.colorSlug,
       quantity,
       unitPrice: activeVariant.price,
     });
@@ -112,16 +128,26 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
         <div className="lg:col-span-7">
           <div className="relative flex aspect-[4/4] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-8 shadow-[0_6px_30px_rgba(0,0,0,0.03)] sm:aspect-[5/4] sm:p-12">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeVariant.imageUrl}
-                src={activeVariant.imageUrl}
-                alt={`${product.name} - ${activeVariant.colorName}`}
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="max-h-full max-w-full object-contain"
-              />
+                className="flex h-full w-full items-center justify-center"
+              >
+                <SmartImage
+                  src={activeVariant.imageUrl}
+                  alt={`${product.name}${activeVariant.colorName !== 'Standard' ? ` ${activeVariant.colorName}` : ''} – ${product.category} at GIFT AND GEAR Nellimoodu, Trivandrum`}
+                  width={activeVariant.width}
+                  height={activeVariant.height}
+                  sizes="(max-width: 1024px) 92vw, 56vw"
+                  priority
+                  quality={90}
+                  className="max-h-full max-w-full object-contain"
+                  fallbackLabel={product.name}
+                />
+              </motion.div>
             </AnimatePresence>
 
             <span className="absolute left-5 top-5 rounded-full border border-neutral-200 bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-600">
@@ -139,7 +165,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     key={variant.colorSlug}
                     type="button"
                     disabled={!variant.available}
-                    onClick={() => setSelectedColorSlug(variant.colorSlug)}
+                    onClick={() => handleSelectColor(variant.colorSlug)}
                     className={`flex flex-col items-center gap-1.5 rounded-2xl border bg-white p-2.5 transition-all ${
                       !variant.available
                         ? 'cursor-not-allowed border-neutral-200 opacity-40'
@@ -149,10 +175,15 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     }`}
                   >
                     <div className="flex h-14 w-full items-center justify-center">
-                      <img
+                      <SmartImage
                         src={variant.imageUrl}
                         alt={variant.colorName}
+                        width={variant.width}
+                        height={variant.height}
+                        sizes="112px"
+                        quality={75}
                         className="h-full w-full object-contain"
+                        fallbackLabel={variant.colorName}
                       />
                     </div>
                     <span className="text-[11px] font-medium text-neutral-700">
@@ -218,7 +249,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 <ColourSwatches
                   variants={product.variants}
                   selectedColorSlug={activeVariant.colorSlug}
-                  onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
+                  onSelect={(variant) => handleSelectColor(variant.colorSlug)}
                   size="lg"
                 />
               </div>

@@ -7,6 +7,7 @@ import { ArrowRight, Heart, Trash2, X } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { PRODUCTS } from '@/data/catalogue';
 import { formatINR } from '@/lib/whatsapp';
+import { SmartImage } from './SmartImage';
 
 export function WishlistDrawer() {
   const { wishlist, isWishlistOpen, setIsWishlistOpen, toggleWishlist } = useStore();
@@ -77,10 +78,15 @@ export function WishlistDrawer() {
                           onClick={() => setIsWishlistOpen(false)}
                           className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-neutral-200/70 bg-white p-2"
                         >
-                          <img
+                          <SmartImage
                             src={defaultVariant.imageUrl}
                             alt={product.name}
+                            width={defaultVariant.width}
+                            height={defaultVariant.height}
+                            sizes="80px"
+                            quality={80}
                             className="h-full w-full object-contain"
+                            fallbackLabel={product.name}
                           />
                         </Link>
                         <div className="flex-1">

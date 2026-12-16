@@ -45,6 +45,33 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../src/app/collectible-toys-kerala/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/collectible-toys-kerala">> = Specific
+  const handler = {} as typeof import("../../src/app/collectible-toys-kerala/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/diecast-model-cars-trivandrum/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/diecast-model-cars-trivandrum">> = Specific
+  const handler = {} as typeof import("../../src/app/diecast-model-cars-trivandrum/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/gift-shop-nellimoodu/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/gift-shop-nellimoodu">> = Specific
+  const handler = {} as typeof import("../../src/app/gift-shop-nellimoodu/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/">> = Specific
@@ -63,11 +90,29 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../src/app/toy-shop-nellimoodu/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/toy-shop-nellimoodu">> = Specific
+  const handler = {} as typeof import("../../src/app/toy-shop-nellimoodu/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
 
 
 
 
 
+
+
+// Validate ../../src/app/checkout/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/checkout">> = Specific
+  const handler = {} as typeof import("../../src/app/checkout/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
 
 // Validate ../../src/app/layout.tsx
 {

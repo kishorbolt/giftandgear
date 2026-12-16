@@ -5,14 +5,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Award, Gift, Sparkles } from 'lucide-react';
 import { BRAND_LOGO_PATH, PRODUCTS } from '@/data/catalogue';
+import { SmartImage } from './SmartImage';
 
 export function OurStorySection() {
-  const showcaseFrame =
-    PRODUCTS.find((p) => p.slug === 'bmw-m4-frame')?.variants[0]?.imageUrl ||
-    PRODUCTS[0]?.variants[0]?.imageUrl;
-  const showcaseTeddy =
-    PRODUCTS.find((p) => p.slug === 'cute-teddy-with-ring')?.variants[0]?.imageUrl ||
-    PRODUCTS[1]?.variants[0]?.imageUrl;
+  const frameProduct = PRODUCTS.find((p) => p.slug === 'bmw-m4-frame') || PRODUCTS[0];
+  const teddyProduct = PRODUCTS.find((p) => p.slug === 'cute-teddy-with-ring') || PRODUCTS[1];
+  const showcaseFrame = frameProduct?.variants[0];
+  const showcaseTeddy = teddyProduct?.variants[0];
 
   return (
     <section id="our-story" className="border-t border-neutral-200/80 bg-neutral-50/60">
@@ -26,25 +25,45 @@ export function OurStorySection() {
           className="grid grid-cols-2 gap-4 lg:col-span-6"
         >
           <div className="flex aspect-[4/5] items-center justify-center rounded-3xl border border-neutral-200/80 bg-white p-5 shadow-xs">
-            <img
-              src={showcaseFrame}
-              alt="BMW M4 Frame craftsmanship"
-              className="h-full w-full object-contain"
-            />
+            {showcaseFrame && (
+              <SmartImage
+                src={showcaseFrame.imageUrl}
+                alt="BMW M4 Frame craftsmanship"
+                width={showcaseFrame.width}
+                height={showcaseFrame.height}
+                sizes="(max-width: 1024px) 45vw, 24vw"
+                quality={85}
+                className="h-full w-full object-contain"
+                fallbackLabel="BMW M4 Frame"
+              />
+            )}
           </div>
           <div className="mt-8 flex flex-col gap-4">
             <div className="flex aspect-square items-center justify-center rounded-3xl border border-neutral-200/80 bg-white p-5 shadow-xs">
-              <img
-                src={showcaseTeddy}
-                alt="Cute Teddy With Ring keepsake"
-                className="h-full w-full object-contain"
-              />
+              {showcaseTeddy && (
+                <SmartImage
+                  src={showcaseTeddy.imageUrl}
+                  alt="Cute Teddy With Ring keepsake"
+                  width={showcaseTeddy.width}
+                  height={showcaseTeddy.height}
+                  sizes="(max-width: 1024px) 45vw, 24vw"
+                  quality={85}
+                  className="h-full w-full object-contain"
+                  fallbackLabel="Cute Teddy With Ring"
+                />
+              )}
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white p-3.5 shadow-xs">
-              <img
+              <SmartImage
                 src={BRAND_LOGO_PATH}
                 alt="GIFT AND GEAR Est. 2026"
-                className="h-11 w-11 rounded-full border border-neutral-200 object-contain p-0.5"
+                width={88}
+                height={88}
+                sizes="44px"
+                quality={85}
+                containerClassName="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-white p-0.5"
+                className="h-full w-full object-contain"
+                fallbackLabel="G&G"
               />
               <div>
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-neutral-950">

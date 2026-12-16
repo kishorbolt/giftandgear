@@ -1,4 +1,12 @@
 {
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/products/[slug]/page": "app/products/[slug]/page.js"
+  "/gift-shop-nellimoodu/page": "app/gift-shop-nellimoodu/page.js",
+  "/diecast-model-cars-trivandrum/page": "app/diecast-model-cars-trivandrum/page.js",
+  "/collectible-toys-kerala/page": "app/collectible-toys-kerala/page.js",
+  "/toy-shop-nellimoodu/page": "app/toy-shop-nellimoodu/page.js",
+  "/products/[slug]/page": "app/products/[slug]/page.js",
+  "/checkout/page": "app/checkout/page.js"
 }

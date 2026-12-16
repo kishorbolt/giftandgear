@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
+import { SmartImage } from './SmartImage';
 import { useStore } from '@/context/StoreContext';
 import { formatINR } from '@/lib/whatsapp';
 
@@ -78,16 +79,25 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
           {/* Left Visual Stage */}
           <div className="relative flex min-h-[300px] items-center justify-center bg-neutral-50 p-8 sm:min-h-[420px]">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeVariant.imageUrl}
-                src={activeVariant.imageUrl}
-                alt={`${product.name} - ${activeVariant.colorName}`}
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.2 }}
-                className="max-h-[340px] w-full object-contain"
-              />
+                className="flex h-[320px] w-full items-center justify-center"
+              >
+                <SmartImage
+                  src={activeVariant.imageUrl}
+                  alt={`${product.name} - ${activeVariant.colorName}`}
+                  width={activeVariant.width}
+                  height={activeVariant.height}
+                  sizes="(max-width: 768px) 90vw, 420px"
+                  quality={85}
+                  className="max-h-[320px] w-full object-contain"
+                  fallbackLabel={product.name}
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 

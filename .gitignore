@@ -1,4 +1,3 @@
-
 # Dependencies
 node_modules/
 **/node_modules/
@@ -9,8 +8,10 @@ node_modules/
 
 # Build outputs
 out/
+**/out/
 dist/
 build/
+*.tsbuildinfo
 
 # Environment files
 .env

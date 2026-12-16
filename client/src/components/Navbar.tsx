@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, Instagram, Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from '@/context/StoreContext';
@@ -49,9 +50,13 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-3 font-display text-base font-semibold uppercase tracking-[0.2em] text-neutral-950 sm:text-lg"
         >
-          <img
+          <Image
             src={BRAND_LOGO_PATH}
             alt="GIFT AND GEAR Logo"
+            width={128}
+            height={128}
+            priority
+            quality={90}
             className="h-14 w-auto shrink-0 rounded-xl object-contain sm:h-16"
           />
           <span className="hidden sm:inline">GIFT AND GEAR</span>
@@ -117,9 +122,11 @@ export function Navbar() {
             >
               <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <img
+                  <Image
                     src={BRAND_LOGO_PATH}
                     alt="GIFT AND GEAR"
+                    width={88}
+                    height={88}
                     className="h-11 w-auto rounded-lg object-contain"
                   />
                   <span className="font-display text-xs font-semibold uppercase tracking-[0.2em]">

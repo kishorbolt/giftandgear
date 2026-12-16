@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  CheckCircle2,
   MapPin,
   MessageCircle,
   Minus,
@@ -17,6 +16,7 @@ import { useStore } from '@/context/StoreContext';
 import { getProductBySlug } from '@/data/catalogue';
 import { FREE_DELIVERY_THRESHOLD, STORE_ADDRESS } from '@/lib/business';
 import { buildCheckoutOrderMessage, buildWhatsAppUrl, formatINR } from '@/lib/whatsapp';
+import { SmartImage } from '@/components/SmartImage';
 
 interface FormErrors {
   customerName?: string;
@@ -41,8 +41,6 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [lastGeneratedUrl, setLastGeneratedUrl] = useState<string | null>(null);
-  const [lastMessagePreview, setLastMessagePreview] = useState<string | null>(null);
 
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
@@ -80,8 +78,6 @@ export default function CheckoutPage() {
     });
 
     const whatsappUrl = buildWhatsAppUrl(message);
-    setLastGeneratedUrl(whatsappUrl);
-    setLastMessagePreview(message);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -257,29 +253,6 @@ export default function CheckoutPage() {
                 Place Order via WhatsApp ({formatINR(cartTotal)})
               </button>
             </div>
-
-            {lastGeneratedUrl && lastMessagePreview && (
-              <div className="rounded-3xl border border-emerald-200 bg-emerald-50/60 p-6">
-                <div className="flex items-center gap-2 text-emerald-800">
-                  <CheckCircle2 className="h-5 w-5" />
-                  <p className="font-display text-sm font-semibold">
-                    WhatsApp Order Ready — Press Send in WhatsApp to Submit!
-                  </p>
-                </div>
-                <pre className="mt-3 whitespace-pre-wrap rounded-2xl border border-emerald-200/80 bg-white p-4 font-mono text-xs text-neutral-700">
-                  {lastMessagePreview}
-                </pre>
-                <a
-                  href={lastGeneratedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-neutral-800"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Open WhatsApp Again
-                </a>
-              </div>
-            )}
           </form>
 
           {/* Right: Order Summary */}
@@ -299,11 +272,16 @@ export default function CheckoutPage() {
                       key={`${item.productSlug}-${item.colorSlug}`}
                       className="flex gap-3.5 rounded-2xl border border-neutral-200 bg-white p-3.5"
                     >
-                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-neutral-100 bg-neutral-50 p-2">
-                        <img
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50 p-2">
+                        <SmartImage
                           src={item.imageUrl}
                           alt={`${item.productName} - ${item.colorName}`}
+                          width={160}
+                          height={160}
+                          sizes="80px"
+                          quality={80}
                           className="h-full w-full object-contain"
+                          fallbackLabel={item.productName}
                         />
                       </div>
 

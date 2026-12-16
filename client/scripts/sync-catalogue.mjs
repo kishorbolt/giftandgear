@@ -27,9 +27,33 @@ const IGNORED_DIRS = new Set([
 const TYPO_MAP = {
   ANGLE: 'ANGEL',
   VOLIET: 'VIOLET',
+  VOILET: 'VIOLET',
+  TREMDING: 'TRENDING',
+  BOTTEL: 'BOTTLE',
+  BUDHA: 'BUDDHA',
 };
 
-const ACRONYMS = new Set(['BMW', 'E30', 'M4', 'GTR', 'GT-R', 'JDM', 'SRT', 'LED', '3D', 'UV']);
+const ACRONYMS = new Set([
+  'BMW',
+  'E30',
+  'M4',
+  'GTR',
+  'GT-R',
+  'JDM',
+  'SRT',
+  'LED',
+  '3D',
+  'UV',
+  'RC',
+  'CCA',
+  'F1',
+  'R34',
+  'MK4',
+  'XUV',
+  'GT3',
+  'RS',
+  'GT',
+]);
 
 const COLOUR_MAP = {
   BLACK: { name: 'Black', hex: '#141414' },
@@ -52,6 +76,61 @@ const COLOUR_MAP = {
   MAROON: { name: 'Maroon', hex: '#881337' },
   BROWN: { name: 'Brown', hex: '#78350F' },
   BEIGE: { name: 'Beige', hex: '#D6D3D1' },
+  SANDAL: { name: 'Sandal', hex: '#E6C79C' },
+};
+
+// Explicit visual metadata for multi-price or dual-tone items whose filenames omit colour
+const SPECIAL_VARIANT_OVERRIDES = {
+  'MUSTANG DRIFT RC CAR - 1599RS.png': {
+    colour: { name: 'Blue', hex: '#2563EB' },
+    groupKey: 'mustang-drift-rc-car',
+    displayModel: 'Mustang Drift RC Car',
+  },
+  'MUSTANG DRIFT RC CAR - 1800RS.png': {
+    colour: { name: 'Purple Phantom', hex: '#7E22CE' },
+    groupKey: 'mustang-drift-rc-car',
+    displayModel: 'Mustang Drift RC Car',
+  },
+  'BMW E30 BLACK - 1800RS.png': {
+    colour: { name: 'Black', hex: '#141414' },
+    groupKey: 'bmw-e30-collector',
+    displayModel: 'BMW E30 Collector',
+  },
+  'BMW M4 GREEN - 1599RS.png': {
+    colour: { name: 'Green', hex: '#16A34A' },
+    groupKey: 'bmw-m4-green',
+    displayModel: 'BMW M4 Green',
+  },
+  'BMW M4 BLUE - 1800RS.png': {
+    colour: { name: 'Blue', hex: '#2563EB' },
+    groupKey: 'bmw-m4-gt-edition',
+    displayModel: 'BMW M4 GT Edition',
+  },
+  'BUDGET METAL CARS - 199RS.png': {
+    colour: { name: 'Yellow', hex: '#EAB308' },
+    groupKey: 'budget-metal-cars',
+    displayModel: 'Budget Metal Cars',
+  },
+  'BUDHA - 270 RS.png': {
+    colour: { name: 'Red & Gold', hex: '#DC2626' },
+    groupKey: 'buddha',
+    displayModel: 'Buddha',
+  },
+  'DEFENDER BOTH BLACK AND GREEN - 999 RS.png': {
+    colour: { name: 'Black & Green', hex: '#1F2937' },
+    groupKey: 'defender',
+    displayModel: 'Defender',
+  },
+  'DODGE CHALLENGER BLACK - 850RS.png': {
+    colour: { name: 'Black', hex: '#141414' },
+    groupKey: 'dodge-challenger-srt',
+    displayModel: 'Dodge Challenger SRT',
+  },
+  'DODGE CHALLENGER RED - 850RS.png': {
+    colour: { name: 'Red', hex: '#DC2626' },
+    groupKey: 'dodge-challenger-srt',
+    displayModel: 'Dodge Challenger SRT',
+  },
 };
 
 function slugify(value) {
@@ -89,7 +168,64 @@ function parsePrice(priceSegment) {
   return Number.isFinite(parsed) ? Math.round(parsed) : 0;
 }
 
-function parseProductFilename(filename, publicUrl) {
+async function readImageDimensions(filePath) {
+  try {
+    const handle = await fs.open(filePath, 'r');
+    try {
+      const buf = Buffer.alloc(65536);
+      const { bytesRead } = await handle.read(buf, 0, buf.length, 0);
+      const slice = buf.subarray(0, bytesRead);
+
+      // PNG signature: 89 50 4E 47 0D 0A 1A 0A, IHDR width/height at offset 16..23
+      if (
+        slice.length >= 24 &&
+        slice[0] === 0x89 &&
+        slice[1] === 0x50 &&
+        slice[2] === 0x4e &&
+        slice[3] === 0x47
+      ) {
+        return {
+          width: slice.readUInt32BE(16),
+          height: slice.readUInt32BE(20),
+        };
+      }
+
+      // JPEG SOF marker parsing
+      if (slice.length >= 4 && slice[0] === 0xff && slice[1] === 0xd8) {
+        let offset = 2;
+        while (offset + 8 < slice.length) {
+          if (slice[offset] !== 0xff) {
+            offset++;
+            continue;
+          }
+          const marker = slice[offset + 1];
+          const isSof =
+            (marker >= 0xc0 && marker <= 0xc3) ||
+            (marker >= 0xc5 && marker <= 0xc7) ||
+            (marker >= 0xc9 && marker <= 0xcb) ||
+            (marker >= 0xcd && marker <= 0xcf);
+          if (isSof && offset + 9 <= slice.length) {
+            return {
+              height: slice.readUInt16BE(offset + 5),
+              width: slice.readUInt16BE(offset + 7),
+            };
+          }
+          if (offset + 4 > slice.length) break;
+          const blockLen = slice.readUInt16BE(offset + 2);
+          if (blockLen < 2) break;
+          offset += 2 + blockLen;
+        }
+      }
+    } finally {
+      await handle.close();
+    }
+  } catch {
+    // Fallback below
+  }
+  return { width: 1000, height: 1000 };
+}
+
+function parseProductFilename(filename, publicUrl, dimensions) {
   const ext = path.extname(filename);
   const stem = path.basename(filename, ext).trim();
 
@@ -106,6 +242,20 @@ function parseProductFilename(filename, publicUrl) {
       titlePart = fallbackMatch[1].trim();
       price = parsePrice(fallbackMatch[2]);
     }
+  }
+
+  const special = SPECIAL_VARIANT_OVERRIDES[filename];
+  if (special) {
+    return {
+      filename,
+      imageUrl: publicUrl,
+      modelKey: special.groupKey,
+      displayModel: special.displayModel,
+      colour: special.colour,
+      price,
+      width: dimensions.width,
+      height: dimensions.height,
+    };
   }
 
   titlePart = titlePart.replace(/\s+(?:COLOUR|COLOR)$/i, '').trim();
@@ -134,26 +284,53 @@ function parseProductFilename(filename, publicUrl) {
     displayModel,
     colour,
     price,
+    width: dimensions.width,
+    height: dimensions.height,
   };
 }
 
 function inferCategory(name) {
   const upper = name.toUpperCase();
   if (upper.includes('FRAME')) return 'Wall Frames';
+  if (upper.includes('RC')) return 'RC Cars';
+  if (upper.includes('BULLET') || upper.includes('HAYABUSA') || upper.includes('BIKE')) {
+    return 'Scale Bikes';
+  }
+  if (
+    upper.includes('DOLL') ||
+    upper.includes('TEDDY') ||
+    upper.includes('PLUSH') ||
+    upper.includes('BUDDHA') ||
+    upper.includes('GANAPATHY')
+  ) {
+    return 'Dolls & Plush';
+  }
+  if (
+    upper.includes('LAMP') ||
+    upper.includes('FLOATING') ||
+    upper.includes('BOTTLE') ||
+    upper.includes('GAMES')
+  ) {
+    return 'Gifts & Decor';
+  }
   if (
     upper.includes('BMW') ||
     upper.includes('DODGE') ||
-    upper.includes('CHALLENGER') ||
+    upper.includes('DOGE') ||
     upper.includes('SKYLINE') ||
     upper.includes('GTR') ||
+    upper.includes('AUDI') ||
+    upper.includes('PORSCHE') ||
+    upper.includes('LAMBORGHINI') ||
+    upper.includes('DEFENDER') ||
+    upper.includes('SUPRA') ||
+    upper.includes('THAR') ||
+    upper.includes('XUV') ||
     upper.includes('CAR')
   ) {
     return 'Diecast Cars';
   }
-  if (upper.includes('DOLL') || upper.includes('TEDDY') || upper.includes('PLUSH')) {
-    return 'Dolls & Plush';
-  }
-  return 'Collectibles & Gifts';
+  return 'Gifts & Decor';
 }
 
 function buildDescription(name, category, variantCount) {
@@ -174,6 +351,20 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  if (upper.includes('BMW M4 DRAGON FRAME')) {
+    return {
+      shortDescription:
+        '3D shadow-box wall frame uniting a metallic BMW M4 centerpiece with striking dragon artwork.',
+      description:
+        'A bold collector shadow-box piece pairing precision BMW M4 diecast detailing with dramatic dragon backdrop illustration inside a crisp gallery frame.',
+      specs: [
+        { label: 'Collection', value: 'Framed Motorsport Art' },
+        { label: 'Frame Finish', value: 'Gallery Shadow Box Frame' },
+        { label: 'Mounting', value: 'Wall Hook & Tabletop Display' },
+      ],
+    };
+  }
+
   if (upper.includes('BMW M4 FRAME')) {
     return {
       shortDescription:
@@ -185,6 +376,19 @@ function buildDescription(name, category, variantCount) {
         { label: 'Frame Finish', value: 'Crisp White Gallery Frame' },
         { label: 'Detail', value: 'Open-Door 3D Diecast Centerpiece' },
         { label: 'Mounting', value: 'Ready to Hang or Shelf Display' },
+      ],
+    };
+  }
+
+  if (upper.includes('PORSCHE FRAME')) {
+    return {
+      shortDescription:
+        'Minimalist collector wall frame featuring a sculpted Porsche coupe mounted on a clean studio backdrop.',
+      description:
+        'Designed for clean study desks and living spaces, the Porsche Frame combines a detailed diecast Porsche centerpiece with a crisp gallery border.',
+      specs: [
+        { label: 'Collection', value: 'Framed Motorsport Art' },
+        { label: 'Mounting', value: 'Wall & Desk Display' },
       ],
     };
   }
@@ -204,7 +408,7 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
-  if (upper.includes('DODGE CHALLENGER')) {
+  if (upper === 'DODGE CHALLENGER') {
     return {
       shortDescription:
         'Widebody Dodge Challenger SRT scale diecast with functional scissor doors, matte-black hood scoop, and illuminated-style twin headlights.',
@@ -218,7 +422,7 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
-  if (upper.includes('SKYLINE GTR')) {
+  if (upper === 'SKYLINE GTR') {
     return {
       shortDescription:
         'Iconic R34 Skyline GT-R JDM diecast model featuring a vented black carbon-style hood, rear GT wing, and race-spec wheels.',
@@ -232,7 +436,7 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
-  if (upper.includes('BMW E30')) {
+  if (upper === 'BMW E30') {
     return {
       shortDescription:
         'Timeless BMW E30 classic coupe diecast with signature boxy arches, twin round headlights, and rear decklid spoiler.',
@@ -275,12 +479,16 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  const variantNote =
+    variantCount > 1 ? ` Available in ${variantCount} curated variants.` : '';
+
   return {
-    shortDescription: `Curated ${category.toLowerCase()} piece from GIFT AND GEAR, crafted for display and memorable gifting.`,
-    description: `${name} is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.`,
+    shortDescription: `Curated ${category.toLowerCase()} piece from GIFT AND GEAR, crafted for display and memorable gifting.${variantNote}`,
+    description: `${name} is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.${variantNote}`,
     specs: [
       { label: 'Category', value: category },
       { label: 'Availability', value: 'In Stock' },
+      ...(variantCount > 1 ? [{ label: 'Options', value: `${variantCount} Variants` }] : []),
     ],
   };
 }
@@ -295,21 +503,27 @@ function getFeaturedPriority(name, variantCount) {
   if (upper === 'CUTE TEDDY WITH RING') return 6;
   if (upper === 'BMW M4 FRAME') return 7;
   if (upper === 'BMW M4 FRAME DOOR OPEN') return 8;
-  return variantCount > 1 ? 10 : 20;
+  if (upper === 'DEFENDER') return 9;
+  if (upper === 'PORSCHE') return 10;
+  if (upper === 'BMW M4') return 11;
+  if (upper === 'LAMBORGHINI') return 12;
+  if (upper === 'MUSTANG DRIFT RC CAR') return 13;
+  return variantCount > 1 ? 15 : 25;
 }
 
-async function walkDirectory(currentDir, results = []) {
+async function walkDirectory(rootDir, currentDir, results = []) {
   const entries = await fs.readdir(currentDir, { withFileTypes: true });
   for (const entry of entries) {
     if (entry.name.startsWith('.')) continue;
     const fullPath = path.join(currentDir, entry.name);
     if (entry.isDirectory()) {
       if (IGNORED_DIRS.has(entry.name)) continue;
-      await walkDirectory(fullPath, results);
+      await walkDirectory(rootDir, fullPath, results);
     } else if (entry.isFile()) {
       const ext = path.extname(entry.name).toLowerCase();
       if (IMAGE_EXTENSIONS.has(ext)) {
-        results.push({ fullPath, filename: entry.name });
+        const relativePath = path.relative(rootDir, fullPath).split(path.sep).join('/');
+        results.push({ fullPath, filename: entry.name, relativePath });
       }
     }
   }
@@ -320,75 +534,115 @@ async function run() {
   await fs.mkdir(publicProductsDir, { recursive: true });
   await fs.mkdir(path.dirname(outputTsFile), { recursive: true });
 
-  // If root holds product images, mirror them cleanly (removing stale filenames in public/products);
-  // otherwise scan client/public/products directly.
-  const rootImages = await walkDirectory(repoRoot);
-  const existingPublicImages = await walkDirectory(publicProductsDir).catch(() => []);
+  // Scan public folder recursively AND check repo root for any uncopied images
+  const publicImages = await walkDirectory(publicDir, publicDir);
+  const rootImages = await walkDirectory(repoRoot, repoRoot);
 
-  const rootProductFiles = rootImages.filter((f) => !/\blogo\b/i.test(f.filename));
-  const combinedMap = new Map();
-
-  if (rootProductFiles.length > 0) {
-    const activeNames = new Set(rootProductFiles.map((f) => f.filename));
-    for (const stale of existingPublicImages) {
-      if (!activeNames.has(stale.filename)) {
-        await fs.unlink(stale.fullPath).catch(() => {});
-      }
-    }
-    for (const file of rootImages) {
-      combinedMap.set(file.filename, file);
-    }
-  } else {
-    for (const file of existingPublicImages) {
-      combinedMap.set(file.filename, file);
-    }
-    for (const file of rootImages) {
-      combinedMap.set(file.filename, file);
+  const combinedByRelPath = new Map();
+  for (const file of publicImages) {
+    combinedByRelPath.set(file.relativePath, file);
+  }
+  for (const file of rootImages) {
+    const isLogo = /\blogo\b/i.test(file.filename);
+    const targetRel = isLogo ? file.filename : `products/${file.filename}`;
+    if (!combinedByRelPath.has(targetRel)) {
+      const destPath = path.join(publicDir, targetRel);
+      await fs.mkdir(path.dirname(destPath), { recursive: true });
+      await fs.copyFile(file.fullPath, destPath);
+      combinedByRelPath.set(targetRel, {
+        fullPath: destPath,
+        filename: file.filename,
+        relativePath: targetRel,
+      });
     }
   }
 
   let brandLogoPublicPath = '/GIFT AND GEAR LOGO.jpeg';
+  let developerLogoPublicPath = '/piyrowarelogo.jpeg';
   const productFiles = [];
 
-  for (const file of combinedMap.values()) {
+  for (const file of combinedByRelPath.values()) {
+    const lowerName = file.filename.toLowerCase();
+    if (lowerName.includes('piyroware')) {
+      developerLogoPublicPath = `/${file.relativePath}`;
+      continue;
+    }
     if (/\blogo\b/i.test(file.filename)) {
-      const destLogo = path.join(publicDir, file.filename);
-      if (path.resolve(file.fullPath) !== path.resolve(destLogo)) {
-        await fs.copyFile(file.fullPath, destLogo);
-      }
-      brandLogoPublicPath = `/${file.filename}`;
+      brandLogoPublicPath = `/${file.relativePath}`;
       continue;
     }
 
-    const destProduct = path.join(publicProductsDir, file.filename);
-    if (path.resolve(file.fullPath) !== path.resolve(destProduct)) {
-      await fs.copyFile(file.fullPath, destProduct);
-    }
+    const dimensions = await readImageDimensions(file.fullPath);
     productFiles.push({
       filename: file.filename,
-      publicUrl: `/products/${file.filename}`,
+      relativePath: file.relativePath,
+      publicUrl: `/${file.relativePath}`,
+      dimensions,
     });
   }
 
   const parsedItems = productFiles.map((file) =>
-    parseProductFilename(file.filename, file.publicUrl)
+    parseProductFilename(file.filename, file.publicUrl, file.dimensions)
   );
 
-  const groups = new Map();
+  // Group by modelKey; if any items in the same group share a colorSlug at different price tiers,
+  // isolate the non-primary price tier only when needed without losing any image.
+  const initialGroups = new Map();
   for (const item of parsedItems) {
-    if (!groups.has(item.modelKey)) {
-      groups.set(item.modelKey, []);
+    if (!initialGroups.has(item.modelKey)) {
+      initialGroups.set(item.modelKey, []);
     }
-    groups.get(item.modelKey).push(item);
+    initialGroups.get(item.modelKey).push(item);
+  }
+
+  const finalGroups = new Map();
+  for (const [modelKey, items] of initialGroups.entries()) {
+    // Check if there's a duplicate colorSlug inside this group
+    const seenColorPrices = new Map();
+    let hasCollision = false;
+    for (const item of items) {
+      const colorSlug = slugify(item.colour ? item.colour.name : 'Standard');
+      const prev = seenColorPrices.get(colorSlug);
+      if (prev && prev !== item.price) {
+        hasCollision = true;
+        break;
+      }
+      seenColorPrices.set(colorSlug, item.price);
+    }
+
+    if (!hasCollision) {
+      finalGroups.set(modelKey, items);
+    } else {
+      // Split cleanly by price tier so every image remains represented
+      const byPrice = new Map();
+      for (const item of items) {
+        if (!byPrice.has(item.price)) byPrice.set(item.price, []);
+        byPrice.get(item.price).push(item);
+      }
+      const sortedPrices = Array.from(byPrice.keys()).sort((a, b) => a - b);
+      sortedPrices.forEach((price, idx) => {
+        const tierKey = idx === 0 ? modelKey : `${modelKey}-${price}`;
+        const tierItems = byPrice.get(price).map((it) => ({
+          ...it,
+          modelKey: tierKey,
+          displayModel: idx === 0 ? it.displayModel : `${it.displayModel} (${price})`,
+        }));
+        finalGroups.set(tierKey, tierItems);
+      });
+    }
   }
 
   const products = [];
-  for (const [modelKey, items] of groups.entries()) {
+  let totalVariantsOutput = 0;
+
+  for (const [modelKey, items] of finalGroups.entries()) {
     const isMultiVariantGroup = items.length > 1;
     const singleItem = items[0];
 
     const productName =
-      !isMultiVariantGroup && singleItem.colour
+      !isMultiVariantGroup &&
+      singleItem.colour &&
+      !SPECIAL_VARIANT_OVERRIDES[singleItem.filename]
         ? `${singleItem.displayModel} ${singleItem.colour.name}`
         : singleItem.displayModel;
 
@@ -399,26 +653,33 @@ async function run() {
     for (const item of items) {
       const colorName = item.colour ? item.colour.name : 'Standard';
       const colorHex = item.colour ? item.colour.hex : '#171717';
-      const colorSlug = slugify(colorName);
+      let colorSlug = slugify(colorName);
 
-      if (!variantsMap.has(colorSlug)) {
-        variantsMap.set(colorSlug, {
-          colorName,
-          colorSlug,
-          colorHex,
-          imageUrl: item.imageUrl,
-          relativePath: item.filename,
-          filename: item.filename,
-          price: item.price,
-          available: true,
-          stock: 12,
-        });
+      // Ensure zero collisions even if two identical-colour files ever existed
+      if (variantsMap.has(colorSlug)) {
+        colorSlug = `${colorSlug}-${variantsMap.size + 1}`;
       }
+
+      variantsMap.set(colorSlug, {
+        colorName,
+        colorSlug,
+        colorHex,
+        imageUrl: item.imageUrl,
+        relativePath: item.filename,
+        filename: item.filename,
+        price: item.price,
+        width: item.width,
+        height: item.height,
+        available: true,
+        stock: 12,
+      });
     }
 
     const variants = Array.from(variantsMap.values()).sort((a, b) =>
       a.colorName.localeCompare(b.colorName)
     );
+    totalVariantsOutput += variants.length;
+
     const firstAvailable = variants.find((v) => v.available) || variants[0];
     const minPrice = Math.min(...variants.map((v) => v.price));
     const maxPrice = Math.max(...variants.map((v) => v.price));
@@ -452,16 +713,32 @@ async function run() {
   for (const p of products) {
     categoryCountsMap.set(p.category, (categoryCountsMap.get(p.category) || 0) + 1);
   }
+  const orderedCategoryNames = [
+    'Diecast Cars',
+    'RC Cars',
+    'Scale Bikes',
+    'Wall Frames',
+    'Dolls & Plush',
+    'Gifts & Decor',
+  ];
   const categories = [
     { name: 'All', count: products.length },
-    ...Array.from(categoryCountsMap.entries()).map(([name, count]) => ({ name, count })),
+    ...orderedCategoryNames
+      .filter((cat) => categoryCountsMap.has(cat))
+      .map((name) => ({ name, count: categoryCountsMap.get(name) })),
   ];
 
-  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
+  if (totalVariantsOutput !== productFiles.length) {
+    throw new Error(
+      `Image accounting mismatch: ${productFiles.length} files vs ${totalVariantsOutput} variants`
+    );
+  }
+
+  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\nexport const DEVELOPER_LOGO_PATH = ${JSON.stringify(developerLogoPublicPath)};\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
 
   await fs.writeFile(outputTsFile, fileBanner, 'utf8');
   console.log(
-    `[Catalogue Sync] Copied ${productFiles.length} product images + logo (${brandLogoPublicPath}) into client/public and generated ${products.length} grouped products.`
+    `[Catalogue Sync] Scanned ${productFiles.length} product images + logos (${brandLogoPublicPath}, ${developerLogoPublicPath}) -> ${products.length} grouped products (${totalVariantsOutput} variants).`
   );
 }
 

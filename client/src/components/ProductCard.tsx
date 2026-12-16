@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, Heart, Plus } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
+import { SmartImage } from './SmartImage';
 import { useStore } from '@/context/StoreContext';
 import { formatINR } from '@/lib/whatsapp';
 
@@ -15,7 +16,11 @@ interface ProductCardProps {
   index?: number;
 }
 
-export function ProductCard({ product, onQuickView, index = 0 }: ProductCardProps) {
+export const ProductCard = React.memo(function ProductCard({
+  product,
+  onQuickView,
+  index = 0,
+}: ProductCardProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const initialVariant =
     product.variants.find((v) => v.colorSlug === product.defaultVariantColor && v.available) ||
@@ -27,32 +32,41 @@ export function ProductCard({ product, onQuickView, index = 0 }: ProductCardProp
     product.variants.find((v) => v.colorSlug === selectedColorSlug) || initialVariant;
 
   const wishlisted = isWishlisted(product.slug);
+  const productHref =
+    activeVariant.colorSlug !== 'standard'
+      ? `/products/${product.slug}?color=${encodeURIComponent(activeVariant.colorSlug)}`
+      : `/products/${product.slug}`;
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.25) }}
+      transition={{ duration: 0.32, delay: Math.min(index * 0.03, 0.2) }}
       className="group flex flex-col overflow-hidden rounded-3xl border border-neutral-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_18px_40px_rgba(10,10,10,0.06)]"
     >
       {/* Image Presentation Frame */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-white to-neutral-50/70 p-5">
-        <Link
-          href={`/products/${product.slug}?color=${activeVariant.colorSlug}`}
-          className="flex h-full w-full items-center justify-center"
-        >
+        <Link href={productHref} className="flex h-full w-full items-center justify-center">
           <AnimatePresence mode="wait">
-            <motion.img
+            <motion.div
               key={activeVariant.imageUrl}
-              src={activeVariant.imageUrl}
-              alt={`${product.name} - ${activeVariant.colorName}`}
-              loading="lazy"
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            />
+              transition={{ duration: 0.2 }}
+              className="flex h-full w-full items-center justify-center"
+            >
+              <SmartImage
+                src={activeVariant.imageUrl}
+                alt={`${product.name}${activeVariant.colorName !== 'Standard' ? ` ${activeVariant.colorName}` : ''} – ${product.category} at GIFT AND GEAR Nellimoodu`}
+                width={activeVariant.width}
+                height={activeVariant.height}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
+                quality={85}
+                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                fallbackLabel={product.name}
+              />
+            </motion.div>
           </AnimatePresence>
         </Link>
 
@@ -106,7 +120,7 @@ export function ProductCard({ product, onQuickView, index = 0 }: ProductCardProp
                 {product.category}
               </p>
               <Link
-                href={`/products/${product.slug}?color=${activeVariant.colorSlug}`}
+                href={productHref}
                 className="mt-1 block font-display text-base font-semibold tracking-tight text-neutral-950 transition-colors hover:text-neutral-600"
               >
                 {product.name}
@@ -142,4 +156,4 @@ export function ProductCard({ product, onQuickView, index = 0 }: ProductCardProp
       </div>
     </motion.article>
   );
-}
+});

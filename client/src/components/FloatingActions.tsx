@@ -7,6 +7,7 @@ import { Check, Gift, PackagePlus, Plus, ShoppingBag, Sparkles, X } from 'lucide
 import { useStore } from '@/context/StoreContext';
 import { PRODUCTS } from '@/data/catalogue';
 import { ColourSwatches } from './ColourSwatches';
+import { SmartImage } from './SmartImage';
 import { formatINR } from '@/lib/whatsapp';
 
 export function FloatingActions() {
@@ -74,9 +75,28 @@ export function FloatingActions() {
 
   const recommendedGifts = useMemo(() => {
     return PRODUCTS.filter((p) => {
-      if (occasionFilter === 'motorsport' && p.category !== 'Diecast Cars') return false;
-      if (occasionFilter === 'keepsake' && p.category !== 'Dolls & Plush') return false;
-      if (occasionFilter === 'decor' && p.category !== 'Wall Frames') return false;
+      if (
+        occasionFilter === 'motorsport' &&
+        p.category !== 'Diecast Cars' &&
+        p.category !== 'RC Cars' &&
+        p.category !== 'Scale Bikes'
+      ) {
+        return false;
+      }
+      if (
+        occasionFilter === 'keepsake' &&
+        p.category !== 'Dolls & Plush' &&
+        p.category !== 'Gifts & Decor'
+      ) {
+        return false;
+      }
+      if (
+        occasionFilter === 'decor' &&
+        p.category !== 'Wall Frames' &&
+        p.category !== 'Gifts & Decor'
+      ) {
+        return false;
+      }
 
       if (budgetFilter === 'under500' && p.basePrice > 500) return false;
       if (budgetFilter === 'under2000' && (p.basePrice <= 500 || p.basePrice > 2000)) return false;
@@ -173,10 +193,15 @@ export function FloatingActions() {
                         }`}
                       >
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white p-1.5">
-                          <img
+                          <SmartImage
                             src={activeVariant.imageUrl}
                             alt={product.name}
+                            width={activeVariant.width}
+                            height={activeVariant.height}
+                            sizes="80px"
+                            quality={75}
                             className="h-full w-full object-contain"
+                            fallbackLabel={product.name}
                           />
                         </div>
 
@@ -377,10 +402,15 @@ export function FloatingActions() {
                           className="flex items-center gap-3.5 rounded-2xl border border-neutral-200 p-3.5"
                         >
                           <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-neutral-50 p-2">
-                            <img
+                            <SmartImage
                               src={def.imageUrl}
                               alt={product.name}
+                              width={def.width}
+                              height={def.height}
+                              sizes="80px"
+                              quality={75}
                               className="h-full w-full object-contain"
+                              fallbackLabel={product.name}
                             />
                           </div>
                           <div className="flex-1">

@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Instagram, MapPin, MessageCircle, Navigation } from 'lucide-react';
-import { BRAND_LOGO_PATH } from '@/data/catalogue';
+import { BRAND_LOGO_PATH, DEVELOPER_LOGO_PATH } from '@/data/catalogue';
 import {
   GOOGLE_MAPS_SHARE_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  PIYROWARE_URL,
   STORE_ADDRESS,
   WHATSAPP_DISPLAY_NUMBER,
   WHATSAPP_NUMBER,
@@ -18,9 +20,12 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <img
+              <Image
                 src={BRAND_LOGO_PATH}
                 alt="GIFT AND GEAR Logo"
+                width={96}
+                height={96}
+                quality={85}
                 className="h-12 w-12 rounded-full border border-neutral-200 bg-white object-contain p-0.5 shadow-2xs"
               />
               <span className="font-display text-base font-semibold uppercase tracking-[0.22em] text-neutral-950">
@@ -98,9 +103,21 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} GIFT AND GEAR. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/#catalogue" className="hover:text-neutral-900">
               Shop
+            </Link>
+            <Link href="/toy-shop-nellimoodu" className="hover:text-neutral-900">
+              Toy Shop Nellimoodu
+            </Link>
+            <Link href="/gift-shop-nellimoodu" className="hover:text-neutral-900">
+              Gift Shop Nellimoodu
+            </Link>
+            <Link href="/diecast-model-cars-trivandrum" className="hover:text-neutral-900">
+              Diecast Cars Trivandrum
+            </Link>
+            <Link href="/collectible-toys-kerala" className="hover:text-neutral-900">
+              Collectible Toys Kerala
             </Link>
             <Link href="/#our-story" className="hover:text-neutral-900">
               Our Story
@@ -129,18 +146,31 @@ export function Footer() {
             Designed &amp; Developed by
           </p>
 
-          <div className="mt-2.5 flex items-center justify-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-neutral-50">
-              <img
-                src="/piyrowarelogo.jpeg"
+          <a
+            href={PIYROWARE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit PIYROWARE official website"
+            className="group mt-2.5 inline-flex items-center justify-center gap-3 rounded-full px-3 py-1 transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-50"
+          >
+            <div
+              style={{ borderRadius: '50%' }}
+              className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-white shadow-2xs transition-transform duration-200 group-hover:scale-105"
+            >
+              <Image
+                src={DEVELOPER_LOGO_PATH}
                 alt="PIYROWARE Logo"
-                className="h-full w-full rounded-full object-contain"
+                width={96}
+                height={96}
+                quality={90}
+                style={{ borderRadius: '50%' }}
+                className="h-full w-full scale-105 rounded-full object-cover object-center"
               />
             </div>
-            <span className="font-display text-sm font-semibold tracking-[0.2em] text-neutral-950">
+            <span className="font-display text-sm font-semibold tracking-[0.2em] text-neutral-950 transition-colors group-hover:text-neutral-700">
               PIYROWARE
             </span>
-          </div>
+          </a>
 
           <p className="mt-2.5 text-xs text-neutral-500">
             Contact Developer Team:{' '}

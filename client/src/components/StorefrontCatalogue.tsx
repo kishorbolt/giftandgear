@@ -9,7 +9,9 @@ import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
 import { ColourSwatches } from './ColourSwatches';
 import { OurStorySection } from './OurStorySection';
+import { LocalSeoSections } from './LocalSeoSections';
 import { VisitStoreSection } from './VisitStoreSection';
+import { SmartImage } from './SmartImage';
 import { formatINR } from '@/lib/whatsapp';
 
 interface StorefrontCatalogueProps {
@@ -102,18 +104,19 @@ export function StorefrontCatalogue({
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-700">
               <Sparkles className="h-3 w-3" />
-              Curated Collectibles &amp; Gifts
+              Nellimoodu, Thiruvananthapuram · Kerala
             </div>
 
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
-              Precision pieces.
+              Toys, Diecast Models
               <br />
-              Built to display.
+              &amp; Curated Gifts.
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-              Explore diecast legends, shadow-box motorsport frames, and luminous keepsake gifts.
-              Switch finishes instantly and check out effortlessly via WhatsApp.
+              Visit GIFT AND GEAR in Nellimoodu, Trivandrum for scale diecast cars, RC drift
+              models, framed motorsport art, and affordable gifts. Switch finishes instantly and
+              order directly on WhatsApp.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -181,16 +184,26 @@ export function StorefrontCatalogue({
                   className="mt-4 flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-white p-6"
                 >
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                       key={heroVariant.imageUrl}
-                      src={heroVariant.imageUrl}
-                      alt={`${heroProduct.name} - ${heroVariant.colorName}`}
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.25 }}
-                      className="h-full w-full object-contain"
-                    />
+                      className="flex h-full w-full items-center justify-center"
+                    >
+                      <SmartImage
+                        src={heroVariant.imageUrl}
+                        alt={`${heroProduct.name} ${heroVariant.colorName} – Diecast Model Car at GIFT AND GEAR Nellimoodu`}
+                        width={heroVariant.width}
+                        height={heroVariant.height}
+                        sizes="(max-width: 1024px) 92vw, 46vw"
+                        priority
+                        quality={90}
+                        className="h-full w-full object-contain"
+                        fallbackLabel={heroProduct.name}
+                      />
+                    </motion.div>
                   </AnimatePresence>
                 </Link>
 
@@ -346,8 +359,9 @@ export function StorefrontCatalogue({
         )}
       </section>
 
-      {/* Brand Story and Store Location Sections */}
+      {/* Brand Story, Local Collections, FAQ and Store Location Sections */}
       <OurStorySection />
+      <LocalSeoSections />
       <VisitStoreSection />
 
       <QuickViewModal

@@ -9,6 +9,7 @@ import { useStore } from '@/context/StoreContext';
 import { getProductBySlug } from '@/data/catalogue';
 import { FREE_DELIVERY_THRESHOLD } from '@/lib/business';
 import { formatINR } from '@/lib/whatsapp';
+import { SmartImage } from './SmartImage';
 
 export function CartDrawer() {
   const router = useRouter();
@@ -122,10 +123,15 @@ export function CartDrawer() {
                           onClick={() => setIsCartOpen(false)}
                           className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-200/70 bg-white p-2"
                         >
-                          <img
+                          <SmartImage
                             src={item.imageUrl}
                             alt={`${item.productName} - ${item.colorName}`}
+                            width={192}
+                            height={192}
+                            sizes="96px"
+                            quality={80}
                             className="h-full w-full object-contain"
+                            fallbackLabel={item.productName}
                           />
                         </Link>
 
