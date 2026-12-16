@@ -1,6 +1,7 @@
 export const BUSINESS_NAME = 'GIFT AND GEAR';
 
-export const DEFAULT_PRODUCTION_URL = 'https://giftandgear.vercel.app';
+export const PRODUCTION_SITE_URL = 'https://www.giftandgear.in';
+export const DEFAULT_PRODUCTION_URL = PRODUCTION_SITE_URL;
 export const PIYROWARE_URL = 'https://www.piyroware.com/';
 
 export const WHATSAPP_NUMBER = '918891188924';
@@ -32,31 +33,13 @@ export function calculateDeliveryCharge(subtotal: number): number {
 export function getSiteBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {
-    return configured.replace(/\/+$/, '');
-  }
-
-  if (typeof window !== 'undefined') {
-    const { hostname, origin } = window.location;
-    const isLocal =
-      hostname === 'localhost' ||
-      hostname === '127.0.0.1' ||
-      hostname === '0.0.0.0' ||
-      hostname.endsWith('.local');
-    if (!isLocal && origin) {
-      return origin.replace(/\/+$/, '');
-    }
-  } else {
-    const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-    if (vercelProd) {
-      return `https://${vercelProd.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-    }
-    const vercelUrl = process.env.VERCEL_URL?.trim();
-    if (vercelUrl && !vercelUrl.includes('localhost')) {
-      return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+    const normalized = configured.replace(/\/+$/, '');
+    const lower = normalized.toLowerCase();
+    if (!lower.includes('vercel.app') && !lower.includes('localhost') && !lower.includes('127.0.0.1')) {
+      return normalized;
     }
   }
-
-  return DEFAULT_PRODUCTION_URL;
+  return PRODUCTION_SITE_URL;
 }
 
 export function buildProductUrl(productSlug: string, colorSlug?: string): string {

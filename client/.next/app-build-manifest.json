@@ -7,20 +7,6 @@
       "static/chunks/main-app-33c9aa53267b828b.js",
       "static/chunks/app/_not-found/page-e58f52aae5d70eba.js"
     ],
-    "/robots.txt/route": [
-      "static/chunks/webpack-a2a7106df7a920d1.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-33c9aa53267b828b.js",
-      "static/chunks/app/robots.txt/route-e58f52aae5d70eba.js"
-    ],
-    "/sitemap.xml/route": [
-      "static/chunks/webpack-a2a7106df7a920d1.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-33c9aa53267b828b.js",
-      "static/chunks/app/sitemap.xml/route-e58f52aae5d70eba.js"
-    ],
     "/not-found": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
@@ -37,43 +23,22 @@
       "static/css/2a2b3b6b839fedeb.css",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
       "static/chunks/app/layout-9cd63e8f44431dc7.js"
     ],
-    "/page": [
+    "/robots.txt/route": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-33c9aa53267b828b.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
-      "static/chunks/705-4dfdee0fc4a7a50b.js",
-      "static/chunks/app/page-b15db5fb9a835779.js"
+      "static/chunks/app/robots.txt/route-e58f52aae5d70eba.js"
     ],
-    "/gift-shop-nellimoodu/page": [
+    "/sitemap.xml/route": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-33c9aa53267b828b.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
-      "static/chunks/705-4dfdee0fc4a7a50b.js",
-      "static/chunks/947-61fa5e4620e98daa.js",
-      "static/chunks/app/gift-shop-nellimoodu/page-111b0fe7a778ef7d.js"
-    ],
-    "/diecast-model-cars-trivandrum/page": [
-      "static/chunks/webpack-a2a7106df7a920d1.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-33c9aa53267b828b.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
-      "static/chunks/705-4dfdee0fc4a7a50b.js",
-      "static/chunks/947-61fa5e4620e98daa.js",
-      "static/chunks/app/diecast-model-cars-trivandrum/page-11c540f6ef62afb7.js"
+      "static/chunks/app/sitemap.xml/route-e58f52aae5d70eba.js"
     ],
     "/collectible-toys-kerala/page": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
@@ -82,22 +47,45 @@
       "static/chunks/main-app-33c9aa53267b828b.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
       "static/chunks/705-4dfdee0fc4a7a50b.js",
       "static/chunks/947-61fa5e4620e98daa.js",
       "static/chunks/app/collectible-toys-kerala/page-6c7f5c1ee6e493d7.js"
     ],
-    "/toy-shop-nellimoodu/page": [
+    "/diecast-model-cars-trivandrum/page": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-33c9aa53267b828b.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
       "static/chunks/705-4dfdee0fc4a7a50b.js",
       "static/chunks/947-61fa5e4620e98daa.js",
-      "static/chunks/app/toy-shop-nellimoodu/page-60d72a22efb3aa4b.js"
+      "static/chunks/app/diecast-model-cars-trivandrum/page-11c540f6ef62afb7.js"
+    ],
+    "/gift-shop-nellimoodu/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-33c9aa53267b828b.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/801-54b3d0f9f47db7c5.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
+      "static/chunks/705-4dfdee0fc4a7a50b.js",
+      "static/chunks/947-61fa5e4620e98daa.js",
+      "static/chunks/app/gift-shop-nellimoodu/page-111b0fe7a778ef7d.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-33c9aa53267b828b.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/801-54b3d0f9f47db7c5.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
+      "static/chunks/705-4dfdee0fc4a7a50b.js",
+      "static/chunks/app/page-b15db5fb9a835779.js"
     ],
     "/products/[slug]/page": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
@@ -106,9 +94,21 @@
       "static/chunks/main-app-33c9aa53267b828b.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
       "static/chunks/705-4dfdee0fc4a7a50b.js",
       "static/chunks/app/products/[slug]/page-f3bac75c2c4d5879.js"
+    ],
+    "/toy-shop-nellimoodu/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-33c9aa53267b828b.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/801-54b3d0f9f47db7c5.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
+      "static/chunks/705-4dfdee0fc4a7a50b.js",
+      "static/chunks/947-61fa5e4620e98daa.js",
+      "static/chunks/app/toy-shop-nellimoodu/page-60d72a22efb3aa4b.js"
     ],
     "/checkout/layout": [
       "static/chunks/webpack-a2a7106df7a920d1.js",
@@ -124,7 +124,7 @@
       "static/chunks/main-app-33c9aa53267b828b.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/801-54b3d0f9f47db7c5.js",
-      "static/chunks/309-4310c03d57751d0a.js",
+      "static/chunks/309-dbe4d73302d3264a.js",
       "static/chunks/app/checkout/page-4dcddd9356bcd260.js"
     ]
   }
