@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -23,8 +23,17 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
   const [selectedColorSlug, setSelectedColorSlug] = useState<string>('');
   const [quantity, setQuantity] = useState(1);
 
+  const pushedHistoryRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Sync initial selected colour & quantity whenever product opens or changes
   useEffect(() => {
-    if (!product) return;
+    if (!product) {
+      setSelectedColorSlug('');
+      setQuantity(1);
+      return;
+    }
     const requested = product.variants.find(
       (v) => v.colorSlug === initialColorSlug && v.available
     );
@@ -37,141 +46,325 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
     setQuantity(1);
   }, [product, initialColorSlug]);
 
-  if (!product) return null;
+  // Dismiss modal while keeping browser history clean (without racing forward navigation)
+  const dismissModal = useCallback(() => {
+    if (pushedHistoryRef.current) {
+      pushedHistoryRef.current = false;
+      window.history.back();
+    }
+    onCloseRef.current();
+  }, []);
 
-  const activeVariant: ProductVariant =
-    product.variants.find((v) => v.colorSlug === selectedColorSlug) || product.variants[0];
+  // Close modal immediately when navigating to another page (/checkout or /products/[slug])
+  const closeForNavigation = useCallback(() => {
+    if (pushedHistoryRef.current) {
+      pushedHistoryRef.current = false;
+      try {
+        const nextState = { ...(window.history.state || {}) };
+        delete nextState.__quickViewModal;
+        window.history.replaceState(nextState, '');
+      } catch {
+        // Ignore history errors
+      }
+    }
+    onCloseRef.current();
+  }, []);
 
-  const handleBuyNow = () => {
-    if (!activeVariant.available) return;
+  // Lock background scroll, restore exact scroll position, handle Escape & Android back button
+  useEffect(() => {
+    if (!product) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+
+    const prevBodyStyle = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+    };
+    const prevHtmlOverflow = html.style.overflow;
+
+    body.style.overflow = 'hidden';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+    html.style.overflow = 'hidden';
+
+    try {
+      window.history.pushState({ ...(window.history.state || {}), __quickViewModal: true }, '');
+      pushedHistoryRef.current = true;
+    } catch {
+      pushedHistoryRef.current = false;
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        dismissModal();
+      }
+    };
+
+    const handlePopState = () => {
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        onCloseRef.current();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('popstate', handlePopState);
+
+      body.style.overflow = prevBodyStyle.overflow;
+      body.style.position = prevBodyStyle.position;
+      body.style.top = prevBodyStyle.top;
+      body.style.left = prevBodyStyle.left;
+      body.style.right = prevBodyStyle.right;
+      body.style.width = prevBodyStyle.width;
+      html.style.overflow = prevHtmlOverflow;
+
+      window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
+
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        try {
+          const nextState = { ...(window.history.state || {}) };
+          delete nextState.__quickViewModal;
+          window.history.replaceState(nextState, '');
+        } catch {
+          // Ignore
+        }
+      }
+    };
+  }, [product, dismissModal]);
+
+  const activeVariant: ProductVariant | null = product
+    ? product.variants.find((v) => v.colorSlug === selectedColorSlug) || product.variants[0]
+    : null;
+
+  const productDetailHref =
+    product && activeVariant
+      ? activeVariant.colorSlug !== 'standard'
+        ? `/products/${product.slug}?color=${encodeURIComponent(activeVariant.colorSlug)}`
+        : `/products/${product.slug}`
+      : '/';
+
+  const handleAddToCart = () => {
+    if (!product || !activeVariant || !activeVariant.available) return;
+    addToCart(product, activeVariant, quantity, true);
+    closeForNavigation();
+  };
+
+  const handleBookNow = () => {
+    if (!product || !activeVariant || !activeVariant.available) return;
     addToCart(product, activeVariant, quantity, false);
-    onClose();
+    closeForNavigation();
     router.push('/checkout');
   };
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/45 backdrop-blur-xs"
-        />
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 12 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2"
+      {product && activeVariant && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Quick view: ${product.name}`}
+          className="fixed inset-0 z-[60] flex items-end justify-center md:items-center md:p-6"
         >
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close quick view"
-            className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-neutral-700 transition-colors hover:bg-neutral-950 hover:text-white"
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={dismissModal}
+            className="fixed inset-0 bg-black/45 backdrop-blur-xs"
+          />
+
+          {/* Responsive Modal: Full-screen scrollable sheet on mobile (<768px), centered 2-col card on desktop (md+) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex h-[100dvh] w-full max-w-full flex-col overflow-hidden bg-white md:grid md:h-auto md:max-h-[90dvh] md:max-w-4xl md:grid-cols-2 md:rounded-3xl md:shadow-2xl"
           >
-            <X className="h-4 w-4" />
-          </button>
-
-          {/* Left Visual Stage */}
-          <div className="relative flex min-h-[300px] items-center justify-center bg-neutral-50 p-8 sm:min-h-[420px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeVariant.imageUrl}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.2 }}
-                className="flex h-[320px] w-full items-center justify-center"
-              >
-                <SmartImage
-                  src={activeVariant.imageUrl}
-                  alt={`${product.name} - ${activeVariant.colorName}`}
-                  width={activeVariant.width}
-                  height={activeVariant.height}
-                  sizes="(max-width: 768px) 90vw, 420px"
-                  quality={85}
-                  className="max-h-[320px] w-full object-contain"
-                  fallbackLabel={product.name}
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Right Info */}
-          <div className="flex flex-col justify-between p-6 sm:p-8">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+            {/* Mobile Fixed Top Header Bar (Close X always reachable even when scrolled) */}
+            <div className="flex shrink-0 items-center justify-between border-b border-neutral-100 bg-white px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
+              <span className="truncate pr-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                 {product.category}
-              </p>
-              <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-neutral-950">
-                {product.name}
-              </h3>
-              <p className="mt-2 font-display text-xl font-semibold tabular-nums text-neutral-950">
-                {formatINR(activeVariant.price)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                {product.shortDescription}
-              </p>
+              </span>
+              <button
+                type="button"
+                onClick={dismissModal}
+                aria-label="Close quick view"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-900 active:scale-95"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-              <div className="mt-6 border-t border-neutral-100 pt-5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                    Colour
-                  </span>
-                  <span className="font-medium text-neutral-950">{activeVariant.colorName}</span>
-                </div>
-                <div className="mt-3">
-                  <ColourSwatches
-                    variants={product.variants}
-                    selectedColorSlug={activeVariant.colorSlug}
-                    onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
-                    size="lg"
-                  />
-                </div>
+            {/* Desktop Floating Close Button (Preserved Desktop Design) */}
+            <button
+              type="button"
+              onClick={dismissModal}
+              aria-label="Close quick view"
+              className="absolute right-4 top-4 z-20 hidden h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-neutral-700 transition-colors hover:bg-neutral-950 hover:text-white md:flex"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            {/* Mobile Scrollable Body + Desktop 2-Column Layout */}
+            <div
+              style={{ WebkitOverflowScrolling: 'touch' }}
+              className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain md:contents"
+            >
+              {/* Left Visual Stage */}
+              <div className="relative flex min-h-[220px] items-center justify-center bg-neutral-50 p-5 sm:min-h-[280px] md:min-h-[420px] md:p-8">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeVariant.imageUrl}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex h-[210px] w-full items-center justify-center sm:h-[260px] md:h-[320px]"
+                  >
+                    <SmartImage
+                      src={activeVariant.imageUrl}
+                      alt={`${product.name} - ${activeVariant.colorName}`}
+                      width={activeVariant.width}
+                      height={activeVariant.height}
+                      sizes="(max-width: 768px) 90vw, 420px"
+                      quality={85}
+                      className="max-h-full w-full object-contain"
+                      fallbackLabel={product.name}
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              <div className="mt-5 flex items-center gap-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                  Quantity
-                </span>
-                <div className="inline-flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-1 py-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
-                    className="p-2 text-neutral-600 hover:text-neutral-950"
+              {/* Right Info */}
+              <div className="flex flex-col justify-between p-5 pb-6 sm:p-6 md:max-h-[90dvh] md:overflow-y-auto md:p-8">
+                <div>
+                  <p className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400 md:block">
+                    {product.category}
+                  </p>
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl md:mt-1.5">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1.5 font-display text-xl font-semibold tabular-nums text-neutral-950 md:mt-2">
+                    {formatINR(activeVariant.price)}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 md:mt-3">
+                    {product.shortDescription}
+                  </p>
+
+                  <div className="mt-5 border-t border-neutral-100 pt-4 md:mt-6 md:pt-5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                        Colour
+                      </span>
+                      <span className="font-medium text-neutral-950">
+                        {activeVariant.colorName}
+                      </span>
+                    </div>
+                    <div className="mt-3">
+                      <ColourSwatches
+                        variants={product.variants}
+                        selectedColorSlug={activeVariant.colorSlug}
+                        onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
+                        size="lg"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-4 md:justify-start">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                      Quantity
+                    </span>
+                    <div className="inline-flex items-center rounded-full border border-neutral-200 bg-neutral-50 px-1 py-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                        aria-label="Decrease quantity"
+                        className="p-2 text-neutral-600 hover:text-neutral-950"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="min-w-8 text-center text-sm font-semibold tabular-nums">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => q + 1)}
+                        aria-label="Increase quantity"
+                        className="p-2 text-neutral-600 hover:text-neutral-950"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={productDetailHref}
+                    onClick={closeForNavigation}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-neutral-200 py-2.5 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 md:hidden"
                   >
-                    <Minus className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="min-w-8 text-center text-sm font-semibold tabular-nums">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => q + 1)}
-                    aria-label="Increase quantity"
-                    className="p-2 text-neutral-600 hover:text-neutral-950"
+                    View Full Product Details <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                {/* Desktop Action Buttons (Preserved) */}
+                <div className="mt-7 hidden space-y-2.5 md:block">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      disabled={!activeVariant.available}
+                      onClick={handleAddToCart}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-950 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <ShoppingBag className="h-3.5 w-3.5" />
+                      Add to Cart
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!activeVariant.available}
+                      onClick={handleBookNow}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Buy Now
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <Link
+                    href={productDetailHref}
+                    onClick={closeForNavigation}
+                    className="flex w-full items-center justify-center gap-1.5 py-2 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950"
                   >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
+                    View Full Product Details <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
 
-            <div className="mt-7 space-y-2.5">
+            {/* Mobile Fixed Bottom Action Bar (Always reachable while scrolling) */}
+            <div className="shrink-0 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.06)] md:hidden">
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   disabled={!activeVariant.available}
-                  onClick={() => {
-                    addToCart(product, activeVariant, quantity, true);
-                    onClose();
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-950 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={handleAddToCart}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3 text-xs font-semibold uppercase tracking-[0.1em] text-neutral-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
                   Add to Cart
@@ -179,25 +372,17 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                 <button
                   type="button"
                   disabled={!activeVariant.available}
-                  onClick={handleBuyNow}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40"
+                  onClick={handleBookNow}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-950 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Buy Now
+                  Book Now
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-
-              <Link
-                href={`/products/${product.slug}?color=${activeVariant.colorSlug}`}
-                onClick={onClose}
-                className="flex w-full items-center justify-center gap-1.5 py-2 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950"
-              >
-                View Full Product Details <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      )}
     </AnimatePresence>
   );
 }

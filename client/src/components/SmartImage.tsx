@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Package } from 'lucide-react';
 
@@ -37,10 +37,6 @@ export const SmartImage = React.memo(function SmartImage({
   const isLoaded = loadedSrc === src;
   const hasError = errorSrc === src || !src;
 
-  useEffect(() => {
-    setErrorSrc((prev) => (prev === src ? prev : null));
-  }, [src]);
-
   if (hasError) {
     return (
       <div
@@ -73,9 +69,12 @@ export const SmartImage = React.memo(function SmartImage({
         quality={quality}
         priority={priority}
         loading={priority ? undefined : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
+        fetchPriority={priority ? 'high' : undefined}
         unoptimized={unoptimized}
-        onLoad={() => setLoadedSrc(src)}
+        onLoad={() => {
+          setLoadedSrc(src);
+          if (errorSrc !== null) setErrorSrc(null);
+        }}
         onError={() => setErrorSrc(src)}
         className={`${className} transition-opacity duration-300 ${
           isLoaded ? 'opacity-100' : 'opacity-0'

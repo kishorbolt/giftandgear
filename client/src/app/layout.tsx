@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
 import { Navbar } from '@/components/Navbar';
@@ -13,6 +13,12 @@ import { getSiteBaseUrl } from '@/lib/business';
 import { buildToyStoreJsonLd } from '@/lib/seo';
 
 const siteUrl = getSiteBaseUrl();
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

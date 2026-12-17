@@ -559,6 +559,9 @@ async function run() {
 
   let brandLogoPublicPath = '/GIFT AND GEAR LOGO.jpeg';
   let developerLogoPublicPath = '/piyrowarelogo.jpeg';
+  let heroShowcaseImage = '/products/fsp.jpeg';
+  let heroShowcaseWidth = 963;
+  let heroShowcaseHeight = 1280;
   const productFiles = [];
 
   for (const file of combinedByRelPath.values()) {
@@ -569,6 +572,13 @@ async function run() {
     }
     if (/\blogo\b/i.test(file.filename)) {
       brandLogoPublicPath = `/${file.relativePath}`;
+      continue;
+    }
+    if (/^fsp\.(png|jpe?g|webp|avif)$/i.test(file.filename)) {
+      const dims = await readImageDimensions(file.fullPath);
+      heroShowcaseImage = `/${file.relativePath}`;
+      heroShowcaseWidth = dims.width;
+      heroShowcaseHeight = dims.height;
       continue;
     }
 
@@ -734,7 +744,7 @@ async function run() {
     );
   }
 
-  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\nexport const DEVELOPER_LOGO_PATH = ${JSON.stringify(developerLogoPublicPath)};\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
+  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\nexport const DEVELOPER_LOGO_PATH = ${JSON.stringify(developerLogoPublicPath)};\nexport const HERO_SHOWCASE_IMAGE = ${JSON.stringify({ src: heroShowcaseImage, width: heroShowcaseWidth, height: heroShowcaseHeight })};\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
 
   await fs.writeFile(outputTsFile, fileBanner, 'utf8');
   console.log(

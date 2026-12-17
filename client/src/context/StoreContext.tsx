@@ -220,15 +220,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const clearCart = () => setCart([]);
 
   const toggleWishlist = (productSlug: string, productName?: string) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(productSlug);
-      if (exists) {
-        showToast(productName ? `Removed ${productName} from wishlist` : 'Removed from wishlist');
-        return prev.filter((slug) => slug !== productSlug);
-      }
+    const exists = wishlist.includes(productSlug);
+    setWishlist((prev) =>
+      prev.includes(productSlug)
+        ? prev.filter((slug) => slug !== productSlug)
+        : [...prev, productSlug]
+    );
+    if (exists) {
+      showToast(productName ? `Removed ${productName} from wishlist` : 'Removed from wishlist');
+    } else {
       showToast(productName ? `Saved ${productName} to wishlist` : 'Saved to wishlist');
-      return [...prev, productSlug];
-    });
+    }
   };
 
   const isWishlisted = (productSlug: string) => wishlist.includes(productSlug);

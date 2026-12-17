@@ -5,6 +5,7 @@ import { CategoryCount, Product } from '@/types/product';
 
 export const BRAND_LOGO_PATH = "/GIFT AND GEAR LOGO.jpeg";
 export const DEVELOPER_LOGO_PATH = "/piyrowarelogo.jpeg";
+export const HERO_SHOWCASE_IMAGE = {"src":"/products/fsp.jpeg","width":1087,"height":1446};
 
 export const PRODUCTS: Product[] = [
   {

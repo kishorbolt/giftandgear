@@ -2,17 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpDown, Search, Sparkles, X } from 'lucide-react';
 import { CategoryCount, Product } from '@/types/product';
+import { HERO_SHOWCASE_IMAGE } from '@/data/catalogue';
 import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
-import { ColourSwatches } from './ColourSwatches';
 import { OurStorySection } from './OurStorySection';
 import { LocalSeoSections } from './LocalSeoSections';
 import { VisitStoreSection } from './VisitStoreSection';
 import { SmartImage } from './SmartImage';
-import { formatINR } from '@/lib/whatsapp';
 
 interface StorefrontCatalogueProps {
   initialProducts: Product[];
@@ -46,21 +44,6 @@ export function StorefrontCatalogue({
       initialProducts[0]
     );
   }, [initialProducts]);
-
-  const [heroColorSlug, setHeroColorSlug] = useState<string>(
-    heroProduct?.defaultVariantColor || heroProduct?.variants[0]?.colorSlug || ''
-  );
-
-  useEffect(() => {
-    if (heroProduct) {
-      setHeroColorSlug(
-        heroProduct.defaultVariantColor || heroProduct.variants[0]?.colorSlug || ''
-      );
-    }
-  }, [heroProduct]);
-
-  const heroVariant =
-    heroProduct?.variants.find((v) => v.colorSlug === heroColorSlug) || heroProduct?.variants[0];
 
   const filteredProducts = useMemo(() => {
     let list = [...initialProducts];
@@ -130,7 +113,7 @@ export function StorefrontCatalogue({
 
               {heroProduct && (
                 <Link
-                  href={`/products/${heroProduct.slug}?color=${heroVariant?.colorSlug || ''}`}
+                  href={`/products/${heroProduct.slug}`}
                   className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-900 transition-colors hover:border-neutral-950"
                 >
                   Featured: {heroProduct.name}
@@ -158,78 +141,25 @@ export function StorefrontCatalogue({
             </div>
           </div>
 
-          {/* Interactive Hero Product Stage */}
-          {heroProduct && heroVariant && (
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-neutral-50/70 p-6 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
-                      Featured Model
-                    </p>
-                    <Link
-                      href={`/products/${heroProduct.slug}?color=${heroVariant.colorSlug}`}
-                      className="mt-1 block font-display text-lg font-semibold text-neutral-950 hover:underline"
-                    >
-                      {heroProduct.name}
-                    </Link>
-                  </div>
-                  <span className="rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 font-display text-sm font-semibold tabular-nums text-neutral-950">
-                    {formatINR(heroVariant.price)}
-                  </span>
-                </div>
-
-                <Link
-                  href={`/products/${heroProduct.slug}?color=${heroVariant.colorSlug}`}
-                  className="mt-4 flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-white p-6"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={heroVariant.imageUrl}
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.25 }}
-                      className="flex h-full w-full items-center justify-center"
-                    >
-                      <SmartImage
-                        src={heroVariant.imageUrl}
-                        alt={`${heroProduct.name} ${heroVariant.colorName} – Diecast Model Car at GIFT AND GEAR Nellimoodu`}
-                        width={heroVariant.width}
-                        height={heroVariant.height}
-                        sizes="(max-width: 1024px) 92vw, 46vw"
-                        priority
-                        quality={90}
-                        className="h-full w-full object-contain"
-                        fallbackLabel={heroProduct.name}
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </Link>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <ColourSwatches
-                      variants={heroProduct.variants}
-                      selectedColorSlug={heroVariant.colorSlug}
-                      onSelect={(variant) => setHeroColorSlug(variant.colorSlug)}
-                      size="lg"
-                    />
-                    <span className="text-xs font-medium text-neutral-600">
-                      {heroVariant.colorName}
-                    </span>
-                  </div>
-
-                  <Link
-                    href={`/products/${heroProduct.slug}?color=${heroVariant.colorSlug}`}
-                    className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-950 underline underline-offset-4 hover:text-neutral-600"
-                  >
-                    Shop Model
-                  </Link>
-                </div>
+          {/* Right Hero Shop Photograph Card */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(10,10,10,0.04)] sm:p-3">
+              <div className="flex aspect-square max-h-[560px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-white">
+                <SmartImage
+                  src={HERO_SHOWCASE_IMAGE.src}
+                  alt="GIFT AND GEAR shop in Nellimoodu, Thiruvananthapuram"
+                  width={HERO_SHOWCASE_IMAGE.width}
+                  height={HERO_SHOWCASE_IMAGE.height}
+                  sizes="(max-width: 1024px) 92vw, 46vw"
+                  priority
+                  quality={90}
+                  containerClassName="relative flex h-full w-full items-center justify-center overflow-hidden"
+                  className="h-full w-full origin-bottom scale-[1.24] object-contain"
+                  fallbackLabel="GIFT AND GEAR Shop"
+                />
               </div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
