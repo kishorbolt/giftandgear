@@ -4,13 +4,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpDown, Search, Sparkles, X } from 'lucide-react';
 import { CategoryCount, Product } from '@/types/product';
-import { HERO_SHOWCASE_IMAGE } from '@/data/catalogue';
+import { HERO_SHOWCASE_IMAGES } from '@/data/catalogue';
+import { HeroShopCarousel } from './HeroShopCarousel';
 import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
 import { OurStorySection } from './OurStorySection';
 import { LocalSeoSections } from './LocalSeoSections';
 import { VisitStoreSection } from './VisitStoreSection';
-import { SmartImage } from './SmartImage';
 
 interface StorefrontCatalogueProps {
   initialProducts: Product[];
@@ -141,24 +141,9 @@ export function StorefrontCatalogue({
             </div>
           </div>
 
-          {/* Right Hero Shop Photograph Card */}
+          {/* Right Hero Shop Photograph Carousel Card */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-2.5 shadow-[0_8px_30px_rgba(10,10,10,0.04)] sm:p-3">
-              <div className="flex aspect-square max-h-[560px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-white">
-                <SmartImage
-                  src={HERO_SHOWCASE_IMAGE.src}
-                  alt="GIFT AND GEAR shop in Nellimoodu, Thiruvananthapuram"
-                  width={HERO_SHOWCASE_IMAGE.width}
-                  height={HERO_SHOWCASE_IMAGE.height}
-                  sizes="(max-width: 1024px) 92vw, 46vw"
-                  priority
-                  quality={90}
-                  containerClassName="relative flex h-full w-full items-center justify-center overflow-hidden"
-                  className="h-full w-full origin-bottom scale-[1.24] object-contain"
-                  fallbackLabel="GIFT AND GEAR Shop"
-                />
-              </div>
-            </div>
+            <HeroShopCarousel images={HERO_SHOWCASE_IMAGES} />
           </div>
         </div>
       </section>

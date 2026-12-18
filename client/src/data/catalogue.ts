@@ -1,87 +1,25 @@
 // Auto-generated from local product assets by scripts/sync-catalogue.mjs
 // Do not hardcode product variants manually.
 
-import { CategoryCount, Product } from '@/types/product';
+import { CategoryCount, HeroShowcaseImage, Product } from '@/types/product';
 
 export const BRAND_LOGO_PATH = "/GIFT AND GEAR LOGO.jpeg";
 export const DEVELOPER_LOGO_PATH = "/piyrowarelogo.jpeg";
-export const HERO_SHOWCASE_IMAGE = {"src":"/products/fsp.jpeg","width":1087,"height":1446};
+export const HERO_SHOWCASE_IMAGES: HeroShowcaseImage[] = [
+  {
+    "src": "/products/fsp1.jpeg",
+    "width": 900,
+    "height": 1600
+  },
+  {
+    "src": "/products/fsp2.jpeg",
+    "width": 1087,
+    "height": 1446
+  }
+];
+export const HERO_SHOWCASE_IMAGE: HeroShowcaseImage = HERO_SHOWCASE_IMAGES[0];
 
 export const PRODUCTS: Product[] = [
-  {
-    "slug": "bmw-e30",
-    "modelKey": "bmw-e30",
-    "name": "BMW E30",
-    "category": "Diecast Cars",
-    "basePrice": 300,
-    "minPrice": 300,
-    "maxPrice": 300,
-    "currency": "INR",
-    "hasMultipleVariants": true,
-    "defaultVariantColor": "black",
-    "shortDescription": "Timeless BMW E30 classic coupe diecast with signature boxy arches, twin round headlights, and rear decklid spoiler.",
-    "description": "Celebrate golden-era touring car heritage with the BMW E30 collector scale model. Featuring clean period-correct proportions, five-spoke alloy wheels, and a detailed cockpit, offered in 3 classic finishes.",
-    "specs": [
-      {
-        "label": "Model",
-        "value": "BMW E30 Classic Coupe"
-      },
-      {
-        "label": "Material",
-        "value": "Diecast Alloy & Precision Moulded Trim"
-      },
-      {
-        "label": "Details",
-        "value": "Period Grille, Rear Wing & Interior"
-      },
-      {
-        "label": "Finishes",
-        "value": "3 Colour Variants"
-      }
-    ],
-    "variants": [
-      {
-        "colorName": "Black",
-        "colorSlug": "black",
-        "colorHex": "#141414",
-        "imageUrl": "/products/BMW E30 BLACK - 300RS.png",
-        "relativePath": "BMW E30 BLACK - 300RS.png",
-        "filename": "BMW E30 BLACK - 300RS.png",
-        "price": 300,
-        "width": 1088,
-        "height": 1445,
-        "available": true,
-        "stock": 12
-      },
-      {
-        "colorName": "Red",
-        "colorSlug": "red",
-        "colorHex": "#DC2626",
-        "imageUrl": "/products/BMW E30 RED - 300RS.png",
-        "relativePath": "BMW E30 RED - 300RS.png",
-        "filename": "BMW E30 RED - 300RS.png",
-        "price": 300,
-        "width": 1088,
-        "height": 1445,
-        "available": true,
-        "stock": 12
-      },
-      {
-        "colorName": "White",
-        "colorSlug": "white",
-        "colorHex": "#FAFAFA",
-        "imageUrl": "/products/BMW E30 WHITE - 300RS.png",
-        "relativePath": "BMW E30 WHITE - 300RS.png",
-        "filename": "BMW E30 WHITE - 300RS.png",
-        "price": 300,
-        "width": 941,
-        "height": 1672,
-        "available": true,
-        "stock": 12
-      }
-    ],
-    "featuredOrder": 1
-  },
   {
     "slug": "dodge-challenger",
     "modelKey": "dodge-challenger",
@@ -92,7 +30,8 @@ export const PRODUCTS: Product[] = [
     "maxPrice": 1350,
     "currency": "INR",
     "hasMultipleVariants": true,
-    "defaultVariantColor": "black",
+    "defaultVariantColor": "purple",
+    "isHotSale": true,
     "shortDescription": "Widebody Dodge Challenger SRT scale diecast with functional scissor doors, matte-black hood scoop, and illuminated-style twin headlights.",
     "description": "An aggressive American muscle centerpiece featuring widebody fenders, detailed interior cabin, multi-spoke alloy wheels, and dramatic upward-opening doors. Available in 4 bold factory finishes so you can match your desk aesthetic or gift someone their dream build.",
     "specs": [
@@ -167,7 +106,122 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
+    "featuredOrder": 1
+  },
+  {
+    "slug": "trending-premium-bmw-m4",
+    "modelKey": "trending-premium-bmw-m4",
+    "name": "Trending Premium BMW M4",
+    "category": "Diecast Cars",
+    "basePrice": 2100,
+    "minPrice": 2100,
+    "maxPrice": 2100,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "isHotSale": true,
+    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Trending Premium BMW M4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Diecast Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "relativePath": "TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "filename": "TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "price": 2100,
+        "width": 1199,
+        "height": 1312,
+        "available": true,
+        "stock": 12
+      }
+    ],
     "featuredOrder": 2
+  },
+  {
+    "slug": "bmw-e30",
+    "modelKey": "bmw-e30",
+    "name": "BMW E30",
+    "category": "Diecast Cars",
+    "basePrice": 300,
+    "minPrice": 300,
+    "maxPrice": 300,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "shortDescription": "Timeless BMW E30 classic coupe diecast with signature boxy arches, twin round headlights, and rear decklid spoiler.",
+    "description": "Celebrate golden-era touring car heritage with the BMW E30 collector scale model. Featuring clean period-correct proportions, five-spoke alloy wheels, and a detailed cockpit, offered in 3 classic finishes.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "BMW E30 Classic Coupe"
+      },
+      {
+        "label": "Material",
+        "value": "Diecast Alloy & Precision Moulded Trim"
+      },
+      {
+        "label": "Details",
+        "value": "Period Grille, Rear Wing & Interior"
+      },
+      {
+        "label": "Finishes",
+        "value": "3 Colour Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/BMW E30 BLACK - 300RS.png",
+        "relativePath": "BMW E30 BLACK - 300RS.png",
+        "filename": "BMW E30 BLACK - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "Red",
+        "colorSlug": "red",
+        "colorHex": "#DC2626",
+        "imageUrl": "/products/BMW E30 RED - 300RS.png",
+        "relativePath": "BMW E30 RED - 300RS.png",
+        "filename": "BMW E30 RED - 300RS.png",
+        "price": 300,
+        "width": 1088,
+        "height": 1445,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "White",
+        "colorSlug": "white",
+        "colorHex": "#FAFAFA",
+        "imageUrl": "/products/BMW E30 WHITE - 300RS.png",
+        "relativePath": "BMW E30 WHITE - 300RS.png",
+        "filename": "BMW E30 WHITE - 300RS.png",
+        "price": 300,
+        "width": 941,
+        "height": 1672,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 3
   },
   {
     "slug": "skyline-gtr",
@@ -254,7 +308,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 3
+    "featuredOrder": 4
   },
   {
     "slug": "angel-doll-small",
@@ -328,7 +382,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 4
+    "featuredOrder": 5
   },
   {
     "slug": "bmw-m4-green",
@@ -376,7 +430,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 5
+    "featuredOrder": 6
   },
   {
     "slug": "cute-teddy-with-ring",
@@ -424,7 +478,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 6
+    "featuredOrder": 7
   },
   {
     "slug": "bmw-m4-frame",
@@ -472,7 +526,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 7
+    "featuredOrder": 8
   },
   {
     "slug": "bmw-m4-frame-door-open",
@@ -520,7 +574,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 8
+    "featuredOrder": 9
   },
   {
     "slug": "defender",
@@ -590,7 +644,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 9
+    "featuredOrder": 10
   },
   {
     "slug": "porsche",
@@ -660,7 +714,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 10
+    "featuredOrder": 11
   },
   {
     "slug": "bmw-m4",
@@ -730,7 +784,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 11
+    "featuredOrder": 12
   },
   {
     "slug": "lamborghini",
@@ -783,63 +837,6 @@ export const PRODUCTS: Product[] = [
         "price": 850,
         "width": 1230,
         "height": 1278,
-        "available": true,
-        "stock": 12
-      }
-    ],
-    "featuredOrder": 12
-  },
-  {
-    "slug": "mustang-drift-rc-car",
-    "modelKey": "mustang-drift-rc-car",
-    "name": "Mustang Drift RC Car",
-    "category": "RC Cars",
-    "basePrice": 1599,
-    "minPrice": 1599,
-    "maxPrice": 1800,
-    "currency": "INR",
-    "hasMultipleVariants": true,
-    "defaultVariantColor": "blue",
-    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting. Available in 2 curated variants.",
-    "description": "Mustang Drift RC Car is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation. Available in 2 curated variants.",
-    "specs": [
-      {
-        "label": "Category",
-        "value": "RC Cars"
-      },
-      {
-        "label": "Availability",
-        "value": "In Stock"
-      },
-      {
-        "label": "Options",
-        "value": "2 Variants"
-      }
-    ],
-    "variants": [
-      {
-        "colorName": "Blue",
-        "colorSlug": "blue",
-        "colorHex": "#2563EB",
-        "imageUrl": "/products/MUSTANG DRIFT RC CAR - 1599RS.png",
-        "relativePath": "MUSTANG DRIFT RC CAR - 1599RS.png",
-        "filename": "MUSTANG DRIFT RC CAR - 1599RS.png",
-        "price": 1599,
-        "width": 941,
-        "height": 1672,
-        "available": true,
-        "stock": 12
-      },
-      {
-        "colorName": "Purple Phantom",
-        "colorSlug": "purple-phantom",
-        "colorHex": "#7E22CE",
-        "imageUrl": "/products/MUSTANG DRIFT RC CAR - 1800RS.png",
-        "relativePath": "MUSTANG DRIFT RC CAR - 1800RS.png",
-        "filename": "MUSTANG DRIFT RC CAR - 1800RS.png",
-        "price": 1800,
-        "width": 1536,
-        "height": 1024,
         "available": true,
         "stock": 12
       }
@@ -1848,6 +1845,86 @@ export const PRODUCTS: Product[] = [
     "featuredOrder": 25
   },
   {
+    "slug": "mustang-drift-rc-car-blue",
+    "modelKey": "mustang-drift-rc-car",
+    "name": "Mustang Drift RC Car Blue",
+    "category": "RC Cars",
+    "basePrice": 1599,
+    "minPrice": 1599,
+    "maxPrice": 1599,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "blue",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Mustang Drift RC Car Blue is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Blue",
+        "colorSlug": "blue",
+        "colorHex": "#2563EB",
+        "imageUrl": "/products/MUSTANG DRIFT RC CAR Blue - 1599RS.png",
+        "relativePath": "MUSTANG DRIFT RC CAR Blue - 1599RS.png",
+        "filename": "MUSTANG DRIFT RC CAR Blue - 1599RS.png",
+        "price": 1599,
+        "width": 941,
+        "height": 1672,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
+    "slug": "mustang-drift-rc-car-new-purple",
+    "modelKey": "mustang-drift-rc-car-new",
+    "name": "Mustang Drift RC Car New Purple",
+    "category": "RC Cars",
+    "basePrice": 1800,
+    "minPrice": 1800,
+    "maxPrice": 1800,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "purple",
+    "shortDescription": "Curated rc cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
+    "description": "Mustang Drift RC Car New Purple is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Purple",
+        "colorSlug": "purple",
+        "colorHex": "#7E22CE",
+        "imageUrl": "/products/MUSTANG DRIFT RC CAR new purple - 1800RS.png",
+        "relativePath": "MUSTANG DRIFT RC CAR new purple - 1800RS.png",
+        "filename": "MUSTANG DRIFT RC CAR new purple - 1800RS.png",
+        "price": 1800,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 25
+  },
+  {
     "slug": "porsche-911-gt3-rs",
     "modelKey": "porsche-911-gt3-rs",
     "name": "Porsche 911 GT3 RS",
@@ -2079,8 +2156,8 @@ export const PRODUCTS: Product[] = [
         "relativePath": "PREMIUM XUV - 1800RS.png",
         "filename": "PREMIUM XUV - 1800RS.png",
         "price": 1800,
-        "width": 1088,
-        "height": 1445,
+        "width": 1536,
+        "height": 1024,
         "available": true,
         "stock": 12
       }
@@ -2166,53 +2243,13 @@ export const PRODUCTS: Product[] = [
       }
     ],
     "featuredOrder": 25
-  },
-  {
-    "slug": "trending-premium-bmw-m4",
-    "modelKey": "trending-premium-bmw-m4",
-    "name": "Trending Premium BMW M4",
-    "category": "Diecast Cars",
-    "basePrice": 2100,
-    "minPrice": 2100,
-    "maxPrice": 2100,
-    "currency": "INR",
-    "hasMultipleVariants": false,
-    "defaultVariantColor": "standard",
-    "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
-    "description": "Trending Premium BMW M4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
-    "specs": [
-      {
-        "label": "Category",
-        "value": "Diecast Cars"
-      },
-      {
-        "label": "Availability",
-        "value": "In Stock"
-      }
-    ],
-    "variants": [
-      {
-        "colorName": "Standard",
-        "colorSlug": "standard",
-        "colorHex": "#171717",
-        "imageUrl": "/products/TREMDING PREMIUM BMW M4 - 2100RS.png",
-        "relativePath": "TREMDING PREMIUM BMW M4 - 2100RS.png",
-        "filename": "TREMDING PREMIUM BMW M4 - 2100RS.png",
-        "price": 2100,
-        "width": 1199,
-        "height": 1312,
-        "available": true,
-        "stock": 12
-      }
-    ],
-    "featuredOrder": 25
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 42
+    "count": 43
   },
   {
     "name": "Diecast Cars",
@@ -2220,7 +2257,7 @@ export const CATEGORIES: CategoryCount[] = [
   },
   {
     "name": "RC Cars",
-    "count": 5
+    "count": 6
   },
   {
     "name": "Scale Bikes",

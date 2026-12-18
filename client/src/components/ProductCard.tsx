@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Eye, Heart, Plus } from 'lucide-react';
+import { Eye, Flame, Heart, Plus } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
 import { SmartImage } from './SmartImage';
@@ -71,10 +71,18 @@ export const ProductCard = React.memo(function ProductCard({
         </Link>
 
         {/* Top Badges & Wishlist */}
-        <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between">
-          <span className="rounded-full border border-neutral-200/80 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-600 backdrop-blur-xs">
-            {product.variants.length > 1 ? `${product.variants.length} Colours` : product.category}
-          </span>
+        <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {product.isHotSale && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-sm shadow-red-600/25">
+                <Flame className="h-3 w-3 fill-current" />
+                HOT SALE
+              </span>
+            )}
+            <span className="rounded-full border border-neutral-200/80 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-600 backdrop-blur-xs">
+              {product.variants.length > 1 ? `${product.variants.length} Colours` : product.category}
+            </span>
+          </div>
 
           <button
             type="button"

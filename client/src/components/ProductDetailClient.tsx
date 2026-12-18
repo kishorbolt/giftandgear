@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Check,
   ChevronRight,
+  Flame,
   Heart,
   MessageCircle,
   Minus,
@@ -199,9 +200,17 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
         {/* Right Buy Box */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-24">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
-              {product.category}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                {product.category}
+              </p>
+              {product.isHotSale && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
+                  <Flame className="h-3 w-3 fill-current" />
+                  HOT SALE
+                </span>
+              )}
+            </div>
 
             <div className="mt-2 flex items-start justify-between gap-4">
               <h1 className="font-display text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">

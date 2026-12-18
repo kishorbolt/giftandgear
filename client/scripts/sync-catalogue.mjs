@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -169,6 +170,14 @@ function parsePrice(priceSegment) {
 }
 
 async function readImageDimensions(filePath) {
+  try {
+    const meta = await sharp(filePath).metadata();
+    if (meta.width && meta.height) {
+      return { width: meta.width, height: meta.height };
+    }
+  } catch {
+    // Fallback to binary header parsing below
+  }
   try {
     const handle = await fs.open(filePath, 'r');
     try {
@@ -495,19 +504,20 @@ function buildDescription(name, category, variantCount) {
 
 function getFeaturedPriority(name, variantCount) {
   const upper = name.toUpperCase();
-  if (upper === 'BMW E30') return 1;
-  if (upper === 'DODGE CHALLENGER') return 2;
-  if (upper === 'SKYLINE GTR') return 3;
-  if (upper === 'ANGEL DOLL SMALL') return 4;
-  if (upper === 'BMW M4 GREEN') return 5;
-  if (upper === 'CUTE TEDDY WITH RING') return 6;
-  if (upper === 'BMW M4 FRAME') return 7;
-  if (upper === 'BMW M4 FRAME DOOR OPEN') return 8;
-  if (upper === 'DEFENDER') return 9;
-  if (upper === 'PORSCHE') return 10;
-  if (upper === 'BMW M4') return 11;
-  if (upper === 'LAMBORGHINI') return 12;
-  if (upper === 'MUSTANG DRIFT RC CAR') return 13;
+  if (upper === 'DODGE CHALLENGER') return 1;
+  if (upper === 'TRENDING PREMIUM BMW M4') return 2;
+  if (upper === 'BMW E30') return 3;
+  if (upper === 'SKYLINE GTR') return 4;
+  if (upper === 'ANGEL DOLL SMALL') return 5;
+  if (upper === 'BMW M4 GREEN') return 6;
+  if (upper === 'CUTE TEDDY WITH RING') return 7;
+  if (upper === 'BMW M4 FRAME') return 8;
+  if (upper === 'BMW M4 FRAME DOOR OPEN') return 9;
+  if (upper === 'DEFENDER') return 10;
+  if (upper === 'PORSCHE') return 11;
+  if (upper === 'BMW M4') return 12;
+  if (upper === 'LAMBORGHINI') return 13;
+  if (upper === 'MUSTANG DRIFT RC CAR') return 14;
   return variantCount > 1 ? 15 : 25;
 }
 
@@ -559,9 +569,7 @@ async function run() {
 
   let brandLogoPublicPath = '/GIFT AND GEAR LOGO.jpeg';
   let developerLogoPublicPath = '/piyrowarelogo.jpeg';
-  let heroShowcaseImage = '/products/fsp.jpeg';
-  let heroShowcaseWidth = 963;
-  let heroShowcaseHeight = 1280;
+  const heroShowcaseEntries = [];
   const productFiles = [];
 
   for (const file of combinedByRelPath.values()) {
@@ -574,11 +582,15 @@ async function run() {
       brandLogoPublicPath = `/${file.relativePath}`;
       continue;
     }
-    if (/^fsp\.(png|jpe?g|webp|avif)$/i.test(file.filename)) {
+    const fspMatch = file.filename.match(/^fsp(\d*)\.(png|jpe?g|webp|avif)$/i);
+    if (fspMatch) {
       const dims = await readImageDimensions(file.fullPath);
-      heroShowcaseImage = `/${file.relativePath}`;
-      heroShowcaseWidth = dims.width;
-      heroShowcaseHeight = dims.height;
+      heroShowcaseEntries.push({
+        order: fspMatch[1] ? Number.parseInt(fspMatch[1], 10) : 0,
+        src: `/${file.relativePath}`,
+        width: dims.width,
+        height: dims.height,
+      });
       continue;
     }
 
@@ -590,6 +602,12 @@ async function run() {
       dimensions,
     });
   }
+
+  heroShowcaseEntries.sort((a, b) => a.order - b.order);
+  const heroShowcaseImages =
+    heroShowcaseEntries.length > 0
+      ? heroShowcaseEntries.map(({ src, width, height }) => ({ src, width, height }))
+      : [{ src: '/products/fsp1.jpeg', width: 900, height: 1600 }];
 
   const parsedItems = productFiles.map((file) =>
     parseProductFilename(file.filename, file.publicUrl, file.dimensions)
@@ -691,6 +709,12 @@ async function run() {
     totalVariantsOutput += variants.length;
 
     const firstAvailable = variants.find((v) => v.available) || variants[0];
+    const preferredDefault =
+      slug === 'dodge-challenger'
+        ? variants.find((v) => v.colorSlug === 'purple' && v.available) || firstAvailable
+        : firstAvailable;
+    const isHotSale =
+      slug === 'dodge-challenger' || slug === 'trending-premium-bmw-m4';
     const minPrice = Math.min(...variants.map((v) => v.price));
     const maxPrice = Math.max(...variants.map((v) => v.price));
     const content = buildDescription(productName, category, variants.length);
@@ -700,12 +724,13 @@ async function run() {
       modelKey,
       name: productName,
       category,
-      basePrice: firstAvailable.price,
+      basePrice: preferredDefault.price,
       minPrice,
       maxPrice,
       currency: 'INR',
       hasMultipleVariants: variants.length > 1,
-      defaultVariantColor: firstAvailable.colorSlug,
+      defaultVariantColor: preferredDefault.colorSlug,
+      ...(isHotSale ? { isHotSale: true } : {}),
       shortDescription: content.shortDescription,
       description: content.description,
       specs: content.specs,
@@ -744,7 +769,7 @@ async function run() {
     );
   }
 
-  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\nexport const DEVELOPER_LOGO_PATH = ${JSON.stringify(developerLogoPublicPath)};\nexport const HERO_SHOWCASE_IMAGE = ${JSON.stringify({ src: heroShowcaseImage, width: heroShowcaseWidth, height: heroShowcaseHeight })};\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
+  const fileBanner = `// Auto-generated from local product assets by scripts/sync-catalogue.mjs\n// Do not hardcode product variants manually.\n\nimport { CategoryCount, HeroShowcaseImage, Product } from '@/types/product';\n\nexport const BRAND_LOGO_PATH = ${JSON.stringify(brandLogoPublicPath)};\nexport const DEVELOPER_LOGO_PATH = ${JSON.stringify(developerLogoPublicPath)};\nexport const HERO_SHOWCASE_IMAGES: HeroShowcaseImage[] = ${JSON.stringify(heroShowcaseImages, null, 2)};\nexport const HERO_SHOWCASE_IMAGE: HeroShowcaseImage = HERO_SHOWCASE_IMAGES[0];\n\nexport const PRODUCTS: Product[] = ${JSON.stringify(products, null, 2)};\n\nexport const CATEGORIES: CategoryCount[] = ${JSON.stringify(categories, null, 2)};\n\nexport function getProductBySlug(slug: string): Product | undefined {\n  return PRODUCTS.find((p) => p.slug === slug);\n}\n\nexport function getRelatedProducts(slug: string, limit = 4): Product[] {\n  const current = getProductBySlug(slug);\n  if (!current) return PRODUCTS.slice(0, limit);\n  return PRODUCTS.filter((p) => p.slug !== slug)\n    .sort((a, b) => {\n      const sameCatA = a.category === current.category ? 0 : 1;\n      const sameCatB = b.category === current.category ? 0 : 1;\n      if (sameCatA !== sameCatB) return sameCatA - sameCatB;\n      return a.featuredOrder - b.featuredOrder;\n    })\n    .slice(0, limit);\n}\n`;
 
   await fs.writeFile(outputTsFile, fileBanner, 'utf8');
   console.log(

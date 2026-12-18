@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Flame, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
 import { SmartImage } from './SmartImage';
@@ -199,9 +199,17 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
           >
             {/* Mobile Fixed Top Header Bar (Close X always reachable even when scrolled) */}
             <div className="flex shrink-0 items-center justify-between border-b border-neutral-100 bg-white px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
-              <span className="truncate pr-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-                {product.category}
-              </span>
+              <div className="flex min-w-0 items-center gap-2 pr-3">
+                <span className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                  {product.category}
+                </span>
+                {product.isHotSale && (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                    <Flame className="h-2.5 w-2.5 fill-current" />
+                    HOT SALE
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={dismissModal}
@@ -255,9 +263,17 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
               {/* Right Info */}
               <div className="flex flex-col justify-between p-5 pb-6 sm:p-6 md:max-h-[90dvh] md:overflow-y-auto md:p-8">
                 <div>
-                  <p className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400 md:block">
-                    {product.category}
-                  </p>
+                  <div className="hidden items-center gap-2 md:flex">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                      {product.category}
+                    </p>
+                    {product.isHotSale && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                        <Flame className="h-3 w-3 fill-current" />
+                        HOT SALE
+                      </span>
+                    )}
+                  </div>
                   <h3 className="font-display text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl md:mt-1.5">
                     {product.name}
                   </h3>

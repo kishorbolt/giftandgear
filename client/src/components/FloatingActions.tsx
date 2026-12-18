@@ -181,6 +181,7 @@ export function FloatingActions() {
                     const isSelected = Boolean(selectedColor);
                     const activeVariant =
                       product.variants.find((v) => v.colorSlug === selectedColor) ||
+                      product.variants.find((v) => v.colorSlug === product.defaultVariantColor) ||
                       product.variants[0];
 
                     return (

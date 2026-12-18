@@ -52,9 +52,11 @@ function getPriceRange(): string {
 export function buildToyStoreJsonLd() {
   const baseUrl = getSiteBaseUrl();
   const logoUrl = `${baseUrl}${encodeURI(BRAND_LOGO_PATH)}`;
-  const sampleImages = PRODUCTS.slice(0, 4).map(
-    (p) => `${baseUrl}${encodeURI(p.variants[0]?.imageUrl || BRAND_LOGO_PATH)}`
-  );
+  const sampleImages = PRODUCTS.slice(0, 4).map((p) => {
+    const def =
+      p.variants.find((v) => v.colorSlug === p.defaultVariantColor) || p.variants[0];
+    return `${baseUrl}${encodeURI(def?.imageUrl || BRAND_LOGO_PATH)}`;
+  });
 
   return {
     '@context': 'https://schema.org',

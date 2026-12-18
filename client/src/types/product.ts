@@ -17,6 +17,12 @@ export interface ProductSpec {
   value: string;
 }
 
+export interface HeroShowcaseImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface Product {
   slug: string;
   modelKey: string;
@@ -28,6 +34,7 @@ export interface Product {
   currency: string;
   hasMultipleVariants: boolean;
   defaultVariantColor: string;
+  isHotSale?: boolean;
   shortDescription: string;
   description: string;
   specs: ProductSpec[];
