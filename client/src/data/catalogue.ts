@@ -13,8 +13,8 @@ export const HERO_SHOWCASE_IMAGES: HeroShowcaseImage[] = [
   },
   {
     "src": "/products/fsp2.jpeg",
-    "width": 1087,
-    "height": 1446
+    "width": 963,
+    "height": 1280
   }
 ];
 export const HERO_SHOWCASE_IMAGE: HeroShowcaseImage = HERO_SHOWCASE_IMAGES[0];

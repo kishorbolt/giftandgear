@@ -27,11 +27,12 @@ export function ColourSwatches({
   onSelect,
   size = 'sm',
 }: ColourSwatchesProps) {
-  const dimensions = size === 'lg' ? 'h-8 w-8' : 'h-5 w-5';
-  const ringOffset = size === 'lg' ? 'ring-offset-[3px]' : 'ring-offset-2';
+  const dimensions = size === 'lg' ? 'h-8 w-8' : 'h-4 w-4 sm:h-5 sm:w-5';
+  const ringOffset = size === 'lg' ? 'ring-offset-[3px]' : 'ring-offset-1 sm:ring-offset-2';
+  const gap = size === 'lg' ? 'gap-2.5' : 'gap-1.5 sm:gap-2.5';
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5" role="radiogroup" aria-label="Colour variants">
+    <div className={`flex flex-wrap items-center ${gap}`} role="radiogroup" aria-label="Colour variants">
       {variants.map((variant) => {
         const isSelected = variant.colorSlug === selectedColorSlug;
         const isLight =
