@@ -5,14 +5,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { CartItem, Product, ProductVariant } from '@/types/product';
 import { PRODUCTS } from '@/data/catalogue';
-import { calculateDeliveryCharge } from '@/lib/business';
 
 interface StoreContextValue {
   cart: CartItem[];
   wishlist: string[];
   cartCount: number;
   cartSubtotal: number;
-  deliveryCharge: number;
   cartTotal: number;
   isCartOpen: boolean;
   isWishlistOpen: boolean;
@@ -245,8 +243,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [cart]
   );
 
-  const deliveryCharge = useMemo(() => calculateDeliveryCharge(cartSubtotal), [cartSubtotal]);
-  const cartTotal = cartSubtotal + deliveryCharge;
+  const cartTotal = cartSubtotal;
 
   return (
     <StoreContext.Provider
@@ -255,7 +252,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         wishlist,
         cartCount,
         cartSubtotal,
-        deliveryCharge,
         cartTotal,
         isCartOpen,
         isWishlistOpen,

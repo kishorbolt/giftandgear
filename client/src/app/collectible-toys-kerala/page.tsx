@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 
 const FAQS: FaqItem[] = [
   {
-    question: 'Does GIFT AND GEAR ship collectible toys across Kerala?',
+    question: 'Does GIFT AND GEAR ship collectible toys across Kerala and India?',
     answer:
-      'Yes. Orders confirmed through our WhatsApp checkout (+91 88911 88924) can be dispatched across Thiruvananthapuram and Kerala. Orders above ₹1,499 qualify for free delivery.',
+      'Yes. Delivery is available all over India—orders confirmed through our WhatsApp checkout (+91 88911 88924) are dispatched from Nellimoodu, Thiruvananthapuram after our team confirms delivery details and charges.',
   },
   {
     question: 'What framed car collectibles do you carry?',

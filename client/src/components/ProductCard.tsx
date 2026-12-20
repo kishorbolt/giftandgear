@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Eye, Flame, Heart, Plus } from 'lucide-react';
+import { Eye, Flame, Heart, Plus, Zap } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
 import { SmartImage } from './SmartImage';
@@ -73,6 +73,12 @@ export const ProductCard = React.memo(function ProductCard({
         {/* Top Badges & Wishlist */}
         <div className="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-1.5 sm:inset-x-4 sm:top-4 sm:gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-1.5">
+            {product.isFastMoving && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-amber-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                <Zap className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
+                FAST MOVING
+              </span>
+            )}
             {product.isHotSale && (
               <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-red-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
                 <Flame className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
@@ -81,7 +87,7 @@ export const ProductCard = React.memo(function ProductCard({
             )}
             <span
               className={`${
-                product.isHotSale ? 'hidden sm:inline-flex' : 'inline-flex'
+                product.isHotSale || product.isFastMoving ? 'hidden sm:inline-flex' : 'inline-flex'
               } max-w-[82px] truncate rounded-full border border-neutral-200/80 bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-neutral-600 backdrop-blur-xs sm:max-w-none sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]`}
             >
               {product.variants.length > 1 ? `${product.variants.length} Colours` : product.category}

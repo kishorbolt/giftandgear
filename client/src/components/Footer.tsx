@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Instagram, MapPin, MessageCircle, Navigation } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle, Navigation, Truck } from 'lucide-react';
 import { BRAND_LOGO_PATH, DEVELOPER_LOGO_PATH } from '@/data/catalogue';
 import {
+  DELIVERY_ANNOUNCEMENT,
   GOOGLE_MAPS_SHARE_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -98,6 +99,11 @@ export function Footer() {
             </div>
 
             <p className="mt-3 text-xs text-neutral-500">Instagram: {INSTAGRAM_HANDLE}</p>
+
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-900 shadow-2xs">
+              <Truck className="h-3.5 w-3.5 shrink-0 text-neutral-950" />
+              <span>{DELIVERY_ANNOUNCEMENT}</span>
+            </div>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -11,10 +11,11 @@ import {
   ShieldCheck,
   ShoppingBag,
   Trash2,
+  Truck,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { getProductBySlug } from '@/data/catalogue';
-import { FREE_DELIVERY_THRESHOLD, STORE_ADDRESS } from '@/lib/business';
+import { DELIVERY_ANNOUNCEMENT, STORE_ADDRESS } from '@/lib/business';
 import { buildCheckoutOrderMessage, buildWhatsAppUrl, formatINR } from '@/lib/whatsapp';
 import { SmartImage } from '@/components/SmartImage';
 
@@ -28,7 +29,6 @@ export default function CheckoutPage() {
   const {
     cart,
     cartSubtotal,
-    deliveryCharge,
     cartTotal,
     updateCartQuantity,
     changeCartVariant,
@@ -73,18 +73,11 @@ export default function CheckoutPage() {
       notes,
       items: cart,
       subtotal: cartSubtotal,
-      deliveryCharge,
-      grandTotal: cartTotal,
     });
 
     const whatsappUrl = buildWhatsAppUrl(message);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
-
-  const remainingForFreeDelivery = useMemo(
-    () => Math.max(0, FREE_DELIVERY_THRESHOLD - cartSubtotal),
-    [cartSubtotal]
-  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -375,27 +368,24 @@ export default function CheckoutPage() {
 
               <div className="mt-6 space-y-2.5 border-t border-neutral-200 pt-5 text-sm">
                 <div className="flex justify-between text-neutral-600">
-                  <span>Subtotal</span>
+                  <span>Product Subtotal</span>
                   <span className="font-semibold tabular-nums text-neutral-950">
                     {formatINR(cartSubtotal)}
                   </span>
                 </div>
-                <div className="flex justify-between text-neutral-600">
-                  <span>Delivery Charge</span>
-                  <span className="font-semibold tabular-nums text-neutral-950">
-                    {deliveryCharge === 0 ? 'FREE' : formatINR(deliveryCharge)}
-                  </span>
-                </div>
-                {remainingForFreeDelivery > 0 && (
-                  <p className="text-[11px] text-neutral-500">
-                    Free delivery automatically applies on orders above{' '}
-                    {formatINR(FREE_DELIVERY_THRESHOLD)}.
+                <div className="rounded-2xl border border-neutral-200/80 bg-neutral-50/80 p-3 text-xs leading-relaxed text-neutral-600">
+                  <p className="inline-flex items-center gap-1.5 font-semibold text-neutral-950">
+                    <Truck className="h-3.5 w-3.5" />
+                    {DELIVERY_ANNOUNCEMENT}
                   </p>
-                )}
+                  <p className="mt-1 text-[11px] text-neutral-500">
+                    Our team will personally confirm delivery details and applicable charges with you on WhatsApp.
+                  </p>
+                </div>
 
                 <div className="flex items-center justify-between border-t border-neutral-200 pt-3.5">
                   <span className="font-display text-base font-semibold text-neutral-950">
-                    Grand Total
+                    Total Product Amount
                   </span>
                   <span className="font-display text-2xl font-semibold tabular-nums text-neutral-950">
                     {formatINR(cartTotal)}

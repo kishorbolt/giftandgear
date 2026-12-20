@@ -2,9 +2,10 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDownRight, ArrowUpDown, Search, Sparkles, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpDown, Search, Sparkles, Truck, X } from 'lucide-react';
 import { CategoryCount, Product } from '@/types/product';
 import { HERO_SHOWCASE_IMAGES } from '@/data/catalogue';
+import { DELIVERY_ANNOUNCEMENT } from '@/lib/business';
 import { HeroShopCarousel } from './HeroShopCarousel';
 import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
@@ -39,8 +40,7 @@ export function StorefrontCatalogue({
 
   const heroProduct = useMemo(() => {
     return (
-      initialProducts.find((p) => p.slug === 'dodge-challenger') ||
-      initialProducts.find((p) => p.hasMultipleVariants) ||
+      initialProducts.find((p) => p.slug === 'bmw-m4-drift-rc-car') ||
       initialProducts[0]
     );
   }, [initialProducts]);
@@ -81,6 +81,14 @@ export function StorefrontCatalogue({
 
   return (
     <div>
+      {/* All India Delivery Homepage Announcement Banner */}
+      <div className="border-b border-neutral-900 bg-neutral-950 px-4 py-2.5 text-center text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] sm:text-xs">
+          <Truck className="h-3.5 w-3.5 shrink-0 text-white" />
+          <span>{DELIVERY_ANNOUNCEMENT}</span>
+        </div>
+      </div>
+
       {/* Minimalist Editorial Hero */}
       <section className="border-b border-neutral-200/70 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
@@ -160,10 +168,16 @@ export function StorefrontCatalogue({
             </h2>
           </div>
 
-          <p className="text-sm text-neutral-500">
-            Showing <span className="font-semibold text-neutral-950">{filteredProducts.length}</span>{' '}
-            {filteredProducts.length === 1 ? 'product' : 'products'}
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-800">
+              <Truck className="h-3.5 w-3.5 text-neutral-950" />
+              {DELIVERY_ANNOUNCEMENT}
+            </span>
+            <p className="text-sm text-neutral-500">
+              Showing <span className="font-semibold text-neutral-950">{filteredProducts.length}</span>{' '}
+              {filteredProducts.length === 1 ? 'product' : 'products'}
+            </p>
+          </div>
         </div>
 
         {/* Sticky Filter / Search / Sort Bar */}

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Flame, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Flame, Minus, Plus, ShoppingBag, X, Zap } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
 import { SmartImage } from './SmartImage';
@@ -203,6 +203,12 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                 <span className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                   {product.category}
                 </span>
+                {product.isFastMoving && (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                    <Zap className="h-2.5 w-2.5 fill-current" />
+                    FAST MOVING
+                  </span>
+                )}
                 {product.isHotSale && (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                     <Flame className="h-2.5 w-2.5 fill-current" />
@@ -267,6 +273,12 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                       {product.category}
                     </p>
+                    {product.isFastMoving && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                        <Zap className="h-3 w-3 fill-current" />
+                        FAST MOVING
+                      </span>
+                    )}
                     {product.isHotSale && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
                         <Flame className="h-3 w-3 fill-current" />

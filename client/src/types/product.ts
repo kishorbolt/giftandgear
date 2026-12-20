@@ -35,6 +35,7 @@ export interface Product {
   hasMultipleVariants: boolean;
   defaultVariantColor: string;
   isHotSale?: boolean;
+  isFastMoving?: boolean;
   shortDescription: string;
   description: string;
   specs: ProductSpec[];

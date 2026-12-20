@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Truck,
+  Zap,
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/types/product';
 import { ColourSwatches } from './ColourSwatches';
@@ -23,7 +24,7 @@ import { ProductCard } from './ProductCard';
 import { QuickViewModal } from './QuickViewModal';
 import { SmartImage } from './SmartImage';
 import { useStore } from '@/context/StoreContext';
-import { WHATSAPP_DISPLAY_NUMBER } from '@/lib/business';
+import { DELIVERY_ANNOUNCEMENT, WHATSAPP_DISPLAY_NUMBER } from '@/lib/business';
 import { buildSingleOrderMessage, buildWhatsAppUrl, formatINR } from '@/lib/whatsapp';
 
 interface ProductDetailClientProps {
@@ -204,6 +205,12 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                 {product.category}
               </p>
+              {product.isFastMoving && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
+                  <Zap className="h-3 w-3 fill-current" />
+                  FAST MOVING
+                </span>
+              )}
               {product.isHotSale && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
                   <Flame className="h-3 w-3 fill-current" />
@@ -356,7 +363,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 </div>
                 <div className="flex items-center gap-2.5 rounded-2xl border border-neutral-200/80 p-3.5">
                   <Truck className="h-4 w-4 shrink-0 text-neutral-900" />
-                  <span>WhatsApp {WHATSAPP_DISPLAY_NUMBER}</span>
+                  <span>{DELIVERY_ANNOUNCEMENT}</span>
                 </div>
               </div>
             </div>

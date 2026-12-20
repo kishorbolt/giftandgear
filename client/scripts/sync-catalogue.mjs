@@ -132,6 +132,16 @@ const SPECIAL_VARIANT_OVERRIDES = {
     groupKey: 'dodge-challenger-srt',
     displayModel: 'Dodge Challenger SRT',
   },
+  'Bmw M4 DRIFT RC Car black - 1700rs.png': {
+    colour: { name: 'Black', hex: '#141414' },
+    groupKey: 'bmw-m4-drift-rc-car',
+    displayModel: 'BMW M4 DRIFT RC Car',
+  },
+  'Bmw M4 DRIFT RC Car white - 1700rs.png': {
+    colour: { name: 'White', hex: '#FAFAFA' },
+    groupKey: 'bmw-m4-drift-rc-car',
+    displayModel: 'BMW M4 DRIFT RC Car',
+  },
 };
 
 function slugify(value) {
@@ -417,6 +427,20 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  if (upper === 'BMW M4 DRIFT RC CAR') {
+    return {
+      shortDescription:
+        'High-speed 4WD BMW M4 DRIFT RC Car featuring responsive remote control drifting, aggressive M-sport styling, and LED headlights.',
+      description: `Built for indoor and smooth-surface drifting, the BMW M4 DRIFT RC Car delivers snappy throttle response, wide M4 body styling, and dedicated drift control. Offered in ${variantCount} signature finishes (Black & White) with All-India dispatch via WhatsApp.`,
+      specs: [
+        { label: 'Model', value: 'BMW M4 DRIFT RC Car' },
+        { label: 'Category', value: 'RC Cars' },
+        { label: 'Drive & Control', value: 'High-Response Remote Drift Control' },
+        { label: 'Finishes', value: `${variantCount} Colour Variants` },
+      ],
+    };
+  }
+
   if (upper === 'DODGE CHALLENGER') {
     return {
       shortDescription:
@@ -504,21 +528,22 @@ function buildDescription(name, category, variantCount) {
 
 function getFeaturedPriority(name, variantCount) {
   const upper = name.toUpperCase();
-  if (upper === 'DODGE CHALLENGER') return 1;
-  if (upper === 'TRENDING PREMIUM BMW M4') return 2;
-  if (upper === 'BMW E30') return 3;
-  if (upper === 'SKYLINE GTR') return 4;
-  if (upper === 'ANGEL DOLL SMALL') return 5;
-  if (upper === 'BMW M4 GREEN') return 6;
-  if (upper === 'CUTE TEDDY WITH RING') return 7;
-  if (upper === 'BMW M4 FRAME') return 8;
-  if (upper === 'BMW M4 FRAME DOOR OPEN') return 9;
-  if (upper === 'DEFENDER') return 10;
-  if (upper === 'PORSCHE') return 11;
-  if (upper === 'BMW M4') return 12;
-  if (upper === 'LAMBORGHINI') return 13;
-  if (upper === 'MUSTANG DRIFT RC CAR') return 14;
-  return variantCount > 1 ? 15 : 25;
+  if (upper === 'BMW M4 DRIFT RC CAR') return 1;
+  if (upper === 'DODGE CHALLENGER') return 2;
+  if (upper === 'TRENDING PREMIUM BMW M4') return 3;
+  if (upper === 'BMW E30') return 4;
+  if (upper === 'SKYLINE GTR') return 5;
+  if (upper === 'ANGEL DOLL SMALL') return 6;
+  if (upper === 'BMW M4 GREEN') return 7;
+  if (upper === 'CUTE TEDDY WITH RING') return 8;
+  if (upper === 'BMW M4 FRAME') return 9;
+  if (upper === 'BMW M4 FRAME DOOR OPEN') return 10;
+  if (upper === 'DEFENDER') return 11;
+  if (upper === 'PORSCHE') return 12;
+  if (upper === 'BMW M4') return 13;
+  if (upper === 'LAMBORGHINI') return 14;
+  if (upper === 'MUSTANG DRIFT RC CAR') return 15;
+  return variantCount > 1 ? 16 : 25;
 }
 
 async function walkDirectory(rootDir, currentDir, results = []) {
@@ -715,6 +740,7 @@ async function run() {
         : firstAvailable;
     const isHotSale =
       slug === 'dodge-challenger' || slug === 'trending-premium-bmw-m4';
+    const isFastMoving = slug === 'bmw-m4-drift-rc-car';
     const minPrice = Math.min(...variants.map((v) => v.price));
     const maxPrice = Math.max(...variants.map((v) => v.price));
     const content = buildDescription(productName, category, variants.length);
@@ -731,6 +757,7 @@ async function run() {
       hasMultipleVariants: variants.length > 1,
       defaultVariantColor: preferredDefault.colorSlug,
       ...(isHotSale ? { isHotSale: true } : {}),
+      ...(isFastMoving ? { isFastMoving: true } : {}),
       shortDescription: content.shortDescription,
       description: content.description,
       specs: content.specs,

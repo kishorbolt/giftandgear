@@ -4,10 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { getProductBySlug } from '@/data/catalogue';
-import { FREE_DELIVERY_THRESHOLD } from '@/lib/business';
+import { DELIVERY_ANNOUNCEMENT } from '@/lib/business';
 import { formatINR } from '@/lib/whatsapp';
 import { SmartImage } from './SmartImage';
 
@@ -17,7 +17,6 @@ export function CartDrawer() {
     cart,
     cartCount,
     cartSubtotal,
-    deliveryCharge,
     cartTotal,
     isCartOpen,
     setIsCartOpen,
@@ -26,8 +25,6 @@ export function CartDrawer() {
     removeFromCart,
     clearCart,
   } = useStore();
-
-  const remainingForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - cartSubtotal);
 
   return (
     <AnimatePresence>
@@ -53,10 +50,9 @@ export function CartDrawer() {
                 <h2 className="font-display text-base font-semibold tracking-tight text-neutral-950">
                   Shopping Bag ({cartCount})
                 </h2>
-                <p className="text-xs text-neutral-500">
-                  {cartSubtotal > 0 && remainingForFreeDelivery === 0
-                    ? 'You unlocked free delivery!'
-                    : `Free delivery on orders above ${formatINR(FREE_DELIVERY_THRESHOLD)}`}
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600">
+                  <Truck className="h-3 w-3 text-neutral-950" />
+                  {DELIVERY_ANNOUNCEMENT}
                 </p>
               </div>
               <button
@@ -68,24 +64,6 @@ export function CartDrawer() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-
-            {cartSubtotal > 0 && (
-              <div className="border-b border-neutral-100 bg-neutral-50/70 px-6 py-2.5">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
-                  <div
-                    className="h-full rounded-full bg-neutral-950 transition-all duration-300"
-                    style={{
-                      width: `${Math.min(100, Math.round((cartSubtotal / FREE_DELIVERY_THRESHOLD) * 100))}%`,
-                    }}
-                  />
-                </div>
-                {remainingForFreeDelivery > 0 && (
-                  <p className="mt-1.5 text-[11px] text-neutral-500">
-                    Add {formatINR(remainingForFreeDelivery)} more for free delivery.
-                  </p>
-                )}
-              </div>
-            )}
 
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {cart.length === 0 ? (
@@ -235,21 +213,18 @@ export function CartDrawer() {
               <div className="border-t border-neutral-200 bg-white px-6 py-5">
                 <div className="space-y-1.5 text-xs text-neutral-600">
                   <div className="flex justify-between">
-                    <span>Subtotal</span>
+                    <span>Product Subtotal</span>
                     <span className="font-medium tabular-nums text-neutral-900">
                       {formatINR(cartSubtotal)}
                     </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Delivery Charge</span>
-                    <span className="font-medium tabular-nums text-neutral-900">
-                      {deliveryCharge === 0 ? 'FREE' : formatINR(deliveryCharge)}
-                    </span>
-                  </div>
+                  <p className="text-[11px] leading-relaxed text-neutral-500">
+                    Delivery available all over India. Our team will confirm delivery details &amp; charges on WhatsApp.
+                  </p>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-neutral-100 pt-3 text-sm">
-                  <span className="font-medium text-neutral-700">Final Total</span>
+                  <span className="font-medium text-neutral-700">Total Product Amount</span>
                   <span className="font-display text-lg font-semibold tabular-nums text-neutral-950">
                     {formatINR(cartTotal)}
                   </span>

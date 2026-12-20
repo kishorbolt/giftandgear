@@ -94,8 +94,8 @@ export function LocalSeoSections() {
                 Direct WhatsApp &amp; Local Pickup
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
-                Order effortlessly via WhatsApp (+91 88911 88924) with free delivery above ₹1,499
-                or quick pickup from our Nellimoodu store.
+                Delivery available all over India — order via WhatsApp (+91 88911 88924) to confirm
+                shipping details and charges, or pick up from our Nellimoodu store.
               </p>
             </div>
           </div>

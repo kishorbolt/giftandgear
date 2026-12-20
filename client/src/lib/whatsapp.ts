@@ -27,7 +27,9 @@ export function buildSingleOrderMessage(params: {
     `Quantity: ${params.quantity}`,
     `Price: ${formatINR(params.unitPrice)}`,
     `Product Link: ${productLink}`,
-    `Total: ${formatINR(total)}`,
+    `Total Product Amount: ${formatINR(total)}`,
+    '',
+    'Delivery is available all over India. Our team will contact you to confirm delivery details and applicable charges.',
     '',
     'Please confirm my order.',
   ].join('\n');
@@ -40,11 +42,8 @@ export function buildCheckoutOrderMessage(params: {
   notes?: string;
   items: CartItem[];
   subtotal: number;
-  deliveryCharge: number;
-  grandTotal: number;
 }): string {
-  const { customerName, phone, address, notes, items, subtotal, deliveryCharge, grandTotal } =
-    params;
+  const { customerName, phone, address, notes, items, subtotal } = params;
 
   const itemLines = items.flatMap((item, idx) => {
     const productLink = buildProductUrl(item.productSlug, item.colorSlug);
@@ -66,15 +65,15 @@ export function buildCheckoutOrderMessage(params: {
     'CUSTOMER DETAILS',
     `Name: ${customerName.trim()}`,
     `Phone: ${phone.trim()}`,
-    `Address: ${address.trim()}`,
+    `Delivery Location: ${address.trim()}`,
     ...(notes && notes.trim() ? [`Note: ${notes.trim()}`] : []),
     '',
     'ORDER DETAILS',
     '',
     ...itemLines,
-    `Subtotal: ${formatINR(subtotal)}`,
-    `Delivery: ${deliveryCharge === 0 ? 'FREE' : formatINR(deliveryCharge)}`,
-    `Total: ${formatINR(grandTotal)}`,
+    `Total Product Amount: ${formatINR(subtotal)}`,
+    '',
+    'Delivery is available all over India. Our team will contact you to confirm delivery details and applicable charges.',
     '',
     'Please confirm my order.',
   ];

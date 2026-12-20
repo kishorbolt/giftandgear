@@ -21,6 +21,68 @@ export const HERO_SHOWCASE_IMAGE: HeroShowcaseImage = HERO_SHOWCASE_IMAGES[0];
 
 export const PRODUCTS: Product[] = [
   {
+    "slug": "bmw-m4-drift-rc-car",
+    "modelKey": "bmw-m4-drift-rc-car",
+    "name": "BMW M4 DRIFT RC Car",
+    "category": "RC Cars",
+    "basePrice": 1700,
+    "minPrice": 1700,
+    "maxPrice": 1700,
+    "currency": "INR",
+    "hasMultipleVariants": true,
+    "defaultVariantColor": "black",
+    "isFastMoving": true,
+    "shortDescription": "High-speed 4WD BMW M4 DRIFT RC Car featuring responsive remote control drifting, aggressive M-sport styling, and LED headlights.",
+    "description": "Built for indoor and smooth-surface drifting, the BMW M4 DRIFT RC Car delivers snappy throttle response, wide M4 body styling, and dedicated drift control. Offered in 2 signature finishes (Black & White) with All-India dispatch via WhatsApp.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "BMW M4 DRIFT RC Car"
+      },
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Drive & Control",
+        "value": "High-Response Remote Drift Control"
+      },
+      {
+        "label": "Finishes",
+        "value": "2 Colour Variants"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Black",
+        "colorSlug": "black",
+        "colorHex": "#141414",
+        "imageUrl": "/products/Bmw M4 DRIFT RC Car black - 1700rs.png",
+        "relativePath": "Bmw M4 DRIFT RC Car black - 1700rs.png",
+        "filename": "Bmw M4 DRIFT RC Car black - 1700rs.png",
+        "price": 1700,
+        "width": 1445,
+        "height": 1088,
+        "available": true,
+        "stock": 12
+      },
+      {
+        "colorName": "White",
+        "colorSlug": "white",
+        "colorHex": "#FAFAFA",
+        "imageUrl": "/products/Bmw M4 DRIFT RC Car white - 1700rs.png",
+        "relativePath": "Bmw M4 DRIFT RC Car white - 1700rs.png",
+        "filename": "Bmw M4 DRIFT RC Car white - 1700rs.png",
+        "price": 1700,
+        "width": 1445,
+        "height": 1088,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 1
+  },
+  {
     "slug": "dodge-challenger",
     "modelKey": "dodge-challenger",
     "name": "Dodge Challenger",
@@ -106,7 +168,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 1
+    "featuredOrder": 2
   },
   {
     "slug": "trending-premium-bmw-m4",
@@ -147,7 +209,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 2
+    "featuredOrder": 3
   },
   {
     "slug": "bmw-e30",
@@ -221,7 +283,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 3
+    "featuredOrder": 4
   },
   {
     "slug": "skyline-gtr",
@@ -308,7 +370,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 4
+    "featuredOrder": 5
   },
   {
     "slug": "angel-doll-small",
@@ -382,7 +444,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 5
+    "featuredOrder": 6
   },
   {
     "slug": "bmw-m4-green",
@@ -430,7 +492,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 6
+    "featuredOrder": 7
   },
   {
     "slug": "cute-teddy-with-ring",
@@ -478,7 +540,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 7
+    "featuredOrder": 8
   },
   {
     "slug": "bmw-m4-frame",
@@ -526,7 +588,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 8
+    "featuredOrder": 9
   },
   {
     "slug": "bmw-m4-frame-door-open",
@@ -574,7 +636,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 9
+    "featuredOrder": 10
   },
   {
     "slug": "defender",
@@ -644,7 +706,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 10
+    "featuredOrder": 11
   },
   {
     "slug": "porsche",
@@ -714,7 +776,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 11
+    "featuredOrder": 12
   },
   {
     "slug": "bmw-m4",
@@ -784,7 +846,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 12
+    "featuredOrder": 13
   },
   {
     "slug": "lamborghini",
@@ -841,7 +903,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 13
+    "featuredOrder": 14
   },
   {
     "slug": "buddha",
@@ -898,7 +960,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "budget-metal-cars",
@@ -981,7 +1043,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "dodge-challenger-srt",
@@ -1038,7 +1100,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "mini-drift-rc-car",
@@ -1095,7 +1157,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "mini-floating-gifts",
@@ -1191,7 +1253,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "premium-thar-roxx",
@@ -1248,7 +1310,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "table-lamp",
@@ -1318,7 +1380,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 16
   },
   {
     "slug": "audi-racing-edition",
@@ -2249,7 +2311,7 @@ export const PRODUCTS: Product[] = [
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 43
+    "count": 44
   },
   {
     "name": "Diecast Cars",
@@ -2257,7 +2319,7 @@ export const CATEGORIES: CategoryCount[] = [
   },
   {
     "name": "RC Cars",
-    "count": 6
+    "count": 7
   },
   {
     "name": "Scale Bikes",

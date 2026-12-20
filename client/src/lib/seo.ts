@@ -36,9 +36,9 @@ export const HOME_FAQS: FaqItem[] = [
       'Yes. Models such as BMW E30, Dodge Challenger, Skyline GTR, Porsche, BMW M4, Defender, and Angel Doll Small include individual studio photos for every colour variant. Clicking a circular swatch switches the image immediately.',
   },
   {
-    question: 'Does GIFT AND GEAR deliver across Thiruvananthapuram and Kerala?',
+    question: 'Does GIFT AND GEAR deliver across India?',
     answer:
-      'Yes, orders placed via WhatsApp can be arranged for delivery across Nellimoodu, Thiruvananthapuram (Trivandrum), and Kerala, or collected directly from our Nellimoodu store. Free delivery applies on orders above ₹1,499.',
+      'Yes, delivery is available all over India. Orders placed via WhatsApp (+91 88911 88924) are confirmed directly by our team with shipping details and applicable delivery charges, or you can collect from our Nellimoodu store.',
   },
 ];
 

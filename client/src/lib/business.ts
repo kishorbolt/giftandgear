@@ -22,13 +22,7 @@ export const STORE_ADDRESS = {
   full: 'New Higher Secondary School Road, Nellimoodu, Thiruvananthapuram, Kerala – 695524, India.',
 };
 
-export const DELIVERY_CHARGE = 79;
-export const FREE_DELIVERY_THRESHOLD = 1499;
-
-export function calculateDeliveryCharge(subtotal: number): number {
-  if (subtotal <= 0) return 0;
-  return subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_CHARGE;
-}
+export const DELIVERY_ANNOUNCEMENT = 'DELIVERY AVAILABLE ALL OVER INDIA 🇮🇳';
 
 export function getSiteBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
