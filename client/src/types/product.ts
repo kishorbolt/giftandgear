@@ -23,6 +23,13 @@ export interface HeroShowcaseImage {
   height: number;
 }
 
+export interface ProductGalleryImage {
+  imageUrl: string;
+  width: number;
+  height: number;
+  label: string;
+}
+
 export interface Product {
   slug: string;
   modelKey: string;
@@ -34,6 +41,8 @@ export interface Product {
   currency: string;
   hasMultipleVariants: boolean;
   defaultVariantColor: string;
+  packInfo?: string;
+  galleryImages?: ProductGalleryImage[];
   isHotSale?: boolean;
   isFastMoving?: boolean;
   shortDescription: string;

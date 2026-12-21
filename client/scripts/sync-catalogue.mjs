@@ -245,6 +245,26 @@ async function readImageDimensions(filePath) {
 }
 
 function parseProductFilename(filename, publicUrl, dimensions) {
+  const posterMatch = filename.match(
+    /^Car Wall posters\s*\(10pcs Mix\)\s*-\s*(\d+)\s*(?:RS\.?|INR|₹)\s*-(\d+)\.(png|jpe?g|webp|avif)$/i
+  );
+  if (posterMatch) {
+    const price = parsePrice(posterMatch[1]);
+    const galleryOrder = Number.parseInt(posterMatch[2], 10);
+    return {
+      filename,
+      imageUrl: publicUrl,
+      modelKey: 'car-wall-posters-10pcs-mix',
+      displayModel: 'Car Wall Posters (10pcs Mix)',
+      colour: null,
+      price,
+      width: dimensions.width,
+      height: dimensions.height,
+      isPackGallery: true,
+      galleryOrder,
+    };
+  }
+
   const ext = path.extname(filename);
   const stem = path.basename(filename, ext).trim();
 
@@ -310,6 +330,7 @@ function parseProductFilename(filename, publicUrl, dimensions) {
 
 function inferCategory(name) {
   const upper = name.toUpperCase();
+  if (upper.includes('POSTER')) return 'Car Accessories / Wall Decor';
   if (upper.includes('FRAME')) return 'Wall Frames';
   if (upper.includes('RC')) return 'RC Cars';
   if (upper.includes('BULLET') || upper.includes('HAYABUSA') || upper.includes('BIKE')) {
@@ -441,6 +462,21 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  if (upper.includes('CAR WALL POSTERS')) {
+    return {
+      shortDescription:
+        '10 Pieces – Mixed Designs automotive & motorsport wall poster pack for bedrooms, desks, and garages.',
+      description:
+        'Upgrade your room, study corner, or garage display with Car Wall Posters (10pcs Mix). Each ₹99 pack includes 10 Pieces – Mixed Designs featuring iconic JDM cars, Formula 1 drivers, and motorsport artwork.',
+      specs: [
+        { label: 'Category', value: 'Car Accessories / Wall Decor' },
+        { label: 'Pack', value: '10 Pieces – Mixed Designs' },
+        { label: 'Quantity', value: '10 Posters (Mixed Designs)' },
+        { label: 'Availability', value: 'In Stock' },
+      ],
+    };
+  }
+
   if (upper === 'DODGE CHALLENGER') {
     return {
       shortDescription:
@@ -543,6 +579,7 @@ function getFeaturedPriority(name, variantCount) {
   if (upper === 'BMW M4') return 13;
   if (upper === 'LAMBORGHINI') return 14;
   if (upper === 'MUSTANG DRIFT RC CAR') return 15;
+  if (upper.startsWith('CAR WALL POSTERS')) return 30;
   return variantCount > 1 ? 16 : 25;
 }
 
@@ -687,8 +724,67 @@ async function run() {
 
   const products = [];
   let totalVariantsOutput = 0;
+  let totalMappedImages = 0;
 
   for (const [modelKey, items] of finalGroups.entries()) {
+    const isPackGalleryGroup = items.every((it) => it.isPackGallery);
+    if (isPackGalleryGroup) {
+      const sortedPosterItems = [...items].sort(
+        (a, b) => (a.galleryOrder || 0) - (b.galleryOrder || 0)
+      );
+      const lead = sortedPosterItems[0];
+      const productName = lead.displayModel;
+      const slug = slugify(productName);
+      const category = inferCategory(productName);
+      const packInfo = '10 Pieces – Mixed Designs';
+      const content = buildDescription(productName, category, 1);
+
+      const galleryImages = sortedPosterItems.map((it) => ({
+        imageUrl: it.imageUrl,
+        width: it.width,
+        height: it.height,
+        label: `Design ${it.galleryOrder || 1}`,
+      }));
+
+      totalVariantsOutput += 1;
+      totalMappedImages += galleryImages.length;
+
+      products.push({
+        slug,
+        modelKey,
+        name: productName,
+        category,
+        basePrice: lead.price,
+        minPrice: lead.price,
+        maxPrice: lead.price,
+        currency: 'INR',
+        hasMultipleVariants: false,
+        defaultVariantColor: 'standard',
+        packInfo,
+        galleryImages,
+        shortDescription: content.shortDescription,
+        description: content.description,
+        specs: content.specs,
+        variants: [
+          {
+            colorName: packInfo,
+            colorSlug: 'standard',
+            colorHex: '#171717',
+            imageUrl: lead.imageUrl,
+            relativePath: lead.filename,
+            filename: lead.filename,
+            price: lead.price,
+            width: lead.width,
+            height: lead.height,
+            available: true,
+            stock: 12,
+          },
+        ],
+        featuredOrder: getFeaturedPriority(productName, 1),
+      });
+      continue;
+    }
+
     const isMultiVariantGroup = items.length > 1;
     const singleItem = items[0];
 
@@ -732,6 +828,7 @@ async function run() {
       a.colorName.localeCompare(b.colorName)
     );
     totalVariantsOutput += variants.length;
+    totalMappedImages += variants.length;
 
     const firstAvailable = variants.find((v) => v.available) || variants[0];
     const preferredDefault =
@@ -780,6 +877,7 @@ async function run() {
     'RC Cars',
     'Scale Bikes',
     'Wall Frames',
+    'Car Accessories / Wall Decor',
     'Dolls & Plush',
     'Gifts & Decor',
   ];
@@ -790,9 +888,9 @@ async function run() {
       .map((name) => ({ name, count: categoryCountsMap.get(name) })),
   ];
 
-  if (totalVariantsOutput !== productFiles.length) {
+  if (totalMappedImages !== productFiles.length) {
     throw new Error(
-      `Image accounting mismatch: ${productFiles.length} files vs ${totalVariantsOutput} variants`
+      `Image accounting mismatch: ${productFiles.length} files vs ${totalMappedImages} mapped images`
     );
   }
 

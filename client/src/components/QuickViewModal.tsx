@@ -21,6 +21,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
   const router = useRouter();
   const { addToCart } = useStore();
   const [selectedColorSlug, setSelectedColorSlug] = useState<string>('');
+  const [selectedGalleryIdx, setSelectedGalleryIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
   const pushedHistoryRef = useRef(false);
@@ -31,6 +32,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
   useEffect(() => {
     if (!product) {
       setSelectedColorSlug('');
+      setSelectedGalleryIdx(0);
       setQuantity(1);
       return;
     }
@@ -43,6 +45,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
       product.variants[0];
 
     setSelectedColorSlug((requested || firstAvailable).colorSlug);
+    setSelectedGalleryIdx(0);
     setQuantity(1);
   }, [product, initialColorSlug]);
 
@@ -151,6 +154,13 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
     ? product.variants.find((v) => v.colorSlug === selectedColorSlug) || product.variants[0]
     : null;
 
+  const galleryList = product?.galleryImages && product.galleryImages.length > 0
+    ? product.galleryImages
+    : null;
+  const activeMedia = galleryList
+    ? galleryList[selectedGalleryIdx] || galleryList[0]
+    : activeVariant;
+
   const productDetailHref =
     product && activeVariant
       ? activeVariant.colorSlug !== 'standard'
@@ -245,7 +255,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
               <div className="relative flex min-h-[220px] items-center justify-center bg-neutral-50 p-5 sm:min-h-[280px] md:min-h-[420px] md:p-8">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={activeVariant.imageUrl}
+                    key={activeMedia?.imageUrl || activeVariant.imageUrl}
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
@@ -253,10 +263,10 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                     className="flex h-[210px] w-full items-center justify-center sm:h-[260px] md:h-[320px]"
                   >
                     <SmartImage
-                      src={activeVariant.imageUrl}
+                      src={activeMedia?.imageUrl || activeVariant.imageUrl}
                       alt={`${product.name} - ${activeVariant.colorName}`}
-                      width={activeVariant.width}
-                      height={activeVariant.height}
+                      width={activeMedia?.width || activeVariant.width}
+                      height={activeMedia?.height || activeVariant.height}
                       sizes="(max-width: 768px) 90vw, 420px"
                       quality={85}
                       className="max-h-full w-full object-contain"
@@ -297,22 +307,64 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                   </p>
 
                   <div className="mt-5 border-t border-neutral-100 pt-4 md:mt-6 md:pt-5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                        Colour
-                      </span>
-                      <span className="font-medium text-neutral-950">
-                        {activeVariant.colorName}
-                      </span>
-                    </div>
-                    <div className="mt-3">
-                      <ColourSwatches
-                        variants={product.variants}
-                        selectedColorSlug={activeVariant.colorSlug}
-                        onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
-                        size="lg"
-                      />
-                    </div>
+                    {product.packInfo ? (
+                      <>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                            Pack
+                          </span>
+                          <span className="font-semibold text-neutral-950">
+                            {product.packInfo}
+                          </span>
+                        </div>
+                        {galleryList && galleryList.length > 1 && (
+                          <div className="mt-3 grid grid-cols-4 gap-2">
+                            {galleryList.map((item, idx) => (
+                              <button
+                                key={item.imageUrl}
+                                type="button"
+                                onClick={() => setSelectedGalleryIdx(idx)}
+                                className={`flex h-12 items-center justify-center rounded-xl border bg-white p-1 transition-all ${
+                                  selectedGalleryIdx === idx
+                                    ? 'border-neutral-950 ring-1 ring-neutral-950'
+                                    : 'border-neutral-200 hover:border-neutral-400'
+                                }`}
+                              >
+                                <SmartImage
+                                  src={item.imageUrl}
+                                  alt={`${product.name} ${item.label}`}
+                                  width={item.width}
+                                  height={item.height}
+                                  sizes="64px"
+                                  quality={75}
+                                  className="h-full w-full object-contain"
+                                  fallbackLabel={item.label}
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                            Colour
+                          </span>
+                          <span className="font-medium text-neutral-950">
+                            {activeVariant.colorName}
+                          </span>
+                        </div>
+                        <div className="mt-3">
+                          <ColourSwatches
+                            variants={product.variants}
+                            selectedColorSlug={activeVariant.colorSlug}
+                            onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
+                            size="lg"
+                          />
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <div className="mt-5 flex items-center justify-between gap-4 md:justify-start">

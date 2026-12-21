@@ -2305,13 +2305,112 @@ export const PRODUCTS: Product[] = [
       }
     ],
     "featuredOrder": 25
+  },
+  {
+    "slug": "car-wall-posters-10pcs-mix",
+    "modelKey": "car-wall-posters-10pcs-mix",
+    "name": "Car Wall Posters (10pcs Mix)",
+    "category": "Car Accessories / Wall Decor",
+    "basePrice": 99,
+    "minPrice": 99,
+    "maxPrice": 99,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "packInfo": "10 Pieces – Mixed Designs",
+    "galleryImages": [
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 1"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -2.png",
+        "width": 1088,
+        "height": 1446,
+        "label": "Design 2"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -3.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 3"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -4.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 4"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -5.png",
+        "width": 1088,
+        "height": 1446,
+        "label": "Design 5"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -6.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 6"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -7.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 7"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -8.png",
+        "width": 941,
+        "height": 1672,
+        "label": "Design 8"
+      }
+    ],
+    "shortDescription": "10 Pieces – Mixed Designs automotive & motorsport wall poster pack for bedrooms, desks, and garages.",
+    "description": "Upgrade your room, study corner, or garage display with Car Wall Posters (10pcs Mix). Each ₹99 pack includes 10 Pieces – Mixed Designs featuring iconic JDM cars, Formula 1 drivers, and motorsport artwork.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Car Accessories / Wall Decor"
+      },
+      {
+        "label": "Pack",
+        "value": "10 Pieces – Mixed Designs"
+      },
+      {
+        "label": "Quantity",
+        "value": "10 Posters (Mixed Designs)"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "10 Pieces – Mixed Designs",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "relativePath": "Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "filename": "Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "price": 99,
+        "width": 1087,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 30
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 44
+    "count": 45
   },
   {
     "name": "Diecast Cars",
@@ -2328,6 +2427,10 @@ export const CATEGORIES: CategoryCount[] = [
   {
     "name": "Wall Frames",
     "count": 4
+  },
+  {
+    "name": "Car Accessories / Wall Decor",
+    "count": 1
   },
   {
     "name": "Dolls & Plush",

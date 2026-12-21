@@ -23,7 +23,7 @@ export function buildSingleOrderMessage(params: {
     'I would like to order:',
     '',
     `Product: ${params.productName}`,
-    `Colour: ${params.colorName}`,
+    `${params.colorName === '10 Pieces – Mixed Designs' ? 'Pack' : 'Colour'}: ${params.colorName}`,
     `Quantity: ${params.quantity}`,
     `Price: ${formatINR(params.unitPrice)}`,
     `Product Link: ${productLink}`,
@@ -49,7 +49,7 @@ export function buildCheckoutOrderMessage(params: {
     const productLink = buildProductUrl(item.productSlug, item.colorSlug);
     return [
       `${idx + 1}. ${item.productName}`,
-      `Colour: ${item.colorName}`,
+      `${item.colorName === '10 Pieces – Mixed Designs' ? 'Pack' : 'Colour'}: ${item.colorName}`,
       `Quantity: ${item.quantity}`,
       `Price: ${formatINR(item.unitPrice)}`,
       `Product Link: ${productLink}`,

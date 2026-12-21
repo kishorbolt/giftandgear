@@ -15,6 +15,26 @@
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
+    ],
+    "/toy-shop-nellimoodu/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/toy-shop-nellimoodu/page.js"
+    ],
+    "/diecast-model-cars-trivandrum/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/diecast-model-cars-trivandrum/page.js"
+    ],
+    "/gift-shop-nellimoodu/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/gift-shop-nellimoodu/page.js"
+    ],
+    "/collectible-toys-kerala/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/collectible-toys-kerala/page.js"
     ]
   }
 }

@@ -149,17 +149,30 @@ export const ProductCard = React.memo(function ProductCard({
             </p>
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-1.5 sm:mt-3.5 sm:gap-2">
-            <ColourSwatches
-              variants={product.variants}
-              selectedColorSlug={activeVariant.colorSlug}
-              onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
-              size="sm"
-            />
-            <span className="truncate text-[10px] font-medium text-neutral-500 sm:text-[11px]">
-              {activeVariant.colorName}
-            </span>
-          </div>
+          {product.packInfo ? (
+            <div className="mt-2.5 flex items-center justify-between gap-1.5 sm:mt-3.5 sm:gap-2">
+              <span className="truncate rounded-full border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[10px] font-medium text-neutral-700 sm:px-2.5 sm:text-[11px]">
+                {product.packInfo}
+              </span>
+              {product.galleryImages && product.galleryImages.length > 1 && (
+                <span className="shrink-0 text-[10px] font-medium text-neutral-400 sm:text-[11px]">
+                  {product.galleryImages.length} Designs
+                </span>
+              )}
+            </div>
+          ) : (
+            <div className="mt-2.5 flex items-center justify-between gap-1.5 sm:mt-3.5 sm:gap-2">
+              <ColourSwatches
+                variants={product.variants}
+                selectedColorSlug={activeVariant.colorSlug}
+                onSelect={(variant) => setSelectedColorSlug(variant.colorSlug)}
+                size="sm"
+              />
+              <span className="truncate text-[10px] font-medium text-neutral-500 sm:text-[11px]">
+                {activeVariant.colorName}
+              </span>
+            </div>
+          )}
         </div>
 
         <button

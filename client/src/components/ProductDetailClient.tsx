@@ -47,6 +47,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   const [selectedColorSlug, setSelectedColorSlug] = useState<string>(
     () => getDefaultVariant().colorSlug
   );
+  const [selectedGalleryIdx, setSelectedGalleryIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [quickViewState, setQuickViewState] = useState<{
     product: Product;
@@ -65,12 +66,17 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
       }
     }
     setSelectedColorSlug(getDefaultVariant().colorSlug);
+    setSelectedGalleryIdx(0);
     setQuantity(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.slug]);
 
   const activeVariant: ProductVariant =
     product.variants.find((v) => v.colorSlug === selectedColorSlug) || product.variants[0];
+
+  const galleryList =
+    product.galleryImages && product.galleryImages.length > 0 ? product.galleryImages : null;
+  const activeMedia = galleryList ? galleryList[selectedGalleryIdx] || galleryList[0] : activeVariant;
 
   const handleSelectColor = (colorSlug: string) => {
     setSelectedColorSlug(colorSlug);
@@ -131,7 +137,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
           <div className="relative flex aspect-[4/4] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white p-8 shadow-[0_6px_30px_rgba(0,0,0,0.03)] sm:aspect-[5/4] sm:p-12">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeVariant.imageUrl}
+                key={activeMedia.imageUrl}
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
@@ -139,10 +145,10 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 className="flex h-full w-full items-center justify-center"
               >
                 <SmartImage
-                  src={activeVariant.imageUrl}
+                  src={activeMedia.imageUrl}
                   alt={`${product.name}${activeVariant.colorName !== 'Standard' ? ` ${activeVariant.colorName}` : ''} – ${product.category} at GIFT AND GEAR Nellimoodu, Trivandrum`}
-                  width={activeVariant.width}
-                  height={activeVariant.height}
+                  width={activeMedia.width}
+                  height={activeMedia.height}
                   sizes="(max-width: 1024px) 92vw, 56vw"
                   priority
                   quality={90}
@@ -153,12 +159,46 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
             </AnimatePresence>
 
             <span className="absolute left-5 top-5 rounded-full border border-neutral-200 bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-600">
-              {activeVariant.colorName}
+              {galleryList ? galleryList[selectedGalleryIdx]?.label || product.packInfo : activeVariant.colorName}
             </span>
           </div>
 
-          {/* Clickable Variant Thumbnails */}
-          {product.variants.length > 1 && (
+          {/* Clickable Gallery Previews (Pack Products) or Variant Thumbnails */}
+          {galleryList && galleryList.length > 1 ? (
+            <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-4">
+              {galleryList.map((item, idx) => {
+                const isSelected = idx === selectedGalleryIdx;
+                return (
+                  <button
+                    key={item.imageUrl}
+                    type="button"
+                    onClick={() => setSelectedGalleryIdx(idx)}
+                    className={`flex flex-col items-center gap-1.5 rounded-2xl border bg-white p-2.5 transition-all ${
+                      isSelected
+                        ? 'border-neutral-950 ring-1 ring-neutral-950'
+                        : 'border-neutral-200 hover:border-neutral-400'
+                    }`}
+                  >
+                    <div className="flex h-14 w-full items-center justify-center">
+                      <SmartImage
+                        src={item.imageUrl}
+                        alt={`${product.name} ${item.label}`}
+                        width={item.width}
+                        height={item.height}
+                        sizes="112px"
+                        quality={75}
+                        className="h-full w-full object-contain"
+                        fallbackLabel={item.label}
+                      />
+                    </div>
+                    <span className="text-[11px] font-medium text-neutral-700">
+                      {item.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : product.variants.length > 1 ? (
             <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
               {product.variants.map((variant) => {
                 const isSelected = variant.colorSlug === activeVariant.colorSlug;
@@ -195,7 +235,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 );
               })}
             </div>
-          )}
+          ) : null}
         </div>
 
         {/* Right Buy Box */}
@@ -250,25 +290,38 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
             <p className="mt-5 text-sm leading-relaxed text-neutral-600">{product.description}</p>
 
-            {/* Colour Selection */}
+            {/* Colour Selection / Pack Details */}
             <div className="mt-7 border-t border-neutral-200 pt-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
-                  Selected Colour
-                </span>
-                <span className="text-sm font-semibold text-neutral-950">
-                  {activeVariant.colorName}
-                </span>
-              </div>
+              {product.packInfo ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
+                    Pack Details
+                  </span>
+                  <span className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-950">
+                    {product.packInfo}
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
+                      Selected Colour
+                    </span>
+                    <span className="text-sm font-semibold text-neutral-950">
+                      {activeVariant.colorName}
+                    </span>
+                  </div>
 
-              <div className="mt-3.5">
-                <ColourSwatches
-                  variants={product.variants}
-                  selectedColorSlug={activeVariant.colorSlug}
-                  onSelect={(variant) => handleSelectColor(variant.colorSlug)}
-                  size="lg"
-                />
-              </div>
+                  <div className="mt-3.5">
+                    <ColourSwatches
+                      variants={product.variants}
+                      selectedColorSlug={activeVariant.colorSlug}
+                      onSelect={(variant) => handleSelectColor(variant.colorSlug)}
+                      size="lg"
+                    />
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Quantity & Subtotal */}
