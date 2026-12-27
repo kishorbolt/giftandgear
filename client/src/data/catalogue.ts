@@ -212,6 +212,153 @@ export const PRODUCTS: Product[] = [
     "featuredOrder": 3
   },
   {
+    "slug": "premium-land-cruiser",
+    "modelKey": "premium-land-cruiser",
+    "name": "Premium Land Cruiser",
+    "category": "Diecast Cars",
+    "basePrice": 1999,
+    "minPrice": 1999,
+    "maxPrice": 1999,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Rugged off-road Premium Land Cruiser scale diecast SUV with roof rack spotlights, front bull bar, and detailed overland livery.",
+    "description": "Crafted for 4x4 collectors and enthusiasts, the Premium Land Cruiser diecast model features heritage retro tri-colour overland stripes, rooftop light bar rack, snorkel intake, and chunky off-road tires.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Premium Land Cruiser Overland"
+      },
+      {
+        "label": "Material",
+        "value": "Diecast Alloy Body & Off-Road Rubber Tires"
+      },
+      {
+        "label": "Highlights",
+        "value": "Roof Rack Spotlights & Retro Overland Livery"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUIM LAND CRUISER - 1999RS.png",
+        "relativePath": "PREMIUIM LAND CRUISER - 1999RS.png",
+        "filename": "PREMIUIM LAND CRUISER - 1999RS.png",
+        "price": 1999,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 4
+  },
+  {
+    "slug": "car-wall-posters-10pcs-mix",
+    "modelKey": "car-wall-posters-10pcs-mix",
+    "name": "Car Wall Posters (10pcs Mix)",
+    "category": "Car Accessories / Wall Decor",
+    "basePrice": 99,
+    "minPrice": 99,
+    "maxPrice": 99,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "packInfo": "10 Pieces – Mixed Designs",
+    "galleryImages": [
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "width": 941,
+        "height": 1672,
+        "label": "Design 1"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -2.png",
+        "width": 1088,
+        "height": 1446,
+        "label": "Design 2"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -3.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 3"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -4.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 4"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -5.png",
+        "width": 1088,
+        "height": 1446,
+        "label": "Design 5"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -6.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 6"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -7.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 7"
+      },
+      {
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -8.png",
+        "width": 1087,
+        "height": 1446,
+        "label": "Design 8"
+      }
+    ],
+    "shortDescription": "10 Pieces – Mixed Designs automotive & motorsport wall poster pack for bedrooms, desks, and garages.",
+    "description": "Upgrade your room, study corner, or garage display with Car Wall Posters (10pcs Mix). Each ₹99 pack includes 10 Pieces – Mixed Designs featuring iconic JDM cars, Formula 1 drivers, and motorsport artwork.",
+    "specs": [
+      {
+        "label": "Category",
+        "value": "Car Accessories / Wall Decor"
+      },
+      {
+        "label": "Pack",
+        "value": "10 Pieces – Mixed Designs"
+      },
+      {
+        "label": "Quantity",
+        "value": "10 Posters (Mixed Designs)"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "10 Pieces – Mixed Designs",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "relativePath": "Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "filename": "Car Wall posters (10pcs Mix) - 99rs -1.png",
+        "price": 99,
+        "width": 941,
+        "height": 1672,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 5
+  },
+  {
     "slug": "bmw-e30",
     "modelKey": "bmw-e30",
     "name": "BMW E30",
@@ -283,7 +430,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 4
+    "featuredOrder": 6
   },
   {
     "slug": "skyline-gtr",
@@ -370,7 +517,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 5
+    "featuredOrder": 7
   },
   {
     "slug": "angel-doll-small",
@@ -444,7 +591,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 6
+    "featuredOrder": 8
   },
   {
     "slug": "bmw-m4-green",
@@ -492,7 +639,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 7
+    "featuredOrder": 9
   },
   {
     "slug": "cute-teddy-with-ring",
@@ -540,7 +687,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 8
+    "featuredOrder": 10
   },
   {
     "slug": "bmw-m4-frame",
@@ -588,7 +735,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 9
+    "featuredOrder": 11
   },
   {
     "slug": "bmw-m4-frame-door-open",
@@ -636,7 +783,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 10
+    "featuredOrder": 12
   },
   {
     "slug": "defender",
@@ -706,7 +853,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 11
+    "featuredOrder": 13
   },
   {
     "slug": "porsche",
@@ -776,7 +923,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 12
+    "featuredOrder": 14
   },
   {
     "slug": "bmw-m4",
@@ -846,7 +993,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 13
+    "featuredOrder": 15
   },
   {
     "slug": "lamborghini",
@@ -903,7 +1050,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 14
+    "featuredOrder": 16
   },
   {
     "slug": "buddha",
@@ -960,7 +1107,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "budget-metal-cars",
@@ -1043,7 +1190,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "dodge-challenger-srt",
@@ -1100,7 +1247,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "mini-drift-rc-car",
@@ -1157,7 +1304,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "mini-floating-gifts",
@@ -1253,7 +1400,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "premium-thar-roxx",
@@ -1310,7 +1457,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "table-lamp",
@@ -1380,7 +1527,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "audi-racing-edition",
@@ -1420,7 +1567,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "bmw-e30-cocacola-edition",
@@ -1460,7 +1607,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "bmw-e30-collector",
@@ -1500,7 +1647,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "bmw-m4-dragon-frame",
@@ -1544,7 +1691,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "bmw-m4-gt-edition",
@@ -1584,7 +1731,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "cca-licensed-supra",
@@ -1624,7 +1771,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "doge-green",
@@ -1664,7 +1811,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "f1-rc-car-with-smoke",
@@ -1704,7 +1851,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "fish-bottle",
@@ -1744,7 +1891,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "ganapathy",
@@ -1784,7 +1931,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "mini-games",
@@ -1824,7 +1971,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "mini-rc-bus-coca-cola-edition",
@@ -1864,7 +2011,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "modified-skyline-r34",
@@ -1904,7 +2051,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "mustang-drift-rc-car-blue",
@@ -1944,7 +2091,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "mustang-drift-rc-car-new-purple",
@@ -1984,7 +2131,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "porsche-911-gt3-rs",
@@ -2024,7 +2171,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "porsche-frame",
@@ -2064,7 +2211,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "premium-e30-drift-rc-car-black",
@@ -2104,7 +2251,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "premium-skyline-paulwalker",
@@ -2144,7 +2291,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "premium-supra-mk4",
@@ -2184,7 +2331,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "premium-xuv",
@@ -2224,7 +2371,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "royal-enfield-bullet-red",
@@ -2264,7 +2411,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
+    "featuredOrder": 27
   },
   {
     "slug": "suzuki-hayabusa-black",
@@ -2304,117 +2451,18 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 25
-  },
-  {
-    "slug": "car-wall-posters-10pcs-mix",
-    "modelKey": "car-wall-posters-10pcs-mix",
-    "name": "Car Wall Posters (10pcs Mix)",
-    "category": "Car Accessories / Wall Decor",
-    "basePrice": 99,
-    "minPrice": 99,
-    "maxPrice": 99,
-    "currency": "INR",
-    "hasMultipleVariants": false,
-    "defaultVariantColor": "standard",
-    "packInfo": "10 Pieces – Mixed Designs",
-    "galleryImages": [
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
-        "width": 1087,
-        "height": 1446,
-        "label": "Design 1"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -2.png",
-        "width": 1088,
-        "height": 1446,
-        "label": "Design 2"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -3.png",
-        "width": 1087,
-        "height": 1446,
-        "label": "Design 3"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -4.png",
-        "width": 1087,
-        "height": 1446,
-        "label": "Design 4"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -5.png",
-        "width": 1088,
-        "height": 1446,
-        "label": "Design 5"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -6.png",
-        "width": 1087,
-        "height": 1446,
-        "label": "Design 6"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -7.png",
-        "width": 1087,
-        "height": 1446,
-        "label": "Design 7"
-      },
-      {
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -8.png",
-        "width": 941,
-        "height": 1672,
-        "label": "Design 8"
-      }
-    ],
-    "shortDescription": "10 Pieces – Mixed Designs automotive & motorsport wall poster pack for bedrooms, desks, and garages.",
-    "description": "Upgrade your room, study corner, or garage display with Car Wall Posters (10pcs Mix). Each ₹99 pack includes 10 Pieces – Mixed Designs featuring iconic JDM cars, Formula 1 drivers, and motorsport artwork.",
-    "specs": [
-      {
-        "label": "Category",
-        "value": "Car Accessories / Wall Decor"
-      },
-      {
-        "label": "Pack",
-        "value": "10 Pieces – Mixed Designs"
-      },
-      {
-        "label": "Quantity",
-        "value": "10 Posters (Mixed Designs)"
-      },
-      {
-        "label": "Availability",
-        "value": "In Stock"
-      }
-    ],
-    "variants": [
-      {
-        "colorName": "10 Pieces – Mixed Designs",
-        "colorSlug": "standard",
-        "colorHex": "#171717",
-        "imageUrl": "/products/Car Wall posters (10pcs Mix) - 99rs -1.png",
-        "relativePath": "Car Wall posters (10pcs Mix) - 99rs -1.png",
-        "filename": "Car Wall posters (10pcs Mix) - 99rs -1.png",
-        "price": 99,
-        "width": 1087,
-        "height": 1446,
-        "available": true,
-        "stock": 12
-      }
-    ],
-    "featuredOrder": 30
+    "featuredOrder": 27
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 45
+    "count": 46
   },
   {
     "name": "Diecast Cars",
-    "count": 23
+    "count": 24
   },
   {
     "name": "RC Cars",

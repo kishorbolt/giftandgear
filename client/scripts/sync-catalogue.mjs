@@ -32,6 +32,7 @@ const TYPO_MAP = {
   TREMDING: 'TRENDING',
   BOTTEL: 'BOTTLE',
   BUDHA: 'BUDDHA',
+  PREMIUIM: 'PREMIUM',
 };
 
 const ACRONYMS = new Set([
@@ -366,6 +367,7 @@ function inferCategory(name) {
     upper.includes('SUPRA') ||
     upper.includes('THAR') ||
     upper.includes('XUV') ||
+    upper.includes('CRUISER') ||
     upper.includes('CAR')
   ) {
     return 'Diecast Cars';
@@ -458,6 +460,21 @@ function buildDescription(name, category, variantCount) {
         { label: 'Category', value: 'RC Cars' },
         { label: 'Drive & Control', value: 'High-Response Remote Drift Control' },
         { label: 'Finishes', value: `${variantCount} Colour Variants` },
+      ],
+    };
+  }
+
+  if (upper.includes('LAND CRUISER')) {
+    return {
+      shortDescription:
+        'Rugged off-road Premium Land Cruiser scale diecast SUV with roof rack spotlights, front bull bar, and detailed overland livery.',
+      description:
+        'Crafted for 4x4 collectors and enthusiasts, the Premium Land Cruiser diecast model features heritage retro tri-colour overland stripes, rooftop light bar rack, snorkel intake, and chunky off-road tires.',
+      specs: [
+        { label: 'Model', value: 'Premium Land Cruiser Overland' },
+        { label: 'Material', value: 'Diecast Alloy Body & Off-Road Rubber Tires' },
+        { label: 'Highlights', value: 'Roof Rack Spotlights & Retro Overland Livery' },
+        { label: 'Availability', value: 'In Stock' },
       ],
     };
   }
@@ -567,20 +584,21 @@ function getFeaturedPriority(name, variantCount) {
   if (upper === 'BMW M4 DRIFT RC CAR') return 1;
   if (upper === 'DODGE CHALLENGER') return 2;
   if (upper === 'TRENDING PREMIUM BMW M4') return 3;
-  if (upper === 'BMW E30') return 4;
-  if (upper === 'SKYLINE GTR') return 5;
-  if (upper === 'ANGEL DOLL SMALL') return 6;
-  if (upper === 'BMW M4 GREEN') return 7;
-  if (upper === 'CUTE TEDDY WITH RING') return 8;
-  if (upper === 'BMW M4 FRAME') return 9;
-  if (upper === 'BMW M4 FRAME DOOR OPEN') return 10;
-  if (upper === 'DEFENDER') return 11;
-  if (upper === 'PORSCHE') return 12;
-  if (upper === 'BMW M4') return 13;
-  if (upper === 'LAMBORGHINI') return 14;
-  if (upper === 'MUSTANG DRIFT RC CAR') return 15;
-  if (upper.startsWith('CAR WALL POSTERS')) return 30;
-  return variantCount > 1 ? 16 : 25;
+  if (upper === 'PREMIUM LAND CRUISER') return 4;
+  if (upper.startsWith('CAR WALL POSTERS')) return 5;
+  if (upper === 'BMW E30') return 6;
+  if (upper === 'SKYLINE GTR') return 7;
+  if (upper === 'ANGEL DOLL SMALL') return 8;
+  if (upper === 'BMW M4 GREEN') return 9;
+  if (upper === 'CUTE TEDDY WITH RING') return 10;
+  if (upper === 'BMW M4 FRAME') return 11;
+  if (upper === 'BMW M4 FRAME DOOR OPEN') return 12;
+  if (upper === 'DEFENDER') return 13;
+  if (upper === 'PORSCHE') return 14;
+  if (upper === 'BMW M4') return 15;
+  if (upper === 'LAMBORGHINI') return 16;
+  if (upper === 'MUSTANG DRIFT RC CAR') return 17;
+  return variantCount > 1 ? 18 : 27;
 }
 
 async function walkDirectory(rootDir, currentDir, results = []) {
