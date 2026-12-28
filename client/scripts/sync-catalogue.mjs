@@ -565,6 +565,36 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  if (upper.includes('PORSCHE 911 DRIFT RC CAR')) {
+    return {
+      shortDescription:
+        'High-response Porsche 911 GT-style drift RC car in signature racing yellow with pistol-grip controller and drift cone.',
+      description:
+        'Built for responsive indoor and smooth-surface drifting, the Porsche 911 Drift RC Car features bright racing-yellow GT styling, gold multi-spoke wheels, rear aero wing, and an ergonomic pistol-grip remote controller.',
+      specs: [
+        { label: 'Model', value: 'Porsche 911 Drift RC Car' },
+        { label: 'Category', value: 'RC Cars' },
+        { label: 'Controller', value: 'Pistol-Grip Remote Controller' },
+        { label: 'Availability', value: 'In Stock' },
+      ],
+    };
+  }
+
+  if (upper.includes('PREMIUM F1 RC CAR')) {
+    return {
+      shortDescription:
+        'Precision 2.4GHz Formula 1 remote-control race car with aggressive front aero wing, slick racing tires, and pistol-grip transmitter.',
+      description:
+        'Experience Grand Prix styling with the Premium F1 RC Car. Featuring a sleek black, red, and yellow Formula race livery, sculpted front and rear wings, wide racing slicks, and 2.4GHz pistol-grip control.',
+      specs: [
+        { label: 'Model', value: 'Premium F1 RC Car' },
+        { label: 'Category', value: 'RC Cars' },
+        { label: 'Control Band', value: '2.4GHz Pistol-Grip Transmitter' },
+        { label: 'Availability', value: 'In Stock' },
+      ],
+    };
+  }
+
   const variantNote =
     variantCount > 1 ? ` Available in ${variantCount} curated variants.` : '';
 
@@ -585,20 +615,22 @@ function getFeaturedPriority(name, variantCount) {
   if (upper === 'DODGE CHALLENGER') return 2;
   if (upper === 'TRENDING PREMIUM BMW M4') return 3;
   if (upper === 'PREMIUM LAND CRUISER') return 4;
-  if (upper.startsWith('CAR WALL POSTERS')) return 5;
-  if (upper === 'BMW E30') return 6;
-  if (upper === 'SKYLINE GTR') return 7;
-  if (upper === 'ANGEL DOLL SMALL') return 8;
-  if (upper === 'BMW M4 GREEN') return 9;
-  if (upper === 'CUTE TEDDY WITH RING') return 10;
-  if (upper === 'BMW M4 FRAME') return 11;
-  if (upper === 'BMW M4 FRAME DOOR OPEN') return 12;
-  if (upper === 'DEFENDER') return 13;
-  if (upper === 'PORSCHE') return 14;
-  if (upper === 'BMW M4') return 15;
-  if (upper === 'LAMBORGHINI') return 16;
-  if (upper === 'MUSTANG DRIFT RC CAR') return 17;
-  return variantCount > 1 ? 18 : 27;
+  if (upper === 'PORSCHE 911 DRIFT RC CAR') return 5;
+  if (upper === 'PREMIUM F1 RC CAR') return 6;
+  if (upper.startsWith('CAR WALL POSTERS')) return 7;
+  if (upper === 'BMW E30') return 8;
+  if (upper === 'SKYLINE GTR') return 9;
+  if (upper === 'ANGEL DOLL SMALL') return 10;
+  if (upper === 'BMW M4 GREEN') return 11;
+  if (upper === 'CUTE TEDDY WITH RING') return 12;
+  if (upper === 'BMW M4 FRAME') return 13;
+  if (upper === 'BMW M4 FRAME DOOR OPEN') return 14;
+  if (upper === 'DEFENDER') return 15;
+  if (upper === 'PORSCHE') return 16;
+  if (upper === 'BMW M4') return 17;
+  if (upper === 'LAMBORGHINI') return 18;
+  if (upper === 'MUSTANG DRIFT RC CAR') return 19;
+  return variantCount > 1 ? 20 : 29;
 }
 
 async function walkDirectory(rootDir, currentDir, results = []) {

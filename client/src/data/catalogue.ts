@@ -260,6 +260,102 @@ export const PRODUCTS: Product[] = [
     "featuredOrder": 4
   },
   {
+    "slug": "porsche-911-drift-rc-car",
+    "modelKey": "porsche-911-drift-rc-car",
+    "name": "Porsche 911 Drift RC Car",
+    "category": "RC Cars",
+    "basePrice": 1599,
+    "minPrice": 1599,
+    "maxPrice": 1599,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "High-response Porsche 911 GT-style drift RC car in signature racing yellow with pistol-grip controller and drift cone.",
+    "description": "Built for responsive indoor and smooth-surface drifting, the Porsche 911 Drift RC Car features bright racing-yellow GT styling, gold multi-spoke wheels, rear aero wing, and an ergonomic pistol-grip remote controller.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Porsche 911 Drift RC Car"
+      },
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Controller",
+        "value": "Pistol-Grip Remote Controller"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PORSCHE 911 DRIFT RC CAR - 1599RS.png",
+        "relativePath": "PORSCHE 911 DRIFT RC CAR - 1599RS.png",
+        "filename": "PORSCHE 911 DRIFT RC CAR - 1599RS.png",
+        "price": 1599,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 5
+  },
+  {
+    "slug": "premium-f1-rc-car",
+    "modelKey": "premium-f1-rc-car",
+    "name": "Premium F1 RC Car",
+    "category": "RC Cars",
+    "basePrice": 3999,
+    "minPrice": 3999,
+    "maxPrice": 3999,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Precision 2.4GHz Formula 1 remote-control race car with aggressive front aero wing, slick racing tires, and pistol-grip transmitter.",
+    "description": "Experience Grand Prix styling with the Premium F1 RC Car. Featuring a sleek black, red, and yellow Formula race livery, sculpted front and rear wings, wide racing slicks, and 2.4GHz pistol-grip control.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Premium F1 RC Car"
+      },
+      {
+        "label": "Category",
+        "value": "RC Cars"
+      },
+      {
+        "label": "Control Band",
+        "value": "2.4GHz Pistol-Grip Transmitter"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUM F1 RC CAR - 3999RS.png",
+        "relativePath": "PREMIUM F1 RC CAR - 3999RS.png",
+        "filename": "PREMIUM F1 RC CAR - 3999RS.png",
+        "price": 3999,
+        "width": 1088,
+        "height": 1446,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 6
+  },
+  {
     "slug": "car-wall-posters-10pcs-mix",
     "modelKey": "car-wall-posters-10pcs-mix",
     "name": "Car Wall Posters (10pcs Mix)",
@@ -356,7 +452,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 5
+    "featuredOrder": 7
   },
   {
     "slug": "bmw-e30",
@@ -430,7 +526,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 6
+    "featuredOrder": 8
   },
   {
     "slug": "skyline-gtr",
@@ -517,7 +613,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 7
+    "featuredOrder": 9
   },
   {
     "slug": "angel-doll-small",
@@ -591,7 +687,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 8
+    "featuredOrder": 10
   },
   {
     "slug": "bmw-m4-green",
@@ -639,7 +735,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 9
+    "featuredOrder": 11
   },
   {
     "slug": "cute-teddy-with-ring",
@@ -687,7 +783,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 10
+    "featuredOrder": 12
   },
   {
     "slug": "bmw-m4-frame",
@@ -735,7 +831,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 11
+    "featuredOrder": 13
   },
   {
     "slug": "bmw-m4-frame-door-open",
@@ -783,7 +879,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 12
+    "featuredOrder": 14
   },
   {
     "slug": "defender",
@@ -853,7 +949,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 13
+    "featuredOrder": 15
   },
   {
     "slug": "porsche",
@@ -923,7 +1019,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 14
+    "featuredOrder": 16
   },
   {
     "slug": "bmw-m4",
@@ -993,7 +1089,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 15
+    "featuredOrder": 17
   },
   {
     "slug": "lamborghini",
@@ -1050,7 +1146,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 16
+    "featuredOrder": 18
   },
   {
     "slug": "buddha",
@@ -1107,7 +1203,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "budget-metal-cars",
@@ -1190,7 +1286,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "dodge-challenger-srt",
@@ -1247,7 +1343,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "mini-drift-rc-car",
@@ -1304,7 +1400,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "mini-floating-gifts",
@@ -1400,7 +1496,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "premium-thar-roxx",
@@ -1457,7 +1553,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "table-lamp",
@@ -1527,7 +1623,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 18
+    "featuredOrder": 20
   },
   {
     "slug": "audi-racing-edition",
@@ -1567,7 +1663,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "bmw-e30-cocacola-edition",
@@ -1607,7 +1703,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "bmw-e30-collector",
@@ -1647,7 +1743,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "bmw-m4-dragon-frame",
@@ -1691,7 +1787,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "bmw-m4-gt-edition",
@@ -1731,7 +1827,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "cca-licensed-supra",
@@ -1771,7 +1867,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "doge-green",
@@ -1811,7 +1907,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "f1-rc-car-with-smoke",
@@ -1851,7 +1947,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "fish-bottle",
@@ -1891,7 +1987,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "ganapathy",
@@ -1931,7 +2027,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "mini-games",
@@ -1971,7 +2067,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "mini-rc-bus-coca-cola-edition",
@@ -2011,7 +2107,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "modified-skyline-r34",
@@ -2051,7 +2147,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "mustang-drift-rc-car-blue",
@@ -2091,7 +2187,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "mustang-drift-rc-car-new-purple",
@@ -2131,7 +2227,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "porsche-911-gt3-rs",
@@ -2171,7 +2267,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "porsche-frame",
@@ -2211,7 +2307,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "premium-e30-drift-rc-car-black",
@@ -2251,7 +2347,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "premium-skyline-paulwalker",
@@ -2291,7 +2387,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "premium-supra-mk4",
@@ -2331,7 +2427,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "premium-xuv",
@@ -2371,7 +2467,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "royal-enfield-bullet-red",
@@ -2411,7 +2507,7 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   },
   {
     "slug": "suzuki-hayabusa-black",
@@ -2451,14 +2547,14 @@ export const PRODUCTS: Product[] = [
         "stock": 12
       }
     ],
-    "featuredOrder": 27
+    "featuredOrder": 29
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 46
+    "count": 48
   },
   {
     "name": "Diecast Cars",
@@ -2466,7 +2562,7 @@ export const CATEGORIES: CategoryCount[] = [
   },
   {
     "name": "RC Cars",
-    "count": 7
+    "count": 9
   },
   {
     "name": "Scale Bikes",
