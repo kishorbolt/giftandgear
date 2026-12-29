@@ -219,15 +219,25 @@ export function FloatingActions() {
 
                             <button
                               type="button"
-                              onClick={() =>
-                                toggleHamperProduct(product.slug, product.defaultVariantColor)
-                              }
+                              disabled={!activeVariant.available && !isSelected}
+                              onClick={() => {
+                                if (!activeVariant.available && !isSelected) return;
+                                toggleHamperProduct(product.slug, activeVariant.colorSlug);
+                              }}
                               className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
                                 isSelected
                                   ? 'border-neutral-950 bg-neutral-950 text-white'
-                                  : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-950'
+                                  : !activeVariant.available
+                                    ? 'cursor-not-allowed border-neutral-200 bg-neutral-100 text-neutral-300'
+                                    : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-950'
                               }`}
-                              aria-label={isSelected ? 'Remove from hamper' : 'Add to hamper'}
+                              aria-label={
+                                !activeVariant.available
+                                  ? 'Out of stock'
+                                  : isSelected
+                                    ? 'Remove from hamper'
+                                    : 'Add to hamper'
+                              }
                             >
                               {isSelected ? (
                                 <Check className="h-3.5 w-3.5" />
@@ -395,8 +405,10 @@ export function FloatingActions() {
                     recommendedGifts.map((product) => {
                       const def =
                         product.variants.find(
-                          (v) => v.colorSlug === product.defaultVariantColor
-                        ) || product.variants[0];
+                          (v) => v.colorSlug === product.defaultVariantColor && v.available
+                        ) ||
+                        product.variants.find((v) => v.available) ||
+                        product.variants[0];
                       return (
                         <div
                           key={product.slug}
@@ -425,10 +437,11 @@ export function FloatingActions() {
                             <div className="mt-2.5 flex items-center gap-2">
                               <button
                                 type="button"
+                                disabled={!def.available}
                                 onClick={() => addToCart(product, def, 1, false)}
-                                className="rounded-full bg-neutral-950 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-neutral-800"
+                                className="rounded-full bg-neutral-950 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500"
                               >
-                                Add to Bag
+                                {def.available ? 'Add to Bag' : 'Out of Stock'}
                               </button>
                               <Link
                                 href={`/products/${product.slug}`}

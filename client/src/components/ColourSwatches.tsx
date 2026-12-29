@@ -46,23 +46,24 @@ export function ColourSwatches({
             type="button"
             role="radio"
             aria-checked={isSelected}
-            aria-label={`${variant.colorName}${variant.available ? '' : ' (Unavailable)'}`}
-            title={variant.available ? variant.colorName : `${variant.colorName} (Unavailable)`}
-            disabled={!variant.available}
+            aria-label={`${variant.colorName}${variant.available ? '' : ' (Out of Stock)'}`}
+            title={variant.available ? variant.colorName : `${variant.colorName} (Out of Stock)`}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              if (variant.available) onSelect(variant);
+              onSelect(variant);
             }}
             style={{ background: getSwatchBackground(variant) }}
-            className={`relative rounded-full transition-all duration-200 ${dimensions} ${
+            className={`relative cursor-pointer rounded-full transition-all duration-200 ${dimensions} ${
               isLight ? 'border border-neutral-300' : 'border border-black/10'
             } ${
               !variant.available
-                ? 'cursor-not-allowed opacity-35'
+                ? isSelected
+                  ? `opacity-60 ring-2 ring-neutral-950 ${ringOffset} scale-105`
+                  : 'opacity-45 hover:opacity-75'
                 : isSelected
-                  ? `ring-2 ring-neutral-950 ${ringOffset} scale-105 cursor-pointer`
-                  : 'cursor-pointer hover:scale-110 hover:ring-1 hover:ring-neutral-400 hover:ring-offset-1'
+                  ? `ring-2 ring-neutral-950 ${ringOffset} scale-105`
+                  : 'hover:scale-110 hover:ring-1 hover:ring-neutral-400 hover:ring-offset-1'
             }`}
           >
             {!variant.available && (

@@ -23,7 +23,7 @@ export const ProductCard = React.memo(function ProductCard({
 }: ProductCardProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const initialVariant =
-    product.variants.find((v) => v.colorSlug === product.defaultVariantColor && v.available) ||
+    product.variants.find((v) => v.colorSlug === product.defaultVariantColor) ||
     product.variants.find((v) => v.available) ||
     product.variants[0];
 
@@ -73,21 +73,31 @@ export const ProductCard = React.memo(function ProductCard({
         {/* Top Badges & Wishlist */}
         <div className="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-1.5 sm:inset-x-4 sm:top-4 sm:gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-1.5">
-            {product.isFastMoving && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-amber-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
-                <Zap className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
-                FAST MOVING
+            {!activeVariant.available ? (
+              <span className="inline-flex items-center rounded-full border border-neutral-800 bg-neutral-900/95 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                OUT OF STOCK
               </span>
-            )}
-            {product.isHotSale && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-red-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
-                <Flame className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
-                HOT SALE
-              </span>
+            ) : (
+              <>
+                {product.isFastMoving && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-amber-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                    <Zap className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
+                    FAST MOVING
+                  </span>
+                )}
+                {product.isHotSale && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white shadow-sm shadow-red-600/25 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
+                    <Flame className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
+                    HOT SALE
+                  </span>
+                )}
+              </>
             )}
             <span
               className={`${
-                product.isHotSale || product.isFastMoving ? 'hidden sm:inline-flex' : 'inline-flex'
+                !activeVariant.available || product.isHotSale || product.isFastMoving
+                  ? 'hidden sm:inline-flex'
+                  : 'inline-flex'
               } max-w-[82px] truncate rounded-full border border-neutral-200/80 bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-neutral-600 backdrop-blur-xs sm:max-w-none sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]`}
             >
               {product.variants.length > 1 ? `${product.variants.length} Colours` : product.category}
@@ -179,10 +189,16 @@ export const ProductCard = React.memo(function ProductCard({
           type="button"
           disabled={!activeVariant.available}
           onClick={() => addToCart(product, activeVariant, 1, false)}
-          className="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-neutral-950 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-neutral-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 sm:mt-5 sm:gap-2 sm:py-2.5 sm:text-xs sm:tracking-[0.14em]"
+          className="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-neutral-950 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-neutral-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 sm:mt-5 sm:gap-2 sm:py-2.5 sm:text-xs sm:tracking-[0.14em]"
         >
-          <Plus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          Add to Cart
+          {activeVariant.available ? (
+            <>
+              <Plus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              Add to Cart
+            </>
+          ) : (
+            'Out of Stock'
+          )}
         </button>
       </div>
     </motion.article>

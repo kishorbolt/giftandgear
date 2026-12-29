@@ -40,10 +40,7 @@ function syncCartWithCatalogue(items: CartItem[]): CartItem[] {
     const product = PRODUCTS.find((p) => p.slug === item.productSlug);
     if (!product) return acc;
 
-    const variant =
-      product.variants.find((v) => v.colorSlug === item.colorSlug) ||
-      product.variants.find((v) => v.available) ||
-      product.variants[0];
+    const variant = product.variants.find((v) => v.colorSlug === item.colorSlug);
     if (!variant || !variant.available) return acc;
 
     acc.push({

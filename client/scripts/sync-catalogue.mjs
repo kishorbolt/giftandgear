@@ -859,6 +859,12 @@ async function run() {
         colorSlug = `${colorSlug}-${variantsMap.size + 1}`;
       }
 
+      const outOfStockVariants = new Set([
+        'bmw-m4-drift-rc-car:black',
+        'bmw-m4-green:green',
+      ]);
+      const isOutOfStock = outOfStockVariants.has(`${slug}:${colorSlug}`);
+
       variantsMap.set(colorSlug, {
         colorName,
         colorSlug,
@@ -869,8 +875,8 @@ async function run() {
         price: item.price,
         width: item.width,
         height: item.height,
-        available: true,
-        stock: 12,
+        available: !isOutOfStock,
+        stock: isOutOfStock ? 0 : 12,
       });
     }
 
@@ -884,10 +890,13 @@ async function run() {
     const preferredDefault =
       slug === 'dodge-challenger'
         ? variants.find((v) => v.colorSlug === 'purple' && v.available) || firstAvailable
-        : firstAvailable;
+        : slug === 'bmw-m4-drift-rc-car'
+          ? variants.find((v) => v.colorSlug === 'black') || firstAvailable
+          : firstAvailable;
     const isHotSale =
-      slug === 'dodge-challenger' || slug === 'trending-premium-bmw-m4';
-    const isFastMoving = slug === 'bmw-m4-drift-rc-car';
+      slug === 'dodge-challenger' || slug === 'porsche-911-drift-rc-car';
+    const isFastMoving =
+      slug === 'bmw-m4-drift-rc-car' || slug === 'trending-premium-bmw-m4';
     const minPrice = Math.min(...variants.map((v) => v.price));
     const maxPrice = Math.max(...variants.map((v) => v.price));
     const content = buildDescription(productName, category, variants.length);

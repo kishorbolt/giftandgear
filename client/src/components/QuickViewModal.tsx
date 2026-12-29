@@ -36,11 +36,9 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
       setQuantity(1);
       return;
     }
-    const requested = product.variants.find(
-      (v) => v.colorSlug === initialColorSlug && v.available
-    );
+    const requested = product.variants.find((v) => v.colorSlug === initialColorSlug);
     const firstAvailable =
-      product.variants.find((v) => v.colorSlug === product.defaultVariantColor && v.available) ||
+      product.variants.find((v) => v.colorSlug === product.defaultVariantColor) ||
       product.variants.find((v) => v.available) ||
       product.variants[0];
 
@@ -213,17 +211,25 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                 <span className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                   {product.category}
                 </span>
-                {product.isFastMoving && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                    <Zap className="h-2.5 w-2.5 fill-current" />
-                    FAST MOVING
+                {!activeVariant.available ? (
+                  <span className="inline-flex shrink-0 items-center rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                    OUT OF STOCK
                   </span>
-                )}
-                {product.isHotSale && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                    <Flame className="h-2.5 w-2.5 fill-current" />
-                    HOT SALE
-                  </span>
+                ) : (
+                  <>
+                    {product.isFastMoving && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                        <Zap className="h-2.5 w-2.5 fill-current" />
+                        FAST MOVING
+                      </span>
+                    )}
+                    {product.isHotSale && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                        <Flame className="h-2.5 w-2.5 fill-current" />
+                        HOT SALE
+                      </span>
+                    )}
+                  </>
                 )}
               </div>
               <button
@@ -283,17 +289,25 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                       {product.category}
                     </p>
-                    {product.isFastMoving && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-                        <Zap className="h-3 w-3 fill-current" />
-                        FAST MOVING
+                    {!activeVariant.available ? (
+                      <span className="inline-flex items-center rounded-full bg-neutral-900 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                        OUT OF STOCK
                       </span>
-                    )}
-                    {product.isHotSale && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-                        <Flame className="h-3 w-3 fill-current" />
-                        HOT SALE
-                      </span>
+                    ) : (
+                      <>
+                        {product.isFastMoving && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                            <Zap className="h-3 w-3 fill-current" />
+                            FAST MOVING
+                          </span>
+                        )}
+                        {product.isHotSale && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                            <Flame className="h-3 w-3 fill-current" />
+                            HOT SALE
+                          </span>
+                        )}
+                      </>
                     )}
                   </div>
                   <h3 className="font-display text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl md:mt-1.5">
@@ -413,7 +427,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                       className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-950 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ShoppingBag className="h-3.5 w-3.5" />
-                      Add to Cart
+                      {activeVariant.available ? 'Add to Cart' : 'Out of Stock'}
                     </button>
                     <button
                       type="button"
@@ -447,7 +461,7 @@ export function QuickViewModal({ product, initialColorSlug, onClose }: QuickView
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3 text-xs font-semibold uppercase tracking-[0.1em] text-neutral-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
-                  Add to Cart
+                  {activeVariant.available ? 'Add to Cart' : 'Out of Stock'}
                 </button>
                 <button
                   type="button"

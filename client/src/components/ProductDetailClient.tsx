@@ -38,7 +38,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
   const getDefaultVariant = (): ProductVariant => {
     return (
-      product.variants.find((v) => v.colorSlug === product.defaultVariantColor && v.available) ||
+      product.variants.find((v) => v.colorSlug === product.defaultVariantColor) ||
       product.variants.find((v) => v.available) ||
       product.variants[0]
     );
@@ -58,7 +58,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
     const params = new URLSearchParams(window.location.search);
     const requestedColor = params.get('color');
     if (requestedColor) {
-      const match = product.variants.find((v) => v.colorSlug === requestedColor && v.available);
+      const match = product.variants.find((v) => v.colorSlug === requestedColor);
       if (match) {
         setSelectedColorSlug(match.colorSlug);
         setQuantity(1);
@@ -245,17 +245,25 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                 {product.category}
               </p>
-              {product.isFastMoving && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
-                  <Zap className="h-3 w-3 fill-current" />
-                  FAST MOVING
+              {!activeVariant.available ? (
+                <span className="inline-flex items-center rounded-full bg-neutral-900 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
+                  OUT OF STOCK
                 </span>
-              )}
-              {product.isHotSale && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
-                  <Flame className="h-3 w-3 fill-current" />
-                  HOT SALE
-                </span>
+              ) : (
+                <>
+                  {product.isFastMoving && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
+                      <Zap className="h-3 w-3 fill-current" />
+                      FAST MOVING
+                    </span>
+                  )}
+                  {product.isHotSale && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
+                      <Flame className="h-3 w-3 fill-current" />
+                      HOT SALE
+                    </span>
+                  )}
+                </>
               )}
             </div>
 
@@ -282,10 +290,16 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
               <p className="font-display text-2xl font-semibold tabular-nums text-neutral-950 sm:text-3xl">
                 {formatINR(activeVariant.price)}
               </p>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                <Check className="h-3 w-3" />
-                {activeVariant.available ? 'In Stock' : 'Out of Stock'}
-              </span>
+              {activeVariant.available ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                  <Check className="h-3 w-3" />
+                  In Stock
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700">
+                  Out of Stock
+                </span>
+              )}
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-neutral-600">{product.description}</p>
@@ -367,7 +381,7 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                 className="flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-neutral-950 transition-all hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ShoppingBag className="h-4 w-4" />
-                Add to Cart
+                {activeVariant.available ? 'Add to Cart' : 'Out of Stock'}
               </button>
 
               <button
@@ -385,10 +399,12 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
               type="button"
               disabled={!activeVariant.available}
               onClick={handleDirectWhatsApp}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 py-2.5 text-xs font-semibold text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 py-2.5 text-xs font-semibold text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              Quick WhatsApp Inquiry ({WHATSAPP_DISPLAY_NUMBER})
+              {activeVariant.available
+                ? `Quick WhatsApp Inquiry (${WHATSAPP_DISPLAY_NUMBER})`
+                : 'Unavailable — Out of Stock'}
             </button>
 
             {/* Specifications & Guarantees */}

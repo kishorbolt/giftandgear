@@ -63,8 +63,8 @@ export const PRODUCTS: Product[] = [
         "price": 1700,
         "width": 1445,
         "height": 1088,
-        "available": true,
-        "stock": 12
+        "available": false,
+        "stock": 0
       },
       {
         "colorName": "White",
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     "currency": "INR",
     "hasMultipleVariants": false,
     "defaultVariantColor": "standard",
-    "isHotSale": true,
+    "isFastMoving": true,
     "shortDescription": "Curated diecast cars piece from GIFT AND GEAR, crafted for display and memorable gifting.",
     "description": "Trending Premium BMW M4 is part of the curated GIFT AND GEAR collection, photographed directly from our store inventory with faithful colour finishes and gift-ready presentation.",
     "specs": [
@@ -199,9 +199,9 @@ export const PRODUCTS: Product[] = [
         "colorName": "Standard",
         "colorSlug": "standard",
         "colorHex": "#171717",
-        "imageUrl": "/products/TREMDING PREMIUM BMW M4 - 2100RS.png",
-        "relativePath": "TREMDING PREMIUM BMW M4 - 2100RS.png",
-        "filename": "TREMDING PREMIUM BMW M4 - 2100RS.png",
+        "imageUrl": "/products/TRENDING PREMIUM BMW M4 - 2100RS.png",
+        "relativePath": "TRENDING PREMIUM BMW M4 - 2100RS.png",
+        "filename": "TRENDING PREMIUM BMW M4 - 2100RS.png",
         "price": 2100,
         "width": 1199,
         "height": 1312,
@@ -270,6 +270,7 @@ export const PRODUCTS: Product[] = [
     "currency": "INR",
     "hasMultipleVariants": false,
     "defaultVariantColor": "standard",
+    "isHotSale": true,
     "shortDescription": "High-response Porsche 911 GT-style drift RC car in signature racing yellow with pistol-grip controller and drift cone.",
     "description": "Built for responsive indoor and smooth-surface drifting, the Porsche 911 Drift RC Car features bright racing-yellow GT styling, gold multi-spoke wheels, rear aero wing, and an ergonomic pistol-grip remote controller.",
     "specs": [
@@ -731,8 +732,8 @@ export const PRODUCTS: Product[] = [
         "price": 1599,
         "width": 1536,
         "height": 1024,
-        "available": true,
-        "stock": 12
+        "available": false,
+        "stock": 0
       }
     ],
     "featuredOrder": 11
