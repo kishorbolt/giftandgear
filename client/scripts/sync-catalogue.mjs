@@ -861,6 +861,7 @@ async function run() {
 
       const outOfStockVariants = new Set([
         'bmw-m4-drift-rc-car:black',
+        'bmw-m4-drift-rc-car:white',
         'bmw-m4-green:green',
       ]);
       const isOutOfStock = outOfStockVariants.has(`${slug}:${colorSlug}`);

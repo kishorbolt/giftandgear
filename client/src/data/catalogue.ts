@@ -76,8 +76,8 @@ export const PRODUCTS: Product[] = [
         "price": 1700,
         "width": 1445,
         "height": 1088,
-        "available": true,
-        "stock": 12
+        "available": false,
+        "stock": 0
       }
     ],
     "featuredOrder": 1
