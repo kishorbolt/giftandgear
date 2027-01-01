@@ -2549,17 +2549,65 @@ export const PRODUCTS: Product[] = [
       }
     ],
     "featuredOrder": 29
+  },
+  {
+    "slug": "premium-lancer-modified",
+    "modelKey": "premium-lancer-modified",
+    "name": "Premium Lancer Modified",
+    "category": "Diecast Cars",
+    "basePrice": 1850,
+    "minPrice": 1850,
+    "maxPrice": 1850,
+    "currency": "INR",
+    "hasMultipleVariants": false,
+    "defaultVariantColor": "standard",
+    "shortDescription": "Tuned red Lancer Evolution street-spec diecast with opening doors, detailed engine bay under carbon-patterned hood, and racing wing.",
+    "description": "Crafted for JDM and street-tuner collectors, the Premium Lancer Modified scale diecast showcases a gloss red wide-body finish, opening hood revealing a detailed twin-turbo engine bay, opening doors, RALLIART side graphics, front splitter, and white racing wheels.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Premium Lancer Modified (Evo Street Spec)"
+      },
+      {
+        "label": "Material",
+        "value": "Diecast Metal Body & Rubber Tires"
+      },
+      {
+        "label": "Features",
+        "value": "Opening Hood, Doors & Detailed Engine Bay"
+      },
+      {
+        "label": "Availability",
+        "value": "In Stock"
+      }
+    ],
+    "variants": [
+      {
+        "colorName": "Standard",
+        "colorSlug": "standard",
+        "colorHex": "#171717",
+        "imageUrl": "/products/PREMIUM LANCER MODIFIED - 1850RS.png",
+        "relativePath": "PREMIUM LANCER MODIFIED - 1850RS.png",
+        "filename": "PREMIUM LANCER MODIFIED - 1850RS.png",
+        "price": 1850,
+        "width": 1536,
+        "height": 1024,
+        "available": true,
+        "stock": 12
+      }
+    ],
+    "featuredOrder": 99
   }
 ];
 
 export const CATEGORIES: CategoryCount[] = [
   {
     "name": "All",
-    "count": 48
+    "count": 49
   },
   {
     "name": "Diecast Cars",
-    "count": 24
+    "count": 25
   },
   {
     "name": "RC Cars",

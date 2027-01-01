@@ -368,6 +368,7 @@ function inferCategory(name) {
     upper.includes('THAR') ||
     upper.includes('XUV') ||
     upper.includes('CRUISER') ||
+    upper.includes('LANCER') ||
     upper.includes('CAR')
   ) {
     return 'Diecast Cars';
@@ -595,6 +596,21 @@ function buildDescription(name, category, variantCount) {
     };
   }
 
+  if (upper.includes('PREMIUM LANCER MODIFIED')) {
+    return {
+      shortDescription:
+        'Tuned red Lancer Evolution street-spec diecast with opening doors, detailed engine bay under carbon-patterned hood, and racing wing.',
+      description:
+        'Crafted for JDM and street-tuner collectors, the Premium Lancer Modified scale diecast showcases a gloss red wide-body finish, opening hood revealing a detailed twin-turbo engine bay, opening doors, RALLIART side graphics, front splitter, and white racing wheels.',
+      specs: [
+        { label: 'Model', value: 'Premium Lancer Modified (Evo Street Spec)' },
+        { label: 'Material', value: 'Diecast Metal Body & Rubber Tires' },
+        { label: 'Features', value: 'Opening Hood, Doors & Detailed Engine Bay' },
+        { label: 'Availability', value: 'In Stock' },
+      ],
+    };
+  }
+
   const variantNote =
     variantCount > 1 ? ` Available in ${variantCount} curated variants.` : '';
 
@@ -630,6 +646,7 @@ function getFeaturedPriority(name, variantCount) {
   if (upper === 'BMW M4') return 17;
   if (upper === 'LAMBORGHINI') return 18;
   if (upper === 'MUSTANG DRIFT RC CAR') return 19;
+  if (upper === 'PREMIUM LANCER MODIFIED') return 99;
   return variantCount > 1 ? 20 : 29;
 }
 
